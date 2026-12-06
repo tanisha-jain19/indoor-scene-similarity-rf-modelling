@@ -30,11 +30,9 @@ def digest(path):
     if path.suffix.lower() not in BINARY:
         data = path.read_bytes()
         if b"\0" not in data:
-            try:
-                data.decode("utf-8")
-                return hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest(), "lf_text"
-            except UnicodeDecodeError:
-                pass
+            # Git normalizes legacy-encoded C/C++ text too. Hash raw bytes
+            # with LF normalization; decoding as UTF-8 would misclassify it.
+            return hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest(), "lf_text"
     h = hashlib.sha256()
     with path.open("rb") as stream:
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
@@ -124,7 +122,7 @@ def main():
         with (DEST / "original_file_ledger.csv").open(encoding="utf-8", newline="") as stream:
             ledger = list(csv.DictReader(stream))
     write_csv(DEST / "archive_members.csv", ["archive", "member", "bytes", "crc32"], members)
-    summary = {"audit_date": "2026-12-06", "original_file_count": len(ledger), "original_dispositions": dict(Counter(x["disposition"] for x in ledger)), "upload_file_count": len(rows), "upload_non_inventory_bytes": sum(x["bytes"] for x in rows if not x["path"].startswith("docs/inventory/")), "zip_member_count": len(members), "hashed_files": sum(bool(x["sha256"]) for x in rows), "hash_convention": "UTF-8 text uses LF-normalized SHA-256; binary assets use exact-byte SHA-256; inventory files excluded from their own hashes"}
+    summary = {"audit_date": "2026-12-06", "original_file_count": len(ledger), "original_dispositions": dict(Counter(x["disposition"] for x in ledger)), "upload_file_count": len(rows), "upload_non_inventory_bytes": sum(x["bytes"] for x in rows if not x["path"].startswith("docs/inventory/")), "zip_member_count": len(members), "hashed_files": sum(bool(x["sha256"]) for x in rows), "hash_convention": "Text files without NUL bytes use LF-normalized SHA-256 regardless of encoding; binary assets use exact-byte SHA-256; inventory files excluded from their own hashes"}
     (DEST / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     # Record final inventory sizes only after all other inventory files are written.
     manifest_path = DEST / "upload_manifest.csv"

@@ -8,6 +8,8 @@ Tanisha Jain · Project Intern, Data Science Team · 25 May–20 November 2026
 
 **Blender · Sionna RT · Machine Learning · RF Gaussian Splatting · Nerfstudio**
 
+[![CPU verification](https://github.com/tanisha-jain19/indoor-scene-similarity-rf-modelling/actions/workflows/verify.yml/badge.svg)](https://github.com/tanisha-jain19/indoor-scene-similarity-rf-modelling/actions/workflows/verify.yml)
+
 [Project guide](docs/PROJECT_GUIDE.md) · [Results](docs/RESULTS.md) · [Run the code](docs/REPRODUCIBILITY.md) · [Data catalogue](docs/DATASETS.md)
 
 </div>

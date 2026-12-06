@@ -38,7 +38,7 @@ The checkout alone does not supply remote-only model checkpoints, the entire raw
 
 ## Integrity and safe model loading
 
-Use `--verify-hashes` after cloning or downloading. Pickle, joblib and PyTorch checkpoint files can execute code during loading; only deserialize trusted artifacts. The repository checks read numeric and metadata evidence without deserializing model files or running notebook cells.
+Use `--verify-hashes` after cloning or downloading. Text checksums normalize line endings without changing character encoding; binary checksums use exact bytes. Pickle, joblib and PyTorch checkpoint files can execute code during loading; only deserialize trusted artifacts. The repository checks read numeric and metadata evidence without deserializing model files or running notebook cells.
 
 ## Validation performed for this GitHub preparation
 
