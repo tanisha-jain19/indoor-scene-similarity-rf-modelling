@@ -7,7 +7,7 @@
     "copied_source": 18
   },
   "upload_file_count": 15089,
-  "upload_non_inventory_bytes": 479586479,
+  "upload_non_inventory_bytes": 479586525,
   "zip_member_count": 2034,
   "hashed_files": 15084,
   "hash_convention": "Text files without NUL bytes use LF-normalized SHA-256 regardless of encoding; binary assets use exact-byte SHA-256; inventory files excluded from their own hashes"
