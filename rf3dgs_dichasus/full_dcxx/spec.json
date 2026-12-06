@@ -1,0 +1,285 @@
+{
+  "antennas": [
+    {
+      "assignments": [
+        [
+          58,
+          12,
+          24,
+          29,
+          16,
+          2,
+          33,
+          38
+        ],
+        [
+          57,
+          7,
+          45,
+          18,
+          42,
+          52,
+          28,
+          21
+        ],
+        [
+          63,
+          13,
+          55,
+          37,
+          46,
+          50,
+          43,
+          51
+        ],
+        [
+          34,
+          9,
+          36,
+          32,
+          22,
+          62,
+          39,
+          10
+        ]
+      ],
+      "direction": [
+        -0.30928047,
+        0.9508464,
+        -0.01538569
+      ],
+      "location": [
+        7.480775,
+        -20.9824,
+        1.39335
+      ],
+      "name": "North wing antenna array",
+      "spacingX": 0.04364,
+      "spacingY": 0.04364,
+      "type": "array"
+    },
+    {
+      "assignments": [
+        [
+          60,
+          54,
+          6,
+          17,
+          49,
+          20,
+          5,
+          19
+        ],
+        [
+          40,
+          8,
+          0,
+          27,
+          41,
+          25,
+          23,
+          56
+        ],
+        [
+          44,
+          53,
+          61,
+          59,
+          48,
+          35,
+          1,
+          26
+        ],
+        [
+          3,
+          11,
+          47,
+          30,
+          14,
+          4,
+          15,
+          31
+        ]
+      ],
+      "direction": [
+        0.23178338,
+        -0.97276149,
+        -0.00339935
+      ],
+      "location": [
+        -6.390425,
+        24.440075,
+        1.4197
+      ],
+      "name": "South wing antenna array",
+      "spacingX": 0.04364,
+      "spacingY": 0.04364,
+      "type": "array"
+    }
+  ],
+  "authors": [
+    {
+      "affiliation": "Institute of Telecommunications, University of Stuttgart",
+      "firstname": "Florian",
+      "lastname": "Euchner",
+      "orcid": "0000-0002-8090-1188"
+    },
+    {
+      "affiliation": "Institute of Telecommunications, University of Stuttgart",
+      "firstname": "Phillip",
+      "lastname": "Stephan",
+      "orcid": "0009-0007-4036-668X"
+    },
+    {
+      "affiliation": "Institute of Telecommunications, University of Stuttgart",
+      "firstname": "Marc",
+      "lastname": "Gauger",
+      "orcid": "0000-0002-9310-6167"
+    }
+  ],
+  "bandwidth": 50000000.0,
+  "format": {
+    "cfo": {
+      "description": "Measured carrier frequency offset between MOBTX and each receive antenna.",
+      "type": "tensor"
+    },
+    "csi": {
+      "description": "Channel coefficients for all antennas, over all subcarriers, real and imaginary parts",
+      "type": "tensor"
+    },
+    "gt-interp-age-tachy": {
+      "description": "Time in seconds to closest known tachymeter position. Indicates quality of linear interpolation.",
+      "type": "float32"
+    },
+    "pos-tachy": {
+      "description": "Position of transmitter determined by a tachymeter pointed at a prism mounted on top of the antenna, in meters (X / Y / Z coordinates)",
+      "type": "tensor64"
+    },
+    "snr": {
+      "description": "Signal-to-Noise ratio estimates for all antennas",
+      "type": "tensor"
+    },
+    "time": {
+      "description": "Timestamp since start of measurement campaign, in seconds",
+      "type": "float32"
+    }
+  },
+  "frequency": 3438000000,
+  "identifier": "dichasus-dcxx",
+  "name": "Institute hallway with known 3D model, distributed antennas",
+  "outdoor": false,
+  "shortDescription": "Two separate antenna arrays with 64 antennas in total observe a transmitter in a hallway with known 3D model, ideal for raytracing experiments.",
+  "tfrecords": [
+    {
+      "description": "Robot follows a pseudorandom trajectory in the hallway and in the central \"lobby\" area. No obstacles in the hallway. Gain of all receivers is 58dB.",
+      "filename": "tfrecords/dichasus-dc01.tfrecords",
+      "rx_gain_db": 58
+    },
+    {
+      "description": "Robot follows a trajectory in the hallway and in the central \"lobby\" area, containing many trajectories where to robot travels directly from southern end to northern end and back. No obstacles in the hallway. Gain of all receivers is 58dB.",
+      "filename": "tfrecords/dichasus-dc02.tfrecords",
+      "rx_gain_db": 58
+    },
+    {
+      "description": "Robot follows a pseudorandom trajectory in the hallway and in the central \"lobby\" area. No obstacles in the hallway. Gain of all receivers is 58dB.",
+      "filename": "tfrecords/dichasus-dc04.tfrecords",
+      "rx_gain_db": 58
+    },
+    {
+      "description": "Robot follows a pseudorandom trajectory in the hallway, in the central \"lobby\" area and in the adjacent hallway towards the west. A metal wall is placed between south wing and central lobby area in south-west orientation, obstructing the LoS of the south wing antenna array. The north wing antenna array has partly LoS and partly NLoS channels. Gain of all receivers is 58dB.",
+      "filename": "tfrecords/dichasus-dc10.tfrecords",
+      "rx_gain_db": 58
+    },
+    {
+      "description": "Robot follows trajectories with many direct paths between north wing and adjacent hallway to the west. A metal wall is placed between south wing and central lobby area in south-west orientation, obstructing the LoS of the south wing antenna array. The north wing antenna array has mostly LoS channels, but also NLoS channels in the adjacent hallway to the west. Gain of all receivers is 58dB.",
+      "filename": "tfrecords/dichasus-dc11.tfrecords",
+      "rx_gain_db": 58
+    },
+    {
+      "description": "Robot follows pseudorandom trajectory in the south wing. A metal wall is placed between south wing and central lobby area in south-west orientation, obstructing the LoS of the north wing antenna array. The south wing antenna array has mostly LoS channels. Gain of all receivers is 58dB.",
+      "filename": "tfrecords/dichasus-dc12.tfrecords",
+      "rx_gain_db": 58
+    },
+    {
+      "description": "Robot follows straight-line trajectory in the south wing. A metal wall is placed between south wing and central lobby area in south-west orientation, obstructing the LoS of the north wing antenna array. The south wing antenna array has mostly LoS channels. Gain of all receivers is 58dB. Measurement was terminated early when tachymeter (for ground truth reference data) lost position lock.",
+      "filename": "tfrecords/dichasus-dc13.tfrecords",
+      "rx_gain_db": 58
+    },
+    {
+      "description": "Robot follows straight-line trajectory in the south wing. A metal wall is placed between south wing and central lobby area in south-west orientation, obstructing the LoS of the north wing antenna array. The south wing antenna array has mostly LoS channels. Gain of all receivers is 58dB.",
+      "filename": "tfrecords/dichasus-dc14.tfrecords",
+      "rx_gain_db": 58
+    },
+    {
+      "description": "Robot follows manually controlled trajectory in the central lobby area. A metal wall is placed between south wing and central lobby area in south-west orientation. Robot is close to the metal wall, so channel conditions vary between LoS / NLoS channels for north wing / south wing antenna arrays. Gain of all receivers is 58dB.",
+      "filename": "tfrecords/dichasus-dc15.tfrecords",
+      "rx_gain_db": 58
+    },
+    {
+      "description": "Robot follows a pseudorandom forth-and-back trajectory in the south wing and central lobby area. A metal wall is placed between north wing and central lobby area in north-west orientation, obstructing the LoS of the north wing antenna array. The south wing antenna array has partly LoS and partly NLoS channels. Gain of all receivers is 58dB.",
+      "filename": "tfrecords/dichasus-dc20.tfrecords",
+      "rx_gain_db": 58
+    },
+    {
+      "description": "Robot follows a pseudorandom trajectory in the south wing and central lobby area. A metal wall is placed between north wing and central lobby area in north-west orientation, obstructing the LoS of the north wing antenna array. The south wing antenna array has partly LoS and partly NLoS channels. Gain of all receivers is 58dB.",
+      "filename": "tfrecords/dichasus-dc21.tfrecords",
+      "rx_gain_db": 58
+    },
+    {
+      "description": "Robot follows a pseudorandom trajectory in the \"lobby\" area of the hallway. A metal wall is placed between north wing and central lobby area in north-west orientation, obstructing the LoS of the north wing antenna array. The south wing antenna array has partly LoS and partly NLoS channels. Gain of all receivers is 66dB. Tachymeter positions might be slightly less precise (only cm-level) for this file, due to a time synchronization issue (small time lags).",
+      "filename": "tfrecords/dichasus-dc30.tfrecords",
+      "rx_gain_db": 66
+    },
+    {
+      "description": "Robot follows the \"T-Rex\" trajectory in the central \"lobby\" area of the hallway. A metal wall is placed between north wing and central lobby area in north-west orientation, obstructing the LoS of the north wing antenna array. The south wing antenna array has partly LoS and partly NLoS channels. Gain of all receivers is 66dB.",
+      "filename": "tfrecords/dichasus-dc31.tfrecords",
+      "rx_gain_db": 66
+    },
+    {
+      "description": "Robot follows the \"T-Rex\" trajectory in the central \"lobby\" area of the hallway (once again). A metal wall is placed between north wing and central lobby area in north-west orientation, obstructing the LoS of the north wing antenna array. The south wing antenna array has partly LoS and partly NLoS channels. Gain of all receivers is 66dB.",
+      "filename": "tfrecords/dichasus-dc32.tfrecords",
+      "rx_gain_db": 66
+    },
+    {
+      "description": "Robot follows a trajectory consisting of mostly north-south meanders in the central \"lobby\" area of the hallway. A metal wall is placed between north wing and central lobby area in north-west orientation, obstructing the LoS of the north wing antenna array. The south wing antenna array has partly LoS and partly NLoS channels. Gain of all receivers is 66dB.",
+      "filename": "tfrecords/dichasus-dc33.tfrecords",
+      "rx_gain_db": 66
+    },
+    {
+      "description": "Robot follows a trajectory consisting of mostly west-east meanders in the central \"lobby\" area of the hallway. A metal wall is placed between north wing and central lobby area in north-west orientation, obstructing the LoS of the north wing antenna array. The south wing antenna array has partly LoS and partly NLoS channels. Gain of all receivers is 66dB.",
+      "filename": "tfrecords/dichasus-dc34.tfrecords",
+      "rx_gain_db": 66
+    },
+    {
+      "description": "Robot follows a pseudorandom trajectory in the central \"lobby\" area of the hallway, partly LoS and partly NLoS. No obstacles in the hallway. Gain of all receivers is 66dB.",
+      "filename": "tfrecords/dichasus-dc40.tfrecords",
+      "rx_gain_db": 66
+    },
+    {
+      "description": "Robot follows the \"T-Rex\" trajectory in the central \"lobby\" area of the hallway, partly LoS and partly NLoS. No obstacles in the hallway. Gain of all receivers is 66dB.",
+      "filename": "tfrecords/dichasus-dc41.tfrecords",
+      "rx_gain_db": 66
+    },
+    {
+      "description": "Same configuration as dichasus-dc41: Robot follows the \"T-Rex\" trajectory in the central \"lobby\" area of the hallway, partly LoS and partly NLoS. No obstacles in the hallway. Gain of all receivers is 66dB.",
+      "filename": "tfrecords/dichasus-dc42.tfrecords",
+      "rx_gain_db": 66
+    },
+    {
+      "description": "Robot follows a trajectory consisting of west-east meanders the central \"lobby\" area of the hallway, partly LoS and partly NLoS. No obstacles in the hallway. Gain of all receivers is 66dB.",
+      "filename": "tfrecords/dichasus-dc43.tfrecords",
+      "rx_gain_db": 66
+    },
+    {
+      "description": "Robot follows a trajectory consisting of north-south meanders the central \"lobby\" area of the hallway, very fast robot movement speed, partly LoS and partly NLoS. No obstacles in the hallway. Gain of all receivers is 66dB.",
+      "filename": "tfrecords/dichasus-dc44.tfrecords",
+      "rx_gain_db": 66
+    }
+  ],
+  "warnings": [
+    "This dataset is currently still being processed.",
+    "A 3D model of the hallway will be made available alongside the dataset.",
+    "Currently, the offset estimates are assumed to be sufficiently accurate within the the antenna arrays, but not between them. Offset estimates for smaller .tfrecord files with few LoS channels may be inaccurate."
+  ],
+  "year": 2023
+}

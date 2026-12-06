@@ -1,0 +1,9 @@
+# CPU analysis/checks only. GPU experiments use their own setup scripts.
+# Use Python 3.11 or 3.12; this is not a lockfile for every historical Colab run.
+numpy==1.26.4
+scipy==1.15.3
+pandas==2.2.3
+scikit-learn==1.6.1
+matplotlib==3.10.1
+joblib==1.4.2
+threadpoolctl==3.5.0

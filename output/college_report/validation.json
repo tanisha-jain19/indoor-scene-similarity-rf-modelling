@@ -1,0 +1,41 @@
+{
+  "total_pages": 89,
+  "chapter_1_pdf_page": 15,
+  "last_appendix_pdf_page": 89,
+  "counted_pages": 75,
+  "standalone_references_removed_by_user_request": true,
+  "cover_monogram_cm": [
+    3,
+    3
+  ],
+  "figures": 31,
+  "tables": 58,
+  "correlation": 0.22544203896302464,
+  "rank_correlation": 0.17539682539682544,
+  "top10_overlap": 3,
+  "verified_mae": {
+    "original_fast_path_gain_db": 2.664111295366287,
+    "original_fast_rms_delay_ns": 1.0675797755654333,
+    "followup_path_gain_db": 2.1872906234741207,
+    "followup_rms_delay_ns": 1.280074797931347
+  },
+  "embedded_fonts": [
+    "/BQSHWM+LMMono12-Regular-Identity-H",
+    "/BUYHNB+CMMI12",
+    "/EWBYOX+TimesNewRomanPSMT",
+    "/GGDUNY+CMSY10",
+    "/GKXAKM+CMR12",
+    "/LOLSAZ+CMEX10",
+    "/LXZWQR+TimesNewRomanPS-BoldMT",
+    "/TZRHLQ+CMR8",
+    "/YRHNZW+CMMI8"
+  ],
+  "layout_log": "No overfull boxes, unresolved citations or oversized floats",
+  "pending": [
+    "Company project certificate",
+    "Internship completion certificate",
+    "Student factual review",
+    "College-approved similarity check"
+  ],
+  "review_status": "complete draft, not submission-ready"
+}

@@ -1,0 +1,386 @@
+{
+  "dataset": "dichasus-dcxx",
+  "doi": "10.18419/DARUS-3831",
+  "records_expected": 426864,
+  "raw_bytes": 224112991008,
+  "files": [
+    {
+      "name": "dichasus-dc01.tfrecords",
+      "recording": "dichasus-dc01",
+      "id": 269445,
+      "bytes": 16870531926,
+      "checksum": {
+        "type": "MD5",
+        "value": "7934b83963491b493a37556484d6ca42"
+      },
+      "records": 32133,
+      "scene": "empty",
+      "gain_db": 58,
+      "condition": "empty_58dB",
+      "description": "Robot follows a pseudorandom trajectory in the hallway and in the central \"lobby\" area. No obstacles in the hallway. Gain of all receivers is 58dB.",
+      "calibration_file": "reftx-offsets-dichasus-dc01.json",
+      "calibration_url": "https://dichasus.inue.uni-stuttgart.de/datasets/data/dichasus-dcxx/reftx-offsets-dichasus-dc01.json",
+      "calibration_sha256": "54141d0d531baac7f9b38fed78f7aab382a428bbb7dc12165b965a839174f930"
+    },
+    {
+      "name": "dichasus-dc02.tfrecords",
+      "recording": "dichasus-dc02",
+      "id": 269446,
+      "bytes": 16473090272,
+      "checksum": {
+        "type": "MD5",
+        "value": "51d762df6a95bbb5a9ad7dc1274f8038"
+      },
+      "records": 31376,
+      "scene": "empty",
+      "gain_db": 58,
+      "condition": "empty_58dB",
+      "description": "Robot follows a trajectory in the hallway and in the central \"lobby\" area, containing many trajectories where to robot travels directly from southern end to northern end and back. No obstacles in the hallway. Gain of all receivers is 58dB.",
+      "calibration_file": "reftx-offsets-dichasus-dc02.json",
+      "calibration_url": "https://dichasus.inue.uni-stuttgart.de/datasets/data/dichasus-dcxx/reftx-offsets-dichasus-dc02.json",
+      "calibration_sha256": "79ff1e648eb079e180d7397719ebd7a5e294c8c2d2fe30fa35ed9d509e24ff17"
+    },
+    {
+      "name": "dichasus-dc04.tfrecords",
+      "recording": "dichasus-dc04",
+      "id": 269447,
+      "bytes": 25440466032,
+      "checksum": {
+        "type": "MD5",
+        "value": "32b4473ab055de46eedfe7ff22ae7d9b"
+      },
+      "records": 48456,
+      "scene": "empty",
+      "gain_db": 58,
+      "condition": "empty_58dB",
+      "description": "Robot follows a pseudorandom trajectory in the hallway and in the central \"lobby\" area. No obstacles in the hallway. Gain of all receivers is 58dB.",
+      "calibration_file": "reftx-offsets-dichasus-dc04.json",
+      "calibration_url": "https://dichasus.inue.uni-stuttgart.de/datasets/data/dichasus-dcxx/reftx-offsets-dichasus-dc04.json",
+      "calibration_sha256": "b10c98572d10628c93951bf68888e93b59d3ddf3adbd041fae3d1256f6476c69"
+    },
+    {
+      "name": "dichasus-dc10.tfrecords",
+      "recording": "dichasus-dc10",
+      "id": 269464,
+      "bytes": 18238214236,
+      "checksum": {
+        "type": "MD5",
+        "value": "397959769e660e4e0f1d0ce847e88d2d"
+      },
+      "records": 34738,
+      "scene": "south_west_blocker",
+      "gain_db": 58,
+      "condition": "south_west_blocker_58dB",
+      "description": "Robot follows a pseudorandom trajectory in the hallway, in the central \"lobby\" area and in the adjacent hallway towards the west. A metal wall is placed between south wing and central lobby area in south-west orientation, obstructing the LoS of the south wing antenna array. The north wing antenna array has partly LoS and partly NLoS channels. Gain of all receivers is 58dB.",
+      "calibration_file": "reftx-offsets-dichasus-dc10.json",
+      "calibration_url": "https://dichasus.inue.uni-stuttgart.de/datasets/data/dichasus-dcxx/reftx-offsets-dichasus-dc10.json",
+      "calibration_sha256": "c797a675f2502de1d38bc618105d05bc4ce88bd4e848686fbe8a216365dcaefd"
+    },
+    {
+      "name": "dichasus-dc11.tfrecords",
+      "recording": "dichasus-dc11",
+      "id": 269448,
+      "bytes": 16555518726,
+      "checksum": {
+        "type": "MD5",
+        "value": "4d3d8abe2e9d1893cde3f60d1a3eb340"
+      },
+      "records": 31533,
+      "scene": "south_west_blocker",
+      "gain_db": 58,
+      "condition": "south_west_blocker_58dB",
+      "description": "Robot follows trajectories with many direct paths between north wing and adjacent hallway to the west. A metal wall is placed between south wing and central lobby area in south-west orientation, obstructing the LoS of the south wing antenna array. The north wing antenna array has mostly LoS channels, but also NLoS channels in the adjacent hallway to the west. Gain of all receivers is 58dB.",
+      "calibration_file": "reftx-offsets-dichasus-dc11.json",
+      "calibration_url": "https://dichasus.inue.uni-stuttgart.de/datasets/data/dichasus-dcxx/reftx-offsets-dichasus-dc11.json",
+      "calibration_sha256": "e646c182d2156e5aa939dced0d538d64f83c3755619c1e7f4f76d192feb68111"
+    },
+    {
+      "name": "dichasus-dc12.tfrecords",
+      "recording": "dichasus-dc12",
+      "id": 269465,
+      "bytes": 14671214768,
+      "checksum": {
+        "type": "MD5",
+        "value": "ac2c61e033da8bba067c8f4b99209e02"
+      },
+      "records": 27944,
+      "scene": "south_west_blocker",
+      "gain_db": 58,
+      "condition": "south_west_blocker_58dB",
+      "description": "Robot follows pseudorandom trajectory in the south wing. A metal wall is placed between south wing and central lobby area in south-west orientation, obstructing the LoS of the north wing antenna array. The south wing antenna array has mostly LoS channels. Gain of all receivers is 58dB.",
+      "calibration_file": "reftx-offsets-dichasus-dc12.json",
+      "calibration_url": "https://dichasus.inue.uni-stuttgart.de/datasets/data/dichasus-dcxx/reftx-offsets-dichasus-dc12.json",
+      "calibration_sha256": "b6e71eed54bcabfefaa05d24680d17fa137c88cddf3dc4db21a4876aabf05318"
+    },
+    {
+      "name": "dichasus-dc13.tfrecords",
+      "recording": "dichasus-dc13",
+      "id": 269449,
+      "bytes": 3054577996,
+      "checksum": {
+        "type": "MD5",
+        "value": "12bdbf735f922aa1c96596dcd334bbf8"
+      },
+      "records": 5818,
+      "scene": "south_west_blocker",
+      "gain_db": 58,
+      "condition": "south_west_blocker_58dB",
+      "description": "Robot follows straight-line trajectory in the south wing. A metal wall is placed between south wing and central lobby area in south-west orientation, obstructing the LoS of the north wing antenna array. The south wing antenna array has mostly LoS channels. Gain of all receivers is 58dB. Measurement was terminated early when tachymeter (for ground truth reference data) lost position lock.",
+      "calibration_file": "reftx-offsets-dichasus-dc13.json",
+      "calibration_url": "https://dichasus.inue.uni-stuttgart.de/datasets/data/dichasus-dcxx/reftx-offsets-dichasus-dc13.json",
+      "calibration_sha256": "0edf78bcb061e56da05b99d4fe32f2803988d741f67ced21be149e53568a18c5"
+    },
+    {
+      "name": "dichasus-dc14.tfrecords",
+      "recording": "dichasus-dc14",
+      "id": 269450,
+      "bytes": 15021404442,
+      "checksum": {
+        "type": "MD5",
+        "value": "bee3be4cbc2ee764716ff7fc3ea1053a"
+      },
+      "records": 28611,
+      "scene": "south_west_blocker",
+      "gain_db": 58,
+      "condition": "south_west_blocker_58dB",
+      "description": "Robot follows straight-line trajectory in the south wing. A metal wall is placed between south wing and central lobby area in south-west orientation, obstructing the LoS of the north wing antenna array. The south wing antenna array has mostly LoS channels. Gain of all receivers is 58dB.",
+      "calibration_file": "reftx-offsets-dichasus-dc14.json",
+      "calibration_url": "https://dichasus.inue.uni-stuttgart.de/datasets/data/dichasus-dcxx/reftx-offsets-dichasus-dc14.json",
+      "calibration_sha256": "7a01a0a1fe4a81eb7f5a66c9ffdf2f4915326eea7b073e3d5a6397e8c898e547"
+    },
+    {
+      "name": "dichasus-dc15.tfrecords",
+      "recording": "dichasus-dc15",
+      "id": 269451,
+      "bytes": 4882704600,
+      "checksum": {
+        "type": "MD5",
+        "value": "005582a0166c83f73b1f9c991c060cbb"
+      },
+      "records": 9300,
+      "scene": "south_west_blocker",
+      "gain_db": 58,
+      "condition": "south_west_blocker_58dB",
+      "description": "Robot follows manually controlled trajectory in the central lobby area. A metal wall is placed between south wing and central lobby area in south-west orientation. Robot is close to the metal wall, so channel conditions vary between LoS / NLoS channels for north wing / south wing antenna arrays. Gain of all receivers is 58dB.",
+      "calibration_file": "reftx-offsets-dichasus-dc15.json",
+      "calibration_url": "https://dichasus.inue.uni-stuttgart.de/datasets/data/dichasus-dcxx/reftx-offsets-dichasus-dc15.json",
+      "calibration_sha256": "8be131f9bb85e6a3dd77ad5f701b5db8b904deb0725a81d277dbd96c9f8152c8"
+    },
+    {
+      "name": "dichasus-dc20.tfrecords",
+      "recording": "dichasus-dc20",
+      "id": 269452,
+      "bytes": 16562869034,
+      "checksum": {
+        "type": "MD5",
+        "value": "5f52bb95e0dcd709300ee9a94aefc81c"
+      },
+      "records": 31547,
+      "scene": "north_west_blocker",
+      "gain_db": 58,
+      "condition": "north_west_blocker_58dB",
+      "description": "Robot follows a pseudorandom forth-and-back trajectory in the south wing and central lobby area. A metal wall is placed between north wing and central lobby area in north-west orientation, obstructing the LoS of the north wing antenna array. The south wing antenna array has partly LoS and partly NLoS channels. Gain of all receivers is 58dB.",
+      "calibration_file": "reftx-offsets-dichasus-dc20.json",
+      "calibration_url": "https://dichasus.inue.uni-stuttgart.de/datasets/data/dichasus-dcxx/reftx-offsets-dichasus-dc20.json",
+      "calibration_sha256": "7ff49e5eb513e336400831bfff9b4a01bc9c1df1181a0a9c21b8ed0ad4ea4d7a"
+    },
+    {
+      "name": "dichasus-dc21.tfrecords",
+      "recording": "dichasus-dc21",
+      "id": 269453,
+      "bytes": 13904157626,
+      "checksum": {
+        "type": "MD5",
+        "value": "001cc8632e35500158d9888f0b157a6b"
+      },
+      "records": 26483,
+      "scene": "north_west_blocker",
+      "gain_db": 58,
+      "condition": "north_west_blocker_58dB",
+      "description": "Robot follows a pseudorandom trajectory in the south wing and central lobby area. A metal wall is placed between north wing and central lobby area in north-west orientation, obstructing the LoS of the north wing antenna array. The south wing antenna array has partly LoS and partly NLoS channels. Gain of all receivers is 58dB.",
+      "calibration_file": "reftx-offsets-dichasus-dc21.json",
+      "calibration_url": "https://dichasus.inue.uni-stuttgart.de/datasets/data/dichasus-dcxx/reftx-offsets-dichasus-dc21.json",
+      "calibration_sha256": "4faf3a814c25315b91f02a47d9f47a999fb1687633ac1e07388278567b1d85bc"
+    },
+    {
+      "name": "dichasus-dc30.tfrecords",
+      "recording": "dichasus-dc30",
+      "id": 269454,
+      "bytes": 14895924184,
+      "checksum": {
+        "type": "MD5",
+        "value": "0c019757cae3a8fb91b86a1c154fd9f0"
+      },
+      "records": 28372,
+      "scene": "north_west_blocker",
+      "gain_db": 66,
+      "condition": "north_west_blocker_66dB",
+      "description": "Robot follows a pseudorandom trajectory in the \"lobby\" area of the hallway. A metal wall is placed between north wing and central lobby area in north-west orientation, obstructing the LoS of the north wing antenna array. The south wing antenna array has partly LoS and partly NLoS channels. Gain of all receivers is 66dB. Tachymeter positions might be slightly less precise (only cm-level) for this file, due to a time synchronization issue (small time lags).",
+      "calibration_file": "reftx-offsets-dichasus-dc30.json",
+      "calibration_url": "https://dichasus.inue.uni-stuttgart.de/datasets/data/dichasus-dcxx/reftx-offsets-dichasus-dc30.json",
+      "calibration_sha256": "e3889cfdab876a6ab3770ff4cb8e9d2db512c9fc6aa13ec85481c935a8fd43ee"
+    },
+    {
+      "name": "dichasus-dc31.tfrecords",
+      "recording": "dichasus-dc31",
+      "id": 269455,
+      "bytes": 2025009854,
+      "checksum": {
+        "type": "MD5",
+        "value": "71edd9e449c763d8874941c4122ed626"
+      },
+      "records": 3857,
+      "scene": "north_west_blocker",
+      "gain_db": 66,
+      "condition": "north_west_blocker_66dB",
+      "description": "Robot follows the \"T-Rex\" trajectory in the central \"lobby\" area of the hallway. A metal wall is placed between north wing and central lobby area in north-west orientation, obstructing the LoS of the north wing antenna array. The south wing antenna array has partly LoS and partly NLoS channels. Gain of all receivers is 66dB.",
+      "calibration_file": "reftx-offsets-dichasus-dc31.json",
+      "calibration_url": "https://dichasus.inue.uni-stuttgart.de/datasets/data/dichasus-dcxx/reftx-offsets-dichasus-dc31.json",
+      "calibration_sha256": "1d4332286aa3b5115f57a471f83cb57173deb89a3e396b29e207eeb600b44beb"
+    },
+    {
+      "name": "dichasus-dc32.tfrecords",
+      "recording": "dichasus-dc32",
+      "id": 269456,
+      "bytes": 2359973890,
+      "checksum": {
+        "type": "MD5",
+        "value": "80e95bb95c70a0b649b2d0ad34e7734d"
+      },
+      "records": 4495,
+      "scene": "north_west_blocker",
+      "gain_db": 66,
+      "condition": "north_west_blocker_66dB",
+      "description": "Robot follows the \"T-Rex\" trajectory in the central \"lobby\" area of the hallway (once again). A metal wall is placed between north wing and central lobby area in north-west orientation, obstructing the LoS of the north wing antenna array. The south wing antenna array has partly LoS and partly NLoS channels. Gain of all receivers is 66dB.",
+      "calibration_file": "reftx-offsets-dichasus-dc32.json",
+      "calibration_url": "https://dichasus.inue.uni-stuttgart.de/datasets/data/dichasus-dcxx/reftx-offsets-dichasus-dc32.json",
+      "calibration_sha256": "a2949769f1dc17739f9f1bcfa87d4ceb09bcd514e4f0e16d40c898dc9d46187f"
+    },
+    {
+      "name": "dichasus-dc33.tfrecords",
+      "recording": "dichasus-dc33",
+      "id": 269457,
+      "bytes": 9113856898,
+      "checksum": {
+        "type": "MD5",
+        "value": "9ed7045985e7583fdcbb78024d621cd9"
+      },
+      "records": 17359,
+      "scene": "north_west_blocker",
+      "gain_db": 66,
+      "condition": "north_west_blocker_66dB",
+      "description": "Robot follows a trajectory consisting of mostly north-south meanders in the central \"lobby\" area of the hallway. A metal wall is placed between north wing and central lobby area in north-west orientation, obstructing the LoS of the north wing antenna array. The south wing antenna array has partly LoS and partly NLoS channels. Gain of all receivers is 66dB.",
+      "calibration_file": "reftx-offsets-dichasus-dc33.json",
+      "calibration_url": "https://dichasus.inue.uni-stuttgart.de/datasets/data/dichasus-dcxx/reftx-offsets-dichasus-dc33.json",
+      "calibration_sha256": "45564b669bddde770924d03ed09828c0805dfd30ab16d63641497326fc662780"
+    },
+    {
+      "name": "dichasus-dc34.tfrecords",
+      "recording": "dichasus-dc34",
+      "id": 269458,
+      "bytes": 5181967140,
+      "checksum": {
+        "type": "MD5",
+        "value": "b4b94d782b5b4b7850dc6777730cdc41"
+      },
+      "records": 9870,
+      "scene": "north_west_blocker",
+      "gain_db": 66,
+      "condition": "north_west_blocker_66dB",
+      "description": "Robot follows a trajectory consisting of mostly west-east meanders in the central \"lobby\" area of the hallway. A metal wall is placed between north wing and central lobby area in north-west orientation, obstructing the LoS of the north wing antenna array. The south wing antenna array has partly LoS and partly NLoS channels. Gain of all receivers is 66dB.",
+      "calibration_file": "reftx-offsets-dichasus-dc34.json",
+      "calibration_url": "https://dichasus.inue.uni-stuttgart.de/datasets/data/dichasus-dcxx/reftx-offsets-dichasus-dc34.json",
+      "calibration_sha256": "e9eaa3400620baa866f00b9a3cb6c4e310228935a714c24972610dc0639dcfa0"
+    },
+    {
+      "name": "dichasus-dc40.tfrecords",
+      "recording": "dichasus-dc40",
+      "id": 269459,
+      "bytes": 10088822752,
+      "checksum": {
+        "type": "MD5",
+        "value": "99267f59f67e1e413585694269b14069"
+      },
+      "records": 19216,
+      "scene": "empty",
+      "gain_db": 66,
+      "condition": "empty_66dB",
+      "description": "Robot follows a pseudorandom trajectory in the central \"lobby\" area of the hallway, partly LoS and partly NLoS. No obstacles in the hallway. Gain of all receivers is 66dB.",
+      "calibration_file": "reftx-offsets-dichasus-dc40.json",
+      "calibration_url": "https://dichasus.inue.uni-stuttgart.de/datasets/data/dichasus-dcxx/reftx-offsets-dichasus-dc40.json",
+      "calibration_sha256": "2aea1dc6b8ee4da2f3d51485cbd9697cd85d50dc067c22945b74a26dca92865a"
+    },
+    {
+      "name": "dichasus-dc41.tfrecords",
+      "recording": "dichasus-dc41",
+      "id": 269460,
+      "bytes": 1723122204,
+      "checksum": {
+        "type": "MD5",
+        "value": "34976be5593101913999ec5fd8f6587c"
+      },
+      "records": 3282,
+      "scene": "empty",
+      "gain_db": 66,
+      "condition": "empty_66dB",
+      "description": "Robot follows the \"T-Rex\" trajectory in the central \"lobby\" area of the hallway, partly LoS and partly NLoS. No obstacles in the hallway. Gain of all receivers is 66dB.",
+      "calibration_file": "reftx-offsets-dichasus-dc41.json",
+      "calibration_url": "https://dichasus.inue.uni-stuttgart.de/datasets/data/dichasus-dcxx/reftx-offsets-dichasus-dc41.json",
+      "calibration_sha256": "c7420c96e5ae750ef7b5e62f15073b14a8a46a51b6ae94fba8a5c346912d9e73"
+    },
+    {
+      "name": "dichasus-dc42.tfrecords",
+      "recording": "dichasus-dc42",
+      "id": 269461,
+      "bytes": 1736772776,
+      "checksum": {
+        "type": "MD5",
+        "value": "18d4cde8e2d2d4d5aae6f0ebe7d535fc"
+      },
+      "records": 3308,
+      "scene": "empty",
+      "gain_db": 66,
+      "condition": "empty_66dB",
+      "description": "Same configuration as dichasus-dc41: Robot follows the \"T-Rex\" trajectory in the central \"lobby\" area of the hallway, partly LoS and partly NLoS. No obstacles in the hallway. Gain of all receivers is 66dB.",
+      "calibration_file": "reftx-offsets-dichasus-dc42.json",
+      "calibration_url": "https://dichasus.inue.uni-stuttgart.de/datasets/data/dichasus-dcxx/reftx-offsets-dichasus-dc42.json",
+      "calibration_sha256": "196e472674e93db6caf461ed7dcd27a2ca31b5fedfc1df581aeec647f8701d5b"
+    },
+    {
+      "name": "dichasus-dc43.tfrecords",
+      "recording": "dichasus-dc43",
+      "id": 269462,
+      "bytes": 8127340560,
+      "checksum": {
+        "type": "MD5",
+        "value": "e7668f8d8fd9c81bd6dadaa10c3cd75d"
+      },
+      "records": 15480,
+      "scene": "empty",
+      "gain_db": 66,
+      "condition": "empty_66dB",
+      "description": "Robot follows a trajectory consisting of west-east meanders the central \"lobby\" area of the hallway, partly LoS and partly NLoS. No obstacles in the hallway. Gain of all receivers is 66dB.",
+      "calibration_file": "reftx-offsets-dichasus-dc43.json",
+      "calibration_url": "https://dichasus.inue.uni-stuttgart.de/datasets/data/dichasus-dcxx/reftx-offsets-dichasus-dc43.json",
+      "calibration_sha256": "5292347e0d5d61afb2cc6f74e33faabcb67fa8f03769969a90600488de5ff4be"
+    },
+    {
+      "name": "dichasus-dc44.tfrecords",
+      "recording": "dichasus-dc44",
+      "id": 269463,
+      "bytes": 7185451092,
+      "checksum": {
+        "type": "MD5",
+        "value": "2a831f92a1e49dc614ddeb053f04b5ae"
+      },
+      "records": 13686,
+      "scene": "empty",
+      "gain_db": 66,
+      "condition": "empty_66dB",
+      "description": "Robot follows a trajectory consisting of north-south meanders the central \"lobby\" area of the hallway, very fast robot movement speed, partly LoS and partly NLoS. No obstacles in the hallway. Gain of all receivers is 66dB.",
+      "calibration_file": "reftx-offsets-dichasus-dc44.json",
+      "calibration_url": "https://dichasus.inue.uni-stuttgart.de/datasets/data/dichasus-dcxx/reftx-offsets-dichasus-dc44.json",
+      "calibration_sha256": "b1878395cecc376638c0ed8bc25cbeec2129a8d6d996977aeaaf5d92b2426b77"
+    }
+  ]
+}

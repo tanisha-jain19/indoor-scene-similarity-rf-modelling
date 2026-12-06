@@ -1,0 +1,33 @@
+{
+  "room": "nosofaroom",
+  "tx": [
+    6.596061217673398,
+    1.3592972432660688,
+    -4.154873511154265
+  ],
+  "rx": [
+    5.104953730956687,
+    1.1005831662786831,
+    -4.600486354116147
+  ],
+  "prediction": {
+    "path_count": 32.03623188567491,
+    "path_gain_db": -46.88479675292969,
+    "dominant_fraction": 0.8808897104263307,
+    "mean_delay_ns": 37.283277157707666,
+    "rms_delay_ns": 3.7639922025863757,
+    "delay_span_ns": 81.17575844246637,
+    "theta_rx_mean": 1.5548519183794658,
+    "theta_rx_std": 0.8129666360418002,
+    "theta_tx_mean": 1.5464736602306366,
+    "theta_tx_std": 0.813845092455546,
+    "phi_rx_sin": -0.07204839641003251,
+    "phi_rx_cos": 0.285993986452619,
+    "phi_rx_spread": 1.5649359295368195,
+    "phi_tx_sin": -0.19687497347344957,
+    "phi_tx_cos": -0.27193790557359665,
+    "phi_tx_spread": 1.4690265243848164
+  },
+  "sionna_imported": false,
+  "scope": "Same supplied room family, frequency and simulated physics only"
+}

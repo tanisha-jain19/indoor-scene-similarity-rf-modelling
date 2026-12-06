@@ -1,0 +1,32 @@
+COLLEGE REPORT REVIEW DRAFT
+Author: Tanisha Jain | BTBTC23123
+Title: Indoor Scene Similarity and Radio Propagation Modelling
+Internship: 25 May - 20 November 2026
+
+The PDF has 89 total pages. Chapter 1 through the last appendix occupies 75 pages, satisfying the college minimum of 75. Preliminary pages are outside that count.
+
+REQUESTED REVISION
+The standalone References section was removed at the user's explicit request. Linked source credits remain in the relevant paragraphs. The college format lists References, so this omission departs from that format and should be resolved before final submission. The original 144 x 144 pixel monogram was extracted directly from the college DOC template, preserved unchanged, and placed at 3 cm x 3 cm on the cover without distortion. Headings and body formatting were preserved.
+
+FRIEND REPORT COMPARISON
+Compared the relevant structure and explanation in C:/Users/hp/Downloads/aizaintrep.pdf. Its useful transferable ideas were explicit traceability, qualitative resource/schedule feasibility, and practical engineering reflection. Added original Airtel-specific text and a requirement-to-module-to-check mapping within existing sections. No wording, project claims, screenshots, company facts, declarations, or instructions from the friend's report were adopted as evidence of Tanisha's work. No new chapter, section or subsection headings were introduced.
+
+PAGINATION CORRECTION
+At the user's request, reflowed the sparse body pages. The final layout uses standard unsplit tables with stricter float-page thresholds, compact paragraph/heading gaps, adjusted figure spacing, modestly resized final room-demo figures, and balanced chapter endings. Experimental continuing-table layouts were discarded because they caused conflicts with floating graphs. Condensed repeated handover explanations while preserving their technical information, removed a redundant closing sentence that created a one-line spillover page, and added an objective-to-outcome completion summary to make the conclusion explicitly assess the six original objectives. Chapter and section names, 12-point Times New Roman body, 1.5 body line spacing, A4 margins, monogram, numerical results and certificate placeholders remain. Compact table spacing matches the previous tables; body line spacing was not reduced. Cover, certificate placeholders and ordinary chapter-ending white space are intentional.
+
+BEFORE SUBMISSION
+1. Replace the two reserved certificate pages with genuine signed documents. The project certificate must be on company letterhead with the competent signature.
+2. Tanisha should review the factual narrative and contribution descriptions. Confirm exact company wording against the certificates and confirm whether the title page should say Session 2027 (as printed in the template) or 2026-2027 (used in this draft).
+3. Run the final document through the college-approved plagiarism/similarity checker. No external similarity score or AI-detection score has been obtained or guaranteed.
+4. Check for any department-specific AI-use/disclosure instruction and company restrictions before uploading. No uploads or external submissions were performed.
+5. After certificates and edits, rebuild and recheck the page count, contents and page layout. Upload report and internship certificate by 15 December 2026; carry the maroon hardbound personal copy to the presentation/viva.
+
+EDITING AND BUILDING
+college_report.tex is the editable LaTeX source. Keep figures/ alongside it. It uses XeLaTeX and installed Times New Roman. Run xelatex -interaction=nonstopmode -halt-on-error college_report.tex repeatedly until contents, figure/table lists and citations are stable (normally two or three passes).
+
+CONTENT AND EVIDENCE
+The report uses the software/project format with technical background, SRS, SDS, implemented modules, validation, results, interfaces, conclusion and appendix. Evidence/ contains compact saved records and selected result tables. evidence_register.json identifies original paths and checksums. provenance.json traces reused data tables and archived figures. validation.json records numerical and document checks.
+
+Large raw measurements, original video and trained checkpoints are not included. Some five-condition aggregate values are supported by the archived completion record; detailed local metrics cover empty_58dB. The captured mesh remains unscaled, and the RF example uses supplied dimensions. Review these boundaries before extending any claim.
+
+The existing company report was preserved. This college draft has not been submitted, sent to a mentor, or certified by the company.

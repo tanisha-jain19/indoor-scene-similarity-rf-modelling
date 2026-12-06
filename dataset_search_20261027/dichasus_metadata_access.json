@@ -1,0 +1,124 @@
+{
+  "dichasus_current_spec.json": {
+    "url": "https://darus.uni-stuttgart.de/api/access/datafile/269444",
+    "bytes": 11645,
+    "sha256": "36cc686a5aa46199fb13ae021045e8f6a3250eee80860d6cadeed55cf0e18718"
+  },
+  "dichasus_catalog.json": {
+    "url": "https://darus.uni-stuttgart.de/api/datasets/:persistentId/?persistentId=doi:10.18419/DARUS-3831",
+    "bytes": 38297,
+    "sha256": "15bfc3a4cbfa85ea6f929706402d781afce0cc9e6f6f5085e85c44334dd28d97",
+    "files": [
+      {
+        "name": "dichasus-dc01.tfrecords",
+        "bytes": 16870531926,
+        "id": 269445
+      },
+      {
+        "name": "dichasus-dc02.tfrecords",
+        "bytes": 16473090272,
+        "id": 269446
+      },
+      {
+        "name": "dichasus-dc04.tfrecords",
+        "bytes": 25440466032,
+        "id": 269447
+      },
+      {
+        "name": "dichasus-dc10.tfrecords",
+        "bytes": 18238214236,
+        "id": 269464
+      },
+      {
+        "name": "dichasus-dc11.tfrecords",
+        "bytes": 16555518726,
+        "id": 269448
+      },
+      {
+        "name": "dichasus-dc12.tfrecords",
+        "bytes": 14671214768,
+        "id": 269465
+      },
+      {
+        "name": "dichasus-dc13.tfrecords",
+        "bytes": 3054577996,
+        "id": 269449
+      },
+      {
+        "name": "dichasus-dc14.tfrecords",
+        "bytes": 15021404442,
+        "id": 269450
+      },
+      {
+        "name": "dichasus-dc15.tfrecords",
+        "bytes": 4882704600,
+        "id": 269451
+      },
+      {
+        "name": "dichasus-dc20.tfrecords",
+        "bytes": 16562869034,
+        "id": 269452
+      },
+      {
+        "name": "dichasus-dc21.tfrecords",
+        "bytes": 13904157626,
+        "id": 269453
+      },
+      {
+        "name": "dichasus-dc30.tfrecords",
+        "bytes": 14895924184,
+        "id": 269454
+      },
+      {
+        "name": "dichasus-dc31.tfrecords",
+        "bytes": 2025009854,
+        "id": 269455
+      },
+      {
+        "name": "dichasus-dc32.tfrecords",
+        "bytes": 2359973890,
+        "id": 269456
+      },
+      {
+        "name": "dichasus-dc33.tfrecords",
+        "bytes": 9113856898,
+        "id": 269457
+      },
+      {
+        "name": "dichasus-dc34.tfrecords",
+        "bytes": 5181967140,
+        "id": 269458
+      },
+      {
+        "name": "dichasus-dc40.tfrecords",
+        "bytes": 10088822752,
+        "id": 269459
+      },
+      {
+        "name": "dichasus-dc41.tfrecords",
+        "bytes": 1723122204,
+        "id": 269460
+      },
+      {
+        "name": "dichasus-dc42.tfrecords",
+        "bytes": 1736772776,
+        "id": 269461
+      },
+      {
+        "name": "dichasus-dc43.tfrecords",
+        "bytes": 8127340560,
+        "id": 269462
+      },
+      {
+        "name": "dichasus-dc44.tfrecords",
+        "bytes": 7185451092,
+        "id": 269463
+      },
+      {
+        "name": "spec.json",
+        "bytes": 11645,
+        "id": 269444
+      }
+    ]
+  }
+}

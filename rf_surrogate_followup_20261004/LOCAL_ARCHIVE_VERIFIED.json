@@ -1,0 +1,11 @@
+{
+  "complete": true,
+  "archive": "RF_Surrogate_Followup_20261004.zip",
+  "bytes": 51798068,
+  "files": 50,
+  "sha256": "256a42c74f23eb55c8903d83f5e29a275b35f530e20b23873fc4236639940d3e",
+  "matches_drive_archive": true,
+  "crc_and_all_manifest_members_verified": true,
+  "extracted_directory": "saved_results",
+  "original_experiment_unchanged": true
+}

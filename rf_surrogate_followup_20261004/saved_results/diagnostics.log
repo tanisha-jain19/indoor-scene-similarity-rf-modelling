@@ -1,0 +1,42 @@
+PER-ROOM PRIMARY TEST
+         model        room            target      mae        r2
+original_fast nochairroom      path_gain_db 0.996973  0.880706
+original_fast nochairroom dominant_fraction 0.085073  0.268475
+original_fast nochairroom      rms_delay_ns 0.619971  0.281534
+original_fast  nosofaroom      path_gain_db 4.331249  0.747556
+original_fast  nosofaroom dominant_fraction 0.118708  0.125415
+original_fast  nosofaroom      rms_delay_ns 1.515188 -0.177317
+     followup nochairroom      path_gain_db 0.482664  0.972989
+     followup nochairroom dominant_fraction 0.078413  0.354121
+     followup nochairroom      rms_delay_ns 0.739994 -0.035210
+     followup  nosofaroom      path_gain_db 3.891918  0.695738
+     followup  nosofaroom dominant_fraction 0.102015  0.303818
+     followup  nosofaroom      rms_delay_ns 1.820155 -0.511512
+CV MEAN
+                                           mae        r2
+model             target                               
+original_settings dominant_fraction  0.081829  0.313482
+                  path_gain_db       2.442405  0.629020
+                  rms_delay_ns       0.946331 -0.227039
+selected_settings dominant_fraction  0.080517  0.340512
+                  path_gain_db       2.768666  0.641608
+                  rms_delay_ns       0.804784  0.051658
+EMBEDDINGS
+               room      split  original_cosine  followup_cosine
+          fullroom      train         0.122585         0.400786
+         nobedroom      train         0.210807         0.285206
+   nopartitionroom      train         0.353983         0.285750
+             room1      train         0.088114         0.181105
+             room2      train         0.262318         0.348686
+             room3      train         0.268982         0.362048
+             room5      train         0.086330         0.168001
+fullyfurnishedroom validation         0.273573         0.185232
+             room4 validation         0.428345         0.394235
+       nochairroom       test         0.619875         0.548392
+        nosofaroom       test        -0.060452        -0.093494
+ABLATION
+        features  delay_mae  delay_r2
+       original   1.201228 -0.189836
+    no_material   1.189763 -0.152768
+no_absolute_xyz   1.269445 -0.322020
+DIAGNOSTICS COMPLETE

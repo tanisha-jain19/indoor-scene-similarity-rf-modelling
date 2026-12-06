@@ -1,0 +1,10 @@
+import fs from 'node:fs/promises';
+import sharp from 'sharp';
+const d='C:/Users/hp/OneDrive/Documents/ChatGPT/Airtel_Similarity/tmp/wrf_deck';
+await sharp(d+'/comparisons.png').extract({left:0,top:0,width:1800,height:600}).toFile(d+'/comparison_two_rows.png');
+let s=await fs.readFile(d+'/build.mjs','utf8');
+s=s.replace("'Test 90\\nunseen positions'","'Test 90\\nnew positions'");
+s=s.replace("'comparisons.png',78,154,1122,375,{left:0,top:0,right:0,bottom:0.6667}","'comparison_two_rows.png',78,154,1122,375");
+s=s.replace("text(s,'WRF-GS+ | One-room experiment',52,691,347,21,12,false,'#7A8794');}","text(s,'WRF-GS+ | One-room experiment',52,691,347,21,12,false,'#7A8794');text(s,String(i+1),1201,691,35,21,12,false,'#7A8794');}");
+s=s.replace('WRFGS_One_Room_Results.pptx','WRFGS_One_Room_Presentation.pptx');
+await fs.writeFile(d+'/build.mjs',s);

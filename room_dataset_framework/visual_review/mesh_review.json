@@ -1,0 +1,15 @@
+{
+  "vertices": 467974,
+  "triangles": 919565,
+  "min": [
+    -1.0,
+    -1.0,
+    -1.0
+  ],
+  "max": [
+    0.984375,
+    0.984375,
+    0.984375
+  ],
+  "units": "Nerfstudio normalized coordinates; metric alignment NOT established"
+}

@@ -1,0 +1,495 @@
+{
+  "blender_version": "4.2.23 LTS",
+  "collections": [
+    {
+      "name": "Antenna-Arrays",
+      "hide_render": false,
+      "hide_viewport": false,
+      "objects": [
+        "antenna-array-north",
+        "antenna-array-north-patches",
+        "antenna-array-south",
+        "antenna-array-south-patches"
+      ],
+      "children": []
+    },
+    {
+      "name": "Environment",
+      "hide_render": false,
+      "hide_viewport": false,
+      "objects": [
+        "alumniwall",
+        "ceiling",
+        "concretewalls",
+        "floor",
+        "kitchenmirror",
+        "KNSW",
+        "KWEW",
+        "lobbyglass",
+        "northernwall",
+        "paperwall1",
+        "paperwall2",
+        "pillar",
+        "plasterboard",
+        "southernwall",
+        "Sun",
+        "ReflectionPlane"
+      ],
+      "children": []
+    },
+    {
+      "name": "North-West-Blocker-Wall",
+      "hide_render": false,
+      "hide_viewport": false,
+      "objects": [
+        "blocker-north-west-metal",
+        "blocker-north-west-wood"
+      ],
+      "children": []
+    },
+    {
+      "name": "South-West-Blocker-Wall",
+      "hide_render": false,
+      "hide_viewport": false,
+      "objects": [
+        "blocker-south-west-metal",
+        "blocker-south-west-wood"
+      ],
+      "children": []
+    }
+  ],
+  "objects": [
+    {
+      "name": "alumniwall",
+      "type": "MESH",
+      "collections": [
+        "Environment"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        2.3124799728393555,
+        0.7178702354431152,
+        1.8319001197814941
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "antenna-array-north",
+      "type": "MESH",
+      "collections": [
+        "Antenna-Arrays"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.3334999084472656,
+        0.112701416015625,
+        0.17462992668151855
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "antenna-array-north-patches",
+      "type": "MESH",
+      "collections": [
+        "Antenna-Arrays"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.3115200996398926,
+        0.10220146179199219,
+        0.15276002883911133
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "antenna-array-south",
+      "type": "MESH",
+      "collections": [
+        "Antenna-Arrays"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.34077024459838867,
+        0.08610153198242188,
+        0.1745699644088745
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "antenna-array-south-patches",
+      "type": "MESH",
+      "collections": [
+        "Antenna-Arrays"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.31860971450805664,
+        0.07680130004882812,
+        0.1527400016784668
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "blocker-north-west-metal",
+      "type": "MESH",
+      "collections": [
+        "North-West-Blocker-Wall"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        1.0077500343322754,
+        0.018768012523651123,
+        1.4418100118637085
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "blocker-north-west-wood",
+      "type": "MESH",
+      "collections": [
+        "North-West-Blocker-Wall"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        1.0854101181030273,
+        0.03645002841949463,
+        1.9967800378799438
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "blocker-south-west-metal",
+      "type": "MESH",
+      "collections": [
+        "South-West-Blocker-Wall"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.5240179896354675,
+        0.8747450113296509,
+        1.4431099891662598
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "blocker-south-west-wood",
+      "type": "MESH",
+      "collections": [
+        "South-West-Blocker-Wall"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.5745429992675781,
+        0.951335072517395,
+        1.985197901725769
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "ceiling",
+      "type": "MESH",
+      "collections": [
+        "Environment"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        35.906097412109375,
+        49.974300384521484,
+        0.02649998664855957
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "concretewalls",
+      "type": "MESH",
+      "collections": [
+        "Environment"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        3.442049741744995,
+        9.016526222229004,
+        3.0604653358459473
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "floor",
+      "type": "MESH",
+      "collections": [
+        "Environment"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        35.87770080566406,
+        50.040340423583984,
+        0.11816780269145966
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "kitchenmirror",
+      "type": "MESH",
+      "collections": [
+        "Environment"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        1.0428800582885742,
+        3.343971014022827,
+        1.0000640153884888
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "KNSW",
+      "type": "MESH",
+      "collections": [
+        "Environment"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.8325099945068359,
+        2.3462600708007812,
+        2.955510139465332
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "KWEW",
+      "type": "MESH",
+      "collections": [
+        "Environment"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        2.349409818649292,
+        0.8235597014427185,
+        2.9554500579833984
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "lobbyglass",
+      "type": "MESH",
+      "collections": [
+        "Environment"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        1.4627199172973633,
+        4.352799892425537,
+        3.057605504989624
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "northernwall",
+      "type": "MESH",
+      "collections": [
+        "Environment"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        2.21205997467041,
+        0.7889995574951172,
+        2.9551000595092773
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "paperwall1",
+      "type": "MESH",
+      "collections": [
+        "Environment"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.35868000984191895,
+        1.1437602043151855,
+        0.9620000123977661
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "paperwall2",
+      "type": "MESH",
+      "collections": [
+        "Environment"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.3583810329437256,
+        1.1496598720550537,
+        0.9635999202728271
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "pillar",
+      "type": "MESH",
+      "collections": [
+        "Environment"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.3600001335144043,
+        0.36000001430511475,
+        2.9555001258850098
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "plasterboard",
+      "type": "MESH",
+      "collections": [
+        "Environment"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        36.031410217285156,
+        50.16529083251953,
+        3.076200008392334
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "ReflectionPlane",
+      "type": "LIGHT_PROBE",
+      "collections": [
+        "Environment"
+      ],
+      "location": [
+        6.325805187225342,
+        -1.9470233917236328,
+        1.6021153926849365
+      ],
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "southernwall",
+      "type": "MESH",
+      "collections": [
+        "Environment"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        2.231459617614746,
+        0.7513008117675781,
+        2.9617021083831787
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "Sun",
+      "type": "LIGHT",
+      "collections": [
+        "Environment"
+      ],
+      "location": [
+        15.058013916015625,
+        -0.0036978721618652344,
+        11.13090705871582
+      ],
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hide_render": false
+    }
+  ]
+}

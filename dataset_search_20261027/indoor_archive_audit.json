@@ -1,0 +1,386 @@
+{
+  "indoor_README.md": {
+    "url": "https://zenodo.org/records/20411480/files/README.md?download=1",
+    "bytes": 10302,
+    "sha256": "2536e9915739d0df6adab56e9fb970cfeb271ccab273303951c7bf7b37e5a5d2"
+  },
+  "indoor_SHA256SUMS.txt": {
+    "url": "https://zenodo.org/records/20411480/files/SHA256SUMS.txt?download=1",
+    "bytes": 1190,
+    "sha256": "52bcd843ec11362e08a914ac9bd2e25bd09d108c2cd9378a9c934c8ac0672d83"
+  },
+  "pcd_rssi_toolbox.zip": {
+    "url": "https://zenodo.org/records/20411480/files/pcd_rssi_toolbox.zip?download=1",
+    "bytes": 10785866,
+    "sha256": "ed4d4c6ce7d595ed4983c1c881249efd1440aa1c18ac934cf75d2b24b3413c4c"
+  },
+  "archive_members": [
+    {
+      "name": "code/example_operations.ipynb",
+      "bytes": 1933031
+    },
+    {
+      "name": "code/fit_setup_1.png",
+      "bytes": 131856
+    },
+    {
+      "name": "code/RSSI_utils.py",
+      "bytes": 13925
+    },
+    {
+      "name": "code/RSSI_visual.py",
+      "bytes": 629
+    },
+    {
+      "name": "code/setups_metadata.csv",
+      "bytes": 2029
+    },
+    {
+      "name": "code/utils.py",
+      "bytes": 14337
+    },
+    {
+      "name": "data - point clouds/corridor_pcd_20250619_134851.ply",
+      "bytes": 3935813
+    },
+    {
+      "name": "data - point clouds/example_registration.ply",
+      "bytes": 8445674
+    },
+    {
+      "name": "data - point clouds/office_pcd_20250619_134824.ply",
+      "bytes": 3575573
+    },
+    {
+      "name": "data - RSSI/RSSI_raw_data.csv",
+      "bytes": 171385
+    },
+    {
+      "name": "data - RSSI/WiFi_RSSI_data2025-06-25_11-32-25.h5",
+      "bytes": 273216
+    },
+    {
+      "name": "examples/estimated_rssi_2.png",
+      "bytes": 180730
+    },
+    {
+      "name": "examples/fit_setup_1.png",
+      "bytes": 0
+    },
+    {
+      "name": "metadata/lidar_positions.csv",
+      "bytes": 367
+    },
+    {
+      "name": "metadata/setups_metadata.csv",
+      "bytes": 2029
+    }
+  ],
+  "archive_docs": {},
+  "published_member_checksums": {
+    "code/RSSI_utils.py": true,
+    "code/RSSI_visual.py": true,
+    "code/example_operations.ipynb": false,
+    "code/utils.py": true,
+    "data - RSSI/RSSI_raw_data.csv": true,
+    "data - RSSI/WiFi_RSSI_data2025-06-25_11-32-25.h5": true,
+    "data - point clouds/corridor_pcd_20250619_134851.ply": true,
+    "data - point clouds/example_registration.ply": true,
+    "data - point clouds/office_pcd_20250619_134824.ply": true,
+    "metadata/lidar_positions.csv": true,
+    "metadata/setups_metadata.csv": true,
+    "requirements.txt": "not_in_archive"
+  },
+  "raw_record_count": 1027,
+  "raw_counts_per_setup": {
+    "1": 52,
+    "2": 49,
+    "3": 51,
+    "4": 53,
+    "5": 52,
+    "6": 51,
+    "7": 52,
+    "8": 51,
+    "9": 52,
+    "10": 53,
+    "11": 52,
+    "12": 53,
+    "13": 50,
+    "14": 52,
+    "15": 49,
+    "16": 49,
+    "17": 52,
+    "18": 49,
+    "19": 52,
+    "20": 53
+  },
+  "hdf5_audit": {
+    "data - RSSI/WiFi_RSSI_data2025-06-25_11-32-25.h5": {
+      "ap_locations": {
+        "shape": [
+          20
+        ],
+        "dtype": "int64",
+        "values": [
+          1,
+          3,
+          5,
+          18,
+          30,
+          26,
+          25,
+          12,
+          33,
+          37,
+          44,
+          49,
+          1,
+          18,
+          26,
+          30,
+          20,
+          14,
+          35,
+          47
+        ],
+        "unique_count": 16
+      },
+      "data": {
+        "shape": [
+          20,
+          28,
+          30
+        ],
+        "dtype": "float64",
+        "nonzero_counts_per_setup": [
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53
+        ],
+        "nonzero_range": [
+          -82.0,
+          -19.0
+        ]
+      },
+      "indices": {
+        "shape": [
+          20,
+          28,
+          30
+        ],
+        "dtype": "float64",
+        "nonzero_counts_per_setup": [
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53
+        ]
+      },
+      "setup": {
+        "shape": [
+          20
+        ],
+        "dtype": "int64",
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "unique_count": 20
+      },
+      "fill_audit": [
+        {
+          "setup": 1,
+          "raw": 52,
+          "interpolated": 0,
+          "repeated_last_value": 1,
+          "matches_hdf5": true
+        },
+        {
+          "setup": 2,
+          "raw": 49,
+          "interpolated": 0,
+          "repeated_last_value": 4,
+          "matches_hdf5": true
+        },
+        {
+          "setup": 3,
+          "raw": 51,
+          "interpolated": 0,
+          "repeated_last_value": 2,
+          "matches_hdf5": true
+        },
+        {
+          "setup": 4,
+          "raw": 53,
+          "interpolated": 0,
+          "repeated_last_value": 0,
+          "matches_hdf5": true
+        },
+        {
+          "setup": 5,
+          "raw": 52,
+          "interpolated": 1,
+          "repeated_last_value": 0,
+          "matches_hdf5": true
+        },
+        {
+          "setup": 6,
+          "raw": 51,
+          "interpolated": 0,
+          "repeated_last_value": 2,
+          "matches_hdf5": true
+        },
+        {
+          "setup": 7,
+          "raw": 52,
+          "interpolated": 1,
+          "repeated_last_value": 0,
+          "matches_hdf5": true
+        },
+        {
+          "setup": 8,
+          "raw": 51,
+          "interpolated": 0,
+          "repeated_last_value": 2,
+          "matches_hdf5": true
+        },
+        {
+          "setup": 9,
+          "raw": 52,
+          "interpolated": 0,
+          "repeated_last_value": 1,
+          "matches_hdf5": true
+        },
+        {
+          "setup": 10,
+          "raw": 53,
+          "interpolated": 0,
+          "repeated_last_value": 0,
+          "matches_hdf5": true
+        },
+        {
+          "setup": 11,
+          "raw": 52,
+          "interpolated": 0,
+          "repeated_last_value": 1,
+          "matches_hdf5": true
+        },
+        {
+          "setup": 12,
+          "raw": 53,
+          "interpolated": 0,
+          "repeated_last_value": 0,
+          "matches_hdf5": true
+        },
+        {
+          "setup": 13,
+          "raw": 50,
+          "interpolated": 0,
+          "repeated_last_value": 3,
+          "matches_hdf5": true
+        },
+        {
+          "setup": 14,
+          "raw": 52,
+          "interpolated": 1,
+          "repeated_last_value": 0,
+          "matches_hdf5": true
+        },
+        {
+          "setup": 15,
+          "raw": 49,
+          "interpolated": 0,
+          "repeated_last_value": 4,
+          "matches_hdf5": true
+        },
+        {
+          "setup": 16,
+          "raw": 49,
+          "interpolated": 0,
+          "repeated_last_value": 4,
+          "matches_hdf5": true
+        },
+        {
+          "setup": 17,
+          "raw": 52,
+          "interpolated": 0,
+          "repeated_last_value": 1,
+          "matches_hdf5": true
+        },
+        {
+          "setup": 18,
+          "raw": 49,
+          "interpolated": 0,
+          "repeated_last_value": 4,
+          "matches_hdf5": true
+        },
+        {
+          "setup": 19,
+          "raw": 52,
+          "interpolated": 0,
+          "repeated_last_value": 1,
+          "matches_hdf5": true
+        },
+        {
+          "setup": 20,
+          "raw": 53,
+          "interpolated": 0,
+          "repeated_last_value": 0,
+          "matches_hdf5": true
+        }
+      ],
+      "filled_cells_total": 33
+    }
+  }
+}

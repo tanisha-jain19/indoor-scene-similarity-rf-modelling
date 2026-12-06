@@ -1,0 +1,57 @@
+{
+  "status": "measured pilot targets ready",
+  "records": 3282,
+  "shape": [
+    3282,
+    2,
+    32,
+    64
+  ],
+  "split_counts": {
+    "guard_excluded": 412,
+    "train": 2441,
+    "validation": 303,
+    "test": 126
+  },
+  "spatial_cell_m": 0.75,
+  "minimum_cross_split_xy_distance_m": 0.2,
+  "split_seed": 20261031,
+  "train_reference_power": [
+    22.652957916259766,
+    31.769079208374023
+  ],
+  "normalization": "10log10(P/train_99.9_percentile), clipped [-40,0] dB, mapped to [0,1]",
+  "target": "64-tone frequency-dependent conventional beamforming, 32 antennas per array, incoherent frequency mean",
+  "representation": "64x32 pinhole direction grid, 120deg x90deg; sampled grid exceeds physical angular resolution",
+  "assignment_reference": "https://dichasus.inue.uni-stuttgart.de/tutorials/tutorial/calibration/",
+  "coordinate_convention": "front-view assignments: columns along -camera_right; rows along -camera_up",
+  "assumptions": [
+    "plane-wave narrow-aperture model per subcarrier",
+    "array roll inferred from world vertical and boresight",
+    "only forward hemisphere; planar-array front/back ambiguity remains",
+    "no inter-array coherent fusion",
+    "dc41 trajectory pilot only; no full dcxx or complex-CSI recovery claim"
+  ],
+  "diagnostics": [
+    {
+      "array": 0,
+      "train_samples": 153,
+      "strongest_peak_to_tx_angle_quantiles_deg": [
+        3.3159168057418116,
+        8.219729250870273,
+        17.20961299460551
+      ],
+      "meaning": "Diagnostic only; multipath, beamwidth and calibration affect this angle."
+    },
+    {
+      "array": 1,
+      "train_samples": 153,
+      "strongest_peak_to_tx_angle_quantiles_deg": [
+        2.578490189073926,
+        8.576313919414416,
+        20.450465454696083
+      ],
+      "meaning": "Diagnostic only; multipath, beamwidth and calibration affect this angle."
+    }
+  ]
+}

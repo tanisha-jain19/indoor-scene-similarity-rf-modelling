@@ -1,0 +1,80 @@
+Collecting sionna-rt==1.2.1
+  Downloading sionna_rt-1.2.1-py3-none-any.whl.metadata (4.8 kB)
+Requirement already satisfied: scikit-learn==1.6.1 in /usr/local/lib/python3.13/dist-packages (1.6.1)
+Collecting mitsuba==3.7.1 (from sionna-rt==1.2.1)
+  Downloading mitsuba-3.7.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.9 kB)
+Collecting drjit==1.2.0 (from sionna-rt==1.2.1)
+  Downloading drjit-1.2.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.1 kB)
+Requirement already satisfied: matplotlib>=3.10 in /usr/local/lib/python3.13/dist-packages (from sionna-rt==1.2.1) (3.10.0)
+Requirement already satisfied: scipy>=1.14.1 in /usr/local/lib/python3.13/dist-packages (from sionna-rt==1.2.1) (1.16.3)
+Requirement already satisfied: numpy>=1.26 in /usr/local/lib/python3.13/dist-packages (from sionna-rt==1.2.1) (2.1.3)
+Collecting importlib_resources>=6.4.5 (from sionna-rt==1.2.1)
+  Downloading importlib_resources-7.1.0-py3-none-any.whl.metadata (4.0 kB)
+Collecting ipywidgets>=8.1.5 (from sionna-rt==1.2.1)
+  Downloading ipywidgets-8.1.9-py3-none-any.whl.metadata (2.4 kB)
+Collecting pythreejs>=2.4.2 (from sionna-rt==1.2.1)
+  Downloading pythreejs-2.4.2-py3-none-any.whl.metadata (5.4 kB)
+Requirement already satisfied: typing-extensions>=4.12.2 in /usr/local/lib/python3.13/dist-packages (from sionna-rt==1.2.1) (4.16.0)
+Requirement already satisfied: joblib>=1.2.0 in /usr/local/lib/python3.13/dist-packages (from scikit-learn==1.6.1) (1.6.0)
+Requirement already satisfied: threadpoolctl>=3.1.0 in /usr/local/lib/python3.13/dist-packages (from scikit-learn==1.6.1) (3.7.0)
+Collecting comm>=0.1.3 (from ipywidgets>=8.1.5->sionna-rt==1.2.1)
+  Downloading comm-0.2.3-py3-none-any.whl.metadata (3.7 kB)
+Requirement already satisfied: ipython>=6.1.0 in /usr/local/lib/python3.13/dist-packages (from ipywidgets>=8.1.5->sionna-rt==1.2.1) (7.34.0)
+Requirement already satisfied: traitlets>=4.3.1 in /usr/local/lib/python3.13/dist-packages (from ipywidgets>=8.1.5->sionna-rt==1.2.1) (5.7.1)
+Collecting widgetsnbextension~=4.0.16 (from ipywidgets>=8.1.5->sionna-rt==1.2.1)
+  Downloading widgetsnbextension-4.0.16-py3-none-any.whl.metadata (1.6 kB)
+Requirement already satisfied: jupyterlab_widgets~=3.0.17 in /usr/local/lib/python3.13/dist-packages (from ipywidgets>=8.1.5->sionna-rt==1.2.1) (3.0.17)
+Requirement already satisfied: cloudpickle>=3.0 in /usr/local/lib/python3.13/dist-packages (from joblib>=1.2.0->scikit-learn==1.6.1) (3.1.2)
+Requirement already satisfied: contourpy>=1.0.1 in /usr/local/lib/python3.13/dist-packages (from matplotlib>=3.10->sionna-rt==1.2.1) (1.4.0)
+Requirement already satisfied: cycler>=0.10 in /usr/local/lib/python3.13/dist-packages (from matplotlib>=3.10->sionna-rt==1.2.1) (0.12.1)
+Requirement already satisfied: fonttools>=4.22.0 in /usr/local/lib/python3.13/dist-packages (from matplotlib>=3.10->sionna-rt==1.2.1) (4.65.0)
+Requirement already satisfied: kiwisolver>=1.3.1 in /usr/local/lib/python3.13/dist-packages (from matplotlib>=3.10->sionna-rt==1.2.1) (1.5.1)
+Requirement already satisfied: packaging>=20.0 in /usr/local/lib/python3.13/dist-packages (from matplotlib>=3.10->sionna-rt==1.2.1) (26.3)
+Requirement already satisfied: pillow>=8 in /usr/local/lib/python3.13/dist-packages (from matplotlib>=3.10->sionna-rt==1.2.1) (11.3.0)
+Requirement already satisfied: pyparsing>=2.3.1 in /usr/local/lib/python3.13/dist-packages (from matplotlib>=3.10->sionna-rt==1.2.1) (3.3.2)
+Requirement already satisfied: python-dateutil>=2.7 in /usr/local/lib/python3.13/dist-packages (from matplotlib>=3.10->sionna-rt==1.2.1) (2.9.0.post0)
+Collecting ipydatawidgets>=1.1.1 (from pythreejs>=2.4.2->sionna-rt==1.2.1)
+  Downloading ipydatawidgets-4.3.5-py2.py3-none-any.whl.metadata (1.4 kB)
+Requirement already satisfied: traittypes>=0.2.0 in /usr/local/lib/python3.13/dist-packages (from ipydatawidgets>=1.1.1->pythreejs>=2.4.2->sionna-rt==1.2.1) (0.2.3)
+Requirement already satisfied: setuptools>=18.5 in /usr/local/lib/python3.13/dist-packages (from ipython>=6.1.0->ipywidgets>=8.1.5->sionna-rt==1.2.1) (80.10.2)
+Collecting jedi>=0.16 (from ipython>=6.1.0->ipywidgets>=8.1.5->sionna-rt==1.2.1)
+  Downloading jedi-0.20.0-py2.py3-none-any.whl.metadata (23 kB)
+Requirement already satisfied: decorator in /usr/local/lib/python3.13/dist-packages (from ipython>=6.1.0->ipywidgets>=8.1.5->sionna-rt==1.2.1) (4.4.2)
+Requirement already satisfied: pickleshare in /usr/local/lib/python3.13/dist-packages (from ipython>=6.1.0->ipywidgets>=8.1.5->sionna-rt==1.2.1) (0.7.5)
+Requirement already satisfied: prompt-toolkit!=3.0.0,!=3.0.1,<3.1.0,>=2.0.0 in /usr/local/lib/python3.13/dist-packages (from ipython>=6.1.0->ipywidgets>=8.1.5->sionna-rt==1.2.1) (3.0.53)
+Requirement already satisfied: pygments in /usr/local/lib/python3.13/dist-packages (from ipython>=6.1.0->ipywidgets>=8.1.5->sionna-rt==1.2.1) (2.21.0)
+Requirement already satisfied: backcall in /usr/local/lib/python3.13/dist-packages (from ipython>=6.1.0->ipywidgets>=8.1.5->sionna-rt==1.2.1) (0.2.0)
+Requirement already satisfied: matplotlib-inline in /usr/local/lib/python3.13/dist-packages (from ipython>=6.1.0->ipywidgets>=8.1.5->sionna-rt==1.2.1) (0.2.2)
+Requirement already satisfied: pexpect>4.3 in /usr/local/lib/python3.13/dist-packages (from ipython>=6.1.0->ipywidgets>=8.1.5->sionna-rt==1.2.1) (4.9.0)
+Requirement already satisfied: six>=1.5 in /usr/local/lib/python3.13/dist-packages (from python-dateutil>=2.7->matplotlib>=3.10->sionna-rt==1.2.1) (1.17.0)
+Requirement already satisfied: parso<0.9.0,>=0.8.6 in /usr/local/lib/python3.13/dist-packages (from jedi>=0.16->ipython>=6.1.0->ipywidgets>=8.1.5->sionna-rt==1.2.1) (0.8.7)
+Requirement already satisfied: ptyprocess>=0.5 in /usr/local/lib/python3.13/dist-packages (from pexpect>4.3->ipython>=6.1.0->ipywidgets>=8.1.5->sionna-rt==1.2.1) (0.7.0)
+Requirement already satisfied: wcwidth>=0.1.4 in /usr/local/lib/python3.13/dist-packages (from prompt-toolkit!=3.0.0,!=3.0.1,<3.1.0,>=2.0.0->ipython>=6.1.0->ipywidgets>=8.1.5->sionna-rt==1.2.1) (0.8.3)
+Downloading sionna_rt-1.2.1-py3-none-any.whl (8.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.4/8.4 MB 4.9 MB/s eta 0:00:00
+Downloading drjit-1.2.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (5.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.0/5.0 MB 3.3 MB/s eta 0:00:00
+Downloading mitsuba-3.7.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (63.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 63.0/63.0 MB 2.3 MB/s eta 0:00:00
+Downloading importlib_resources-7.1.0-py3-none-any.whl (37 kB)
+Downloading ipywidgets-8.1.9-py3-none-any.whl (140 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.1/140.1 kB 11.3 MB/s eta 0:00:00
+Downloading pythreejs-2.4.2-py3-none-any.whl (3.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.4/3.4 MB 88.9 MB/s eta 0:00:00
+Downloading comm-0.2.3-py3-none-any.whl (7.3 kB)
+Downloading ipydatawidgets-4.3.5-py2.py3-none-any.whl (271 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 271.7/271.7 kB 23.8 MB/s eta 0:00:00
+Downloading widgetsnbextension-4.0.16-py3-none-any.whl (2.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 75.5 MB/s eta 0:00:00
+Downloading jedi-0.20.0-py2.py3-none-any.whl (4.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 49.5 MB/s eta 0:00:00
+Installing collected packages: widgetsnbextension, jedi, importlib_resources, drjit, comm, mitsuba, ipywidgets, ipydatawidgets, pythreejs, sionna-rt
+  Attempting uninstall: widgetsnbextension
+    Found existing installation: widgetsnbextension 3.6.10
+    Uninstalling widgetsnbextension-3.6.10:
+      Successfully uninstalled widgetsnbextension-3.6.10
+  Attempting uninstall: ipywidgets
+    Found existing installation: ipywidgets 7.7.1
+    Uninstalling ipywidgets-7.7.1:
+      Successfully uninstalled ipywidgets-7.7.1
+Successfully installed comm-0.2.3 drjit-1.2.0 importlib_resources-7.1.0 ipydatawidgets-4.3.5 ipywidgets-8.1.9 jedi-0.20.0 mitsuba-3.7.1 pythreejs-2.4.2 sionna-rt-1.2.1 widgetsnbextension-4.0.16

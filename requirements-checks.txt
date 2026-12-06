@@ -1,0 +1,2 @@
+# Minimal environment for repository verification and analytical RF tests.
+numpy==1.26.4

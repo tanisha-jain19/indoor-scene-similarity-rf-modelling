@@ -1,0 +1,32 @@
+g-info/top_level.txt
+  writing manifest file 'simple_knn.egg-info/SOURCES.txt'
+  reading manifest file 'simple_knn.egg-info/SOURCES.txt'
+  writing manifest file 'simple_knn.egg-info/SOURCES.txt'
+  Copying simple_knn.egg-info to build/bdist.linux-x86_64/wheel/./simple_knn-0.0.0-py3.13.egg-info
+  running install_scripts
+  creating build/bdist.linux-x86_64/wheel/simple_knn-0.0.0.dist-info/WHEEL
+  creating '/tmp/pip-ephem-wheel-cache-pip5qoi1/wheels/af/3e/19/5c3516addf648f06c85d7dcf612b164a36ec5b15f76166f698/tmpswqtdr7s/.tmp-x4j2mnk3/simple_knn-0.0.0-cp313-cp313-linux_x86_64.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+  adding 'simple_knn/_C.cpython-313-x86_64-linux-gnu.so'
+  adding 'simple_knn-0.0.0.dist-info/METADATA'
+  adding 'simple_knn-0.0.0.dist-info/WHEEL'
+  adding 'simple_knn-0.0.0.dist-info/top_level.txt'
+  adding 'simple_knn-0.0.0.dist-info/RECORD'
+  removing build/bdist.linux-x86_64/wheel
+  Building wheel for simple_knn (pyproject.toml): finished with status 'done'
+  Created wheel for simple_knn: filename=simple_knn-0.0.0-cp313-cp313-linux_x86_64.whl size=3218331 sha256=b09cd0bd2a8260232e54edc9d4c92bfbd2b8e1dbe55e416443a3fb4ae0d910fd
+  Stored in directory: /tmp/pip-ephem-wheel-cache-pip5qoi1/wheels/af/3e/19/5c3516addf648f06c85d7dcf612b164a36ec5b15f76166f698
+Successfully built simple_knn
+Installing collected packages: simple_knn
+Successfully installed simple_knn-0.0.0
+
+CUDA EXTENSIONS BUILT AND KNN KERNEL EXECUTED
+STAGE COMPLETE: renderer_build
+
+STAGE START: full_preprocessing
+RESUME: verified completed dichasus-dc41
+RESUME: verified completed dichasus-dc01
+RESUME: verified completed dichasus-dc02
+RESUME: verified completed dichasus-dc04
+RESUME: verified completed dichasus-dc10
+DOWNLOAD dichasus-dc11 2.3% 24.8 MB/s
+DOWNLOAD dichasus-dc11 4.8% 25.9 MB/s

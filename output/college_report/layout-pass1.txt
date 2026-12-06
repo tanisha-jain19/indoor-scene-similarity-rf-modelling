@@ -1,0 +1,150 @@
+This is XeTeX, Version 3.141592653-2.6-0.999995 (MiKTeX 24.1) (preloaded format=xelatex.fmt)
+ restricted \write18 enabled.
+entering extended mode
+(college_report.tex
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-04>
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/base\report.cls
+Document Class: report 2023/05/17 v1.4n Standard LaTeX document class
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/base\size12.clo))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cfg))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/fontspec\fontspec.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/l3packages/xparse\xparse.s
+ty (C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/l3kernel\expl3.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-xetex.
+def)))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/fontspec\fontspec-xetex.st
+y (C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/fontspec\fontspec.cfg)))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/setspace\setspace.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.cfg)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\xetex.def)))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/tools\tabularx.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
+For additional information on amsmath, use the `?' option.
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/float\float.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/placeins\placeins.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/titlesec\titlesec.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/tools\longtable.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarerr.sty)
+ (C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/kvdefinekeys\kvdefinekey
+s.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pdfescape\pdfescape.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pdftexcmds.st
+y)) (C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/letltxmacro\letltxmacro.st
+y) (C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/auxhook\auxhook.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refcount.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/gettitlestring\gettitles
+tring.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.sty)))
+ (C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bigintcalc.st
+y)) (C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/base\atbegshi-ltx.sty)
+) (C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hxetex.def
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\stringenc.sty)
+
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerunfilech
+eck.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounter\uniquecoun
+ter.sty))) (college_report.aux)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/base\ts1cmr.fd)
+*geometry* driver: auto-detecting
+*geometry* detected driver: xetex
+(college_report.out) (college_report.out) [1] [1] [2] [3] [4]
+(college_report.toc
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd) [5]
+[6]) [7] (college_report.lof
+Underfull \hbox (badness 6032) in paragraph at lines 13--13
+ [][] [][]\TU/TimesNewRoman(0)/m/n/12 Archived multiview similarity heatmap fro
+m the combined- 
+[8] [9]) [10] (college_report.lot [11] [12]) [13] [14]
+Chapter 1.
+[1] [2] [3] [4] [5]
+Chapter 2.
+[6] [7] [8] [9]
+Underfull \hbox (badness 1087) in paragraph at lines 363--364
+[]\TU/TimesNewRoman(0)/m/n/12 The related methods are presented to explain impl
+emented dependencies and
+[10]
+Chapter 3.
+[11] [12] [13] [14] [15] [16] [17]
+Chapter 4.
+[18] [19] [20] [21] [22] [23] [24] [25]
+Chapter 5.
+[26] [27] [28] [29] [30] [31] [32] [33]
+Underfull \hbox (badness 1484) in paragraph at lines 951--952
+\TU/TimesNewRoman(0)/m/n/12 The eleven matched configurations produce fifty-fiv
+e unique room pairs. I
+[34] [35] [36]
+Overfull \vbox (306.18192pt too high) has occurred while \output is active
+[37] [38] [39] [40] [41] [42] [43] [44] [45] [46] [47] [48] [49] [50] [51]
+[52] [53]
+Chapter 6.
+[54] [55] [56] [57] [58] [59] [60] [61]
+Chapter 7.
+
+Underfull \hbox (badness 10000) in alignment at lines 1744--1748
+[] [] [] [] [] []
+
+Underfull \hbox (badness 10000) in alignment at lines 1748--1750
+[] [] [] [] [] []
+
+Underfull \hbox (badness 10000) in alignment at lines 1750--1752
+[] [] [] [] [] []
+
+Underfull \hbox (badness 10000) in alignment at lines 1752--1752
+[] [] [] [] [] []
+
+Underfull \hbox (badness 10000) in alignment at lines 1752--1758
+[] [] [] [] [] []
+[62] [63]
+Underfull \hbox (badness 10000) in alignment at lines 1835--1839
+[] [] [] [] [] []
+
+Underfull \hbox (badness 10000) in alignment at lines 1839--1841
+[] [] [] [] [] []
+
+Underfull \hbox (badness 10000) in alignment at lines 1841--1843
+[] [] [] [] [] []
+
+Underfull \hbox (badness 10000) in alignment at lines 1843--1843
+[] [] [] [] [] []
+
+Underfull \hbox (badness 10000) in alignment at lines 1843--1867
+[] [] [] [] [] []
+[64] [65] [66] [67] [68] [69] [70] [71] [72] [73]
+Chapter 8.
+[74] [75] [76] [77]
+Chapter 9.
+[78] [79] [80]
+Appendix A.
+[81] [82] [83] [84] (college_report.aux) )
+(see the transcript file for additional information)
+Output written on college_report.pdf (99 pages).
+Transcript written on college_report.log.

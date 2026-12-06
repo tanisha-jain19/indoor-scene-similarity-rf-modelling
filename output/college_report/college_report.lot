@@ -1,0 +1,68 @@
+\contentsline {table}{\numberline {1}{\ignorespaces Abbreviations used in the report}}{xiii}{table.0.1}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {1.1}{\ignorespaces Objectives and the evidence used to assess them}}{2}{table.1.1}%
+\contentsline {table}{\numberline {1.2}{\ignorespaces Milestones associated with the saved internship outputs}}{4}{table.1.2}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {2.1}{\ignorespaces Role of existing methods and the local implementation}}{9}{table.2.1}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{\ignorespaces Functional requirement specification}}{11}{table.3.1}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Input and output contracts by workflow}}{12}{table.3.2}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Quality requirements and their practical interpretation}}{12}{table.3.3}%
+\contentsline {table}{\numberline {3.4}{\ignorespaces Software dependencies used across the project}}{13}{table.3.4}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {4.1}{\ignorespaces Module responsibilities in the system}}{16}{table.4.1}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Logical data entities and identifying fields}}{17}{table.4.2}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Design decisions and their consequences}}{22}{table.4.3}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {5.1}{\ignorespaces Object-origin coordinates exported for the full-room configuration}}{26}{table.5.1}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Object inventory differences across the eleven exported configurations}}{27}{table.5.2}%
+\contentsline {table}{\numberline {5.3}{\ignorespaces Worked coordinate differences for the bed and sofa in the full-room export}}{27}{table.5.3}%
+\contentsline {table}{\numberline {5.4}{\ignorespaces RF quantities used to explain link and room summaries}}{29}{table.5.4}%
+\contentsline {table}{\numberline {5.5}{\ignorespaces Leave-one-receiver-out agreement summarized across configurations}}{31}{table.5.5}%
+\contentsline {table}{\numberline {5.6}{\ignorespaces Training and evaluation arrangement for the one-room adaptation}}{33}{table.5.6}%
+\contentsline {table}{\numberline {5.7}{\ignorespaces Dataset construction and split for the RF surrogate}}{36}{table.5.7}%
+\contentsline {table}{\numberline {5.8}{\ignorespaces Input feature families supplied to the descriptor predictor}}{37}{table.5.8}%
+\contentsline {table}{\numberline {5.9}{\ignorespaces Primary target units and meanings for the RF descriptor surrogate}}{37}{table.5.9}%
+\contentsline {table}{\numberline {5.10}{\ignorespaces Example processing stages for one surrogate query}}{38}{table.5.10}%
+\contentsline {table}{\numberline {5.11}{\ignorespaces Candidate dataset families considered during the measured-data audit}}{40}{table.5.11}%
+\contentsline {table}{\numberline {5.12}{\ignorespaces Preparation stages for the measured pilot targets}}{41}{table.5.12}%
+\contentsline {table}{\numberline {5.13}{\ignorespaces Pilot split and the role of each record group}}{42}{table.5.13}%
+\contentsline {table}{\numberline {5.14}{\ignorespaces Recording families grouped by condition for the expanded hallway work}}{43}{table.5.14}%
+\contentsline {table}{\numberline {5.15}{\ignorespaces Raw acquisition accounting before split and guard exclusions}}{43}{table.5.15}%
+\contentsline {table}{\numberline {5.16}{\ignorespaces Recorded outputs from the visual reconstruction demonstration}}{45}{table.5.16}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {6.1}{\ignorespaces Geometry and scene-comparison checks}}{49}{table.6.1}%
+\contentsline {table}{\numberline {6.2}{\ignorespaces Selected RF consistency checks}}{50}{table.6.2}%
+\contentsline {table}{\numberline {6.3}{\ignorespaces Example endpoint distances and direct-path travel times in the dimension-based room}}{50}{table.6.3}%
+\contentsline {table}{\numberline {6.4}{\ignorespaces Evaluation separation by experiment}}{51}{table.6.4}%
+\contentsline {table}{\numberline {6.5}{\ignorespaces Saved-model and target reproduction checks}}{52}{table.6.5}%
+\contentsline {table}{\numberline {6.6}{\ignorespaces Functional test cases and acceptance outcomes}}{52}{table.6.6}%
+\contentsline {table}{\numberline {6.7}{\ignorespaces Traceability from functional requirements to implementation and verification}}{53}{table.6.7}%
+\contentsline {table}{\numberline {6.8}{\ignorespaces Timing boundaries used in the report}}{55}{table.6.8}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {7.1}{\ignorespaces Distinct-pair visual similarity summaries from the two early archives}}{56}{table.7.1}%
+\contentsline {table}{\numberline {7.2}{\ignorespaces Agreement between structural and RF pairwise scores across eleven rooms}}{57}{table.7.2}%
+\contentsline {table}{\numberline {7.3}{\ignorespaces Examples with large differences between structural and mapped RF similarity}}{58}{table.7.3}%
+\contentsline {table}{\numberline {7.4}{\ignorespaces Room-specific agreement after omitting one receiver from the RF summary}}{58}{table.7.4}%
+\contentsline {table}{\numberline {7.5}{\ignorespaces One-room WRF-GS+ results on ninety reserved test positions}}{59}{table.7.5}%
+\contentsline {table}{\numberline {7.6}{\ignorespaces Original fast surrogate accuracy across both held-out configurations}}{60}{table.7.6}%
+\contentsline {table}{\numberline {7.7}{\ignorespaces Overall surrogate follow-up comparison on the observed test configurations}}{61}{table.7.7}%
+\contentsline {table}{\numberline {7.8}{\ignorespaces Delay-spread diagnostic errors across held-out training configurations}}{61}{table.7.8}%
+\contentsline {table}{\numberline {7.9}{\ignorespaces Cosine agreement between predicted and reference surrogate room embeddings}}{62}{table.7.9}%
+\contentsline {table}{\numberline {7.10}{\ignorespaces Warm timing results from the controlled same-runtime benchmark}}{63}{table.7.10}%
+\contentsline {table}{\numberline {7.11}{\ignorespaces Measured dc41 pilot results on the spatially held-out test records}}{63}{table.7.11}%
+\contentsline {table}{\numberline {7.12}{\ignorespaces Detailed empty-hallway 58 dB condition results}}{64}{table.7.12}%
+\contentsline {table}{\numberline {7.13}{\ignorespaces Room-framework outcomes and their meaning}}{65}{table.7.13}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {8.1}{\ignorespaces Interfaces and the task supported by each}}{66}{table.8.1}%
+\contentsline {table}{\numberline {8.2}{\ignorespaces Saved no-chair query 1485 as an example of prediction units}}{67}{table.8.2}%
+\contentsline {table}{\numberline {8.3}{\ignorespaces Reusable outputs and the question each one supports}}{68}{table.8.3}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {9.1}{\ignorespaces Completion of the internship objectives}}{70}{table.9.1}%
+\contentsline {table}{\numberline {9.2}{\ignorespaces Observed limitations and the next experiments they motivate}}{71}{table.9.2}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {A.1}{\ignorespaces Original fast-model errors for all sixteen descriptors on the 320 test links}}{72}{table.A.1}%
+\contentsline {table}{\numberline {A.2}{\ignorespaces Descriptor conventions used when reading the output}}{73}{table.A.2}%
+\contentsline {table}{\numberline {A.3}{\ignorespaces Warm benchmark medians grouped by held-out configuration}}{73}{table.A.3}%
+\contentsline {table}{\numberline {A.4}{\ignorespaces Different target conventions in simulated and measured directional images}}{74}{table.A.4}%
+\contentsline {table}{\numberline {A.5}{\ignorespaces Primary local implementation and result locations}}{75}{table.A.5}%

@@ -1,0 +1,392 @@
+[
+  {
+    "type": "figure",
+    "file": "project_flow.png",
+    "caption": "Logical progression of the internship. Later stages address limitations or input needs identified during earlier work.",
+    "source": "new explanatory diagram"
+  },
+  {
+    "type": "table",
+    "source_subsection": "Six months of work",
+    "source": "output/internship_report/report.tex",
+    "caption": "Milestones associated with the saved internship outputs"
+  },
+  {
+    "type": "figure",
+    "file": "use_cases.png",
+    "caption": "Primary use cases and the users of the experiment software.",
+    "source": "new explanatory diagram"
+  },
+  {
+    "type": "figure",
+    "file": "data_model.png",
+    "caption": "Logical entity relationships implemented through files. A query can be evaluated by multiple model runs.",
+    "source": "new explanatory diagram"
+  },
+  {
+    "type": "figure",
+    "file": "surrogate_sequence.png",
+    "caption": "Sequence of a repeated surrogate query after loading the scene and model.",
+    "source": "new explanatory diagram"
+  },
+  {
+    "type": "figure",
+    "file": "measured_flow.png",
+    "caption": "Measured-data processing and evaluation flow. Array-specific calibration and spatial grouping belong to the input contract.",
+    "source": "new explanatory diagram"
+  },
+  {
+    "type": "figure",
+    "file": "capture_flow.png",
+    "caption": "Capture-to-RF workflow with a metric geometry acceptance gate. The completed RF example uses a dimension-based room.",
+    "source": "new explanatory diagram"
+  },
+  {
+    "type": "figure",
+    "file": "fig01.jpg",
+    "caption": "Four archived views of an early room scene. Multiple views expose surfaces that are hidden from a single camera.",
+    "source": "archived internship output"
+  },
+  {
+    "type": "figure",
+    "file": "fig02.png",
+    "caption": "Archived multiview similarity heatmap from the combined-embedding experiment. The scores describe the selected feature representation.",
+    "source": "archived internship output"
+  },
+  {
+    "type": "figure",
+    "file": "matched_views.jpg",
+    "caption": "Archived scene series compared at matching nominal camera angles. Source series labels identify the corresponding image sets.",
+    "source": "archived internship output"
+  },
+  {
+    "type": "figure",
+    "file": "fig03.png",
+    "caption": "Archived Blender view of the controlled room assets used during the scene-comparison work.",
+    "source": "archived internship output"
+  },
+  {
+    "type": "table",
+    "source_subsection": "The full-room coordinate record",
+    "source": "output/internship_report/report.tex",
+    "caption": "Object-origin coordinates exported for the full-room configuration"
+  },
+  {
+    "type": "table",
+    "source_subsection": "What changed across configurations",
+    "source": "output/internship_report/report.tex",
+    "caption": "Object inventory differences across the eleven exported configurations"
+  },
+  {
+    "type": "figure",
+    "file": "fig04.png",
+    "caption": "Saved structural similarity heatmap derived from object-distance descriptors.",
+    "source": "archived internship output"
+  },
+  {
+    "type": "table",
+    "source_subsection": "A distance entry, worked from the export",
+    "source": "output/internship_report/report.tex",
+    "caption": "Worked coordinate differences for the bed and sofa in the full-room export"
+  },
+  {
+    "type": "figure",
+    "file": "fig05.png",
+    "caption": "Saved similarities between Fourier-encoded room-coordinate vectors.",
+    "source": "archived internship output"
+  },
+  {
+    "type": "table",
+    "source_subsection": "Representing a radio link",
+    "source": "output/internship_report/report.tex",
+    "caption": "RF quantities used to explain link and room summaries"
+  },
+  {
+    "type": "figure",
+    "file": "fig06.png",
+    "caption": "Saved RF similarity matrix for eleven room configurations. The values depend on simulated descriptors and the selected receivers.",
+    "source": "archived internship output"
+  },
+  {
+    "type": "figure",
+    "file": "fig07.png",
+    "caption": "Two-dimensional projection of the saved RF room embeddings. The projection is an inspection aid rather than the evaluation space.",
+    "source": "archived internship output"
+  },
+  {
+    "type": "table",
+    "source_subsection": "Sensitivity to receiver sampling",
+    "source": "output/internship_report/report.tex",
+    "caption": "Leave-one-receiver-out agreement summarized across configurations"
+  },
+  {
+    "type": "figure",
+    "file": "fig22.jpg",
+    "caption": "Archived reference and render pair from the early RF-3DGS exploration. This example is separate from the later one-room benchmark.",
+    "source": "archived internship output"
+  },
+  {
+    "type": "figure",
+    "file": "fig08.png",
+    "caption": "Transmitter sampling positions and the fixed receiver in the one-room experiment. The plotted split distinguishes training, validation, and test positions.",
+    "source": "archived internship output"
+  },
+  {
+    "type": "table",
+    "source_subsection": "Training and selecting WRF-GS+",
+    "source": "output/internship_report/report.tex",
+    "caption": "Training and evaluation arrangement for the one-room adaptation"
+  },
+  {
+    "type": "figure",
+    "file": "fig09.png",
+    "caption": "Saved one-room training and validation curve used for checkpoint selection.",
+    "source": "archived internship output"
+  },
+  {
+    "type": "figure",
+    "file": "fig10.png",
+    "caption": "Saved WRF-GS+ reference, prediction, and error panels at reserved transmitter positions.",
+    "source": "archived internship output"
+  },
+  {
+    "type": "table",
+    "source_subsection": "Teaching a model with Sionna",
+    "source": "output/internship_report/report.tex",
+    "caption": "Dataset construction and split for the RF surrogate"
+  },
+  {
+    "type": "table",
+    "source_subsection": "Inputs available before simulation",
+    "source": "output/internship_report/report.tex",
+    "caption": "Input feature families supplied to the descriptor predictor"
+  },
+  {
+    "type": "table",
+    "source_subsection": "Outputs and model selection",
+    "source": "output/internship_report/report.tex",
+    "caption": "Primary target units and meanings for the RF descriptor surrogate"
+  },
+  {
+    "type": "table",
+    "source_subsection": "Following one query through the surrogate",
+    "source": "output/internship_report/report.tex",
+    "caption": "Example processing stages for one surrogate query"
+  },
+  {
+    "type": "figure",
+    "file": "fig11.png",
+    "caption": "Saved comparison from the controlled surrogate follow-up. Improvements must be interpreted separately for each output.",
+    "source": "archived internship output"
+  },
+  {
+    "type": "table",
+    "source_subsection": "Choosing a public measurement dataset",
+    "source": "output/internship_report/report.tex",
+    "caption": "Candidate dataset families considered during the measured-data audit"
+  },
+  {
+    "type": "figure",
+    "file": "fig12.png",
+    "caption": "Archived hallway alignment inspection used during measured-data preparation.",
+    "source": "archived internship output"
+  },
+  {
+    "type": "table",
+    "source_subsection": "From channel observations to target images",
+    "source": "output/internship_report/report.tex",
+    "caption": "Preparation stages for the measured pilot targets"
+  },
+  {
+    "type": "table",
+    "source_subsection": "Adapting the Gaussian renderer",
+    "source": "output/internship_report/report.tex",
+    "caption": "Pilot split and the role of each record group"
+  },
+  {
+    "type": "figure",
+    "file": "fig13.png",
+    "caption": "Measured pilot reference and prediction examples at withheld positions. Broad pattern and peak direction are evaluated separately.",
+    "source": "archived internship output"
+  },
+  {
+    "type": "table",
+    "source_subsection": "Scaling from one recording to five conditions",
+    "source": "output/internship_report/report.tex",
+    "caption": "Recording families grouped by condition for the expanded hallway work"
+  },
+  {
+    "type": "table",
+    "source_subsection": "Accounting for the measured recordings",
+    "source": "output/internship_report/report.tex",
+    "caption": "Raw acquisition accounting before split and guard exclusions"
+  },
+  {
+    "type": "figure",
+    "file": "fig14.png",
+    "caption": "Four evenly spaced test entries from the expanded empty-hallway 58 dB demonstration. Examples were not selected by prediction quality.",
+    "source": "archived internship output"
+  },
+  {
+    "type": "table",
+    "source_subsection": "From a phone video to a visual model",
+    "source": "output/internship_report/report.tex",
+    "caption": "Recorded outputs from the visual reconstruction demonstration"
+  },
+  {
+    "type": "figure",
+    "file": "fig15.png",
+    "caption": "Blender review of the initial captured-room mesh. Visual reconstruction artifacts limit its immediate use as RF geometry.",
+    "source": "archived internship output"
+  },
+  {
+    "type": "figure",
+    "file": "mesh_stages.jpg",
+    "caption": "Saved mesh review stages before and after cleanup. View framing differs between review captures.",
+    "source": "archived internship output"
+  },
+  {
+    "type": "figure",
+    "file": "fig17.png",
+    "caption": "Cutaway of the dimension-based room used for the RF demonstration. All six boundaries remain in the simulation scene.",
+    "source": "archived internship output"
+  },
+  {
+    "type": "figure",
+    "file": "fig18.png",
+    "caption": "Simulated noncoherent path gain across the 81 receiver positions in the dimension-based room.",
+    "source": "archived internship output"
+  },
+  {
+    "type": "table",
+    "source_subsection": "Checking distances and expected arrival times",
+    "source": "output/internship_report/report.tex",
+    "caption": "Example endpoint distances and direct-path travel times in the dimension-based room"
+  },
+  {
+    "type": "table",
+    "source_subsection": "What the archived image scores reveal",
+    "source": "output/internship_report/report.tex",
+    "caption": "Distinct-pair visual similarity summaries from the two early archives"
+  },
+  {
+    "type": "table",
+    "source_subsection": "Does layout similarity predict RF similarity?",
+    "source": "output/internship_report/report.tex",
+    "caption": "Agreement between structural and RF pairwise scores across eleven rooms"
+  },
+  {
+    "type": "figure",
+    "file": "fig19.png",
+    "caption": "Fifty-five matched room-pair scores from the exported structural vectors and saved RF matrix. Each pair shares a configuration with several other points.",
+    "source": "archived internship output"
+  },
+  {
+    "type": "table",
+    "source_subsection": "Room pairs with divergent scores",
+    "source": "output/internship_report/report.tex",
+    "caption": "Examples with large differences between structural and mapped RF similarity"
+  },
+  {
+    "type": "table",
+    "source_subsection": "When one receiver changes the room description",
+    "source": "output/internship_report/report.tex",
+    "caption": "Room-specific agreement after omitting one receiver from the RF summary"
+  },
+  {
+    "type": "table",
+    "source_subsection": "One-room benchmark",
+    "source": "output/internship_report/report.tex",
+    "caption": "One-room WRF-GS+ results on ninety reserved test positions"
+  },
+  {
+    "type": "table",
+    "source_subsection": "Accuracy on held-out configurations",
+    "source": "output/internship_report/report.tex",
+    "caption": "Original fast surrogate accuracy across both held-out configurations"
+  },
+  {
+    "type": "figure",
+    "file": "fig20.png",
+    "caption": "Original fast-model path-gain predictions for the 320 withheld links. Both axes are in dB.",
+    "source": "archived internship output"
+  },
+  {
+    "type": "figure",
+    "file": "fig21.png",
+    "caption": "Original fast-model RMS delay-spread predictions for the 320 withheld links. Both axes are in nanoseconds.",
+    "source": "archived internship output"
+  },
+  {
+    "type": "figure",
+    "file": "path_gain_db_tails.png",
+    "caption": "Saved distribution of path-gain errors for the original and follow-up predictors. The tail view complements average MAE.",
+    "source": "archived internship output"
+  },
+  {
+    "type": "figure",
+    "file": "rms_delay_ns_tails.png",
+    "caption": "Saved RMS delay-spread error distribution. Delay errors worsened in the final follow-up comparison.",
+    "source": "archived internship output"
+  },
+  {
+    "type": "table",
+    "source_subsection": "Why validation gains did not settle the delay question",
+    "source": "output/internship_report/report.tex",
+    "caption": "Delay-spread diagnostic errors across held-out training configurations"
+  },
+  {
+    "type": "table",
+    "source_subsection": "Room-level predictions from link descriptors",
+    "source": "output/internship_report/report.tex",
+    "caption": "Cosine agreement between predicted and reference surrogate room embeddings"
+  },
+  {
+    "type": "table",
+    "source_subsection": "Measuring latency fairly",
+    "source": "output/internship_report/report.tex",
+    "caption": "Warm timing results from the controlled same-runtime benchmark"
+  },
+  {
+    "type": "table",
+    "source_subsection": "The pilot baseline that mattered",
+    "source": "output/internship_report/report.tex",
+    "caption": "Measured dc41 pilot results on the spatially held-out test records"
+  },
+  {
+    "type": "table",
+    "source_subsection": "Worked link example",
+    "source": "output/internship_report/report.tex",
+    "caption": "Saved no-chair query 1485 as an example of prediction units"
+  },
+  {
+    "type": "table",
+    "source_subsection": "What the team can reuse",
+    "source": "output/internship_report/report.tex",
+    "caption": "Reusable outputs and the question each one supports"
+  },
+  {
+    "type": "table",
+    "source_subsection": "Limitations and next experiments",
+    "source": "output/internship_report/report.tex",
+    "caption": "Observed limitations and the next experiments they motivate"
+  },
+  {
+    "type": "table",
+    "source_subsection": "RF descriptor scorecard",
+    "source": "output/internship_report/report.tex",
+    "caption": "Original fast-model errors for all sixteen descriptors on the 320 test links"
+  },
+  {
+    "type": "table",
+    "source_subsection": "Variation across the matched timing queries",
+    "source": "output/internship_report/report.tex",
+    "caption": "Warm benchmark medians grouped by held-out configuration"
+  },
+  {
+    "type": "table",
+    "source_subsection": "How normalization changes the meaning of a bright pixel",
+    "source": "output/internship_report/report.tex",
+    "caption": "Different target conventions in simulated and measured directional images"
+  }
+]

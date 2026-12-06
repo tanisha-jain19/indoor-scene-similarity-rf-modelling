@@ -1,0 +1,299 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Compile twice with XeLaTeX in TeXstudio. No BibTeX/Biber step is needed.
+% The source document's WRITTEN A4/margin rules override its incidental Word settings.
+\documentclass[12pt,a4paper,oneside]{report}
+\usepackage[left=1.5in,right=1in,top=1in,bottom=1in]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{graphicx}
+\usepackage{array,tabularx}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={Indoor Scene and RF Similarity Analysis with Gaussian Splatting Based Wireless Field Modelling},pdfauthor={Tanisha Jain}}
+\urlstyle{same}
+\setlength{\parindent}{0.25in}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\baselinestretch}{1.24137931} % 12pt report baseline 14.5pt x this factor = 18pt (1.5 spacing)
+\titleformat{\chapter}[display]{\centering\bfseries\fontsize{16}{20}\selectfont}{CHAPTER \thechapter}{7pt}{\fontsize{16}{20}\selectfont}
+\titlespacing*{\chapter}{0pt}{0pt}{20pt}
+\titleformat{\section}{\normalfont\fontsize{12}{14.5}\selectfont\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalfont\fontsize{12}{14.5}\selectfont\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+\titlespacing*{\subsection}{0pt}{7pt}{4pt}
+\setcounter{secnumdepth}{2}
+\pagestyle{plain}
+\widowpenalty=10000
+\clubpenalty=10000
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\bodypage}{\clearpage}
+\newcommand{\refentry}[1]{\par\noindent\hangindent=0.25in\hangafter=1 #1\par\vspace{11pt}}
+% Personal details: edit here if your college requests changes.
+\newcommand{\ProjectTitle}{Indoor Scene and RF Similarity Analysis\\with Gaussian Splatting Based\\Wireless Field Modelling}
+\newcommand{\StudentName}{Tanisha Jain}
+\newcommand{\DegreeName}{B.Tech (Computer Science)}
+\newcommand{\GuideName}{Mr. Alok Mathur}
+\newcommand{\GuideDesignation}{General Manager}
+\newcommand{\GuideOrganization}{Airtel Digital (Xtelify Limited)}
+\newcommand{\AcademicSession}{2026-2027}
+% Replace this file with a higher-resolution college monogram if desired.
+% If absent, the same space is left blank so the document still compiles.
+\newcommand{\Monogram}{\IfFileExists{banasthali_monogram.jpeg}{\includegraphics[width=1.05in,height=1.05in,keepaspectratio]{banasthali_monogram.jpeg}}{\rule{0pt}{1.05in}\makebox[1.05in]{}}}
+
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{0.08in}
+{\fontsize{16}{20}\selectfont\bfseries Synopsis on\par}
+\vspace{0.28in}
+{\fontsize{16}{21}\selectfont\ProjectTitle\par}
+\vspace{0.34in}
+Submitted by\par
+\vspace{0.08in}
+{\bfseries\StudentName\par}
+\vspace{0.25in}
+For the award of the degree of\par
+\vspace{0.08in}
+{\bfseries\DegreeName\par}
+\vspace{0.28in}
+Under the supervision of\par
+\vspace{0.18in}
+\begin{flushleft}
+\textbf{Guide}\\
+\GuideName\\
+\GuideDesignation\\
+\GuideOrganization
+\end{flushleft}
+\vfill
+\Monogram\par
+\vspace{0.2in}
+{\fontsize{16}{21}\selectfont\bfseries
+Department of Computer Science\\
+Banasthali Vidyapith\\
+Banasthali - 304022\\
+Session: \AcademicSession\par}
+\vspace*{0.08in}
+\end{titlepage}
+
+\pagenumbering{roman}
+\chapter*{TABLE OF CONTENTS}
+\vspace{0.08in}
+\noindent\begin{tabularx}{\textwidth}{@{}L{0.62in}Y>{\raggedleft\arraybackslash}p{0.68in}@{}}
+\textbf{S.No.} & \textbf{Title} & \textbf{Page No.}\\[14pt]
+1 & Introduction & \pageref{ch:intro}--\pageref{end:intro}\\[5pt]
+& 1.1 Organization & \pageref{sec:org}\\[5pt]
+& 1.2 Existing System & \pageref{sec:existing}\\[5pt]
+& 1.3 Proposed System & \pageref{sec:proposed}\\[18pt]
+2 & Requirement Analysis & \pageref{ch:req}--\pageref{end:req}\\[5pt]
+& 2.1 Requirement Specification & \pageref{sec:spec}\\[5pt]
+& 2.2 H/w and S/w Requirements & \pageref{sec:resources}\\[18pt]
+3 & Feasibility Study & \pageref{ch:feas}\\[18pt]
+4 & Work Plan & \pageref{ch:plan}\\[18pt]
+5 & References & \pageref{ch:refs}--\pageref{end:refs}
+\end{tabularx}
+\clearpage
+\pagenumbering{arabic}
+
+% INTRODUCTION: organization, existing system, proposed system.
+\chapter{INTRODUCTION}\label{ch:intro}
+The project proposes a software workflow for studying indoor environments through their three-dimensional scene structure and radio frequency (RF) behaviour. It will prepare scene descriptors, generate simulated propagation data, construct comparable room representations, and examine similarities across room variants. A related extension will explore Gaussian splatting based wireless field modelling using suitably prepared simulation data.
+
+The central question is whether rooms that are structurally similar also exhibit similar propagation characteristics under a defined simulation setup. The project will examine this relationship without assuming that the two forms of similarity should be identical. Its intended contribution is an organized experimental workflow that connects scene preparation, feature engineering, wireless simulation and comparative analysis.
+
+\section{Organization}\label{sec:org}
+The internship is being undertaken in the Data Science team at Airtel Digital (Xtelify Limited), under the supervision of Mr. Alok Mathur, General Manager. It forms part of the mandatory six-month internship in the B.Tech (Computer Science) curriculum at Banasthali Vidyapith.
+
+Xtelify Limited was formerly known as Airtel Digital Limited (Xtelify Limited 2025). Airtel describes Xtelify as its digital arm, with capabilities in cloud services, software, artificial intelligence and data-driven solutions for telecommunications businesses (Bharti Airtel 2025). This provides an organizational context for exploring computational approaches to indoor wireless environments.
+
+The proposed internship work will combine a review of relevant research with the development of reusable analysis components. It will use controlled indoor scenes to connect computer science methods with a wireless modelling problem. The scope is an experimental software prototype and its evaluation; application to an operational network would require a separate study with appropriate data and validation.
+
+\bodypage
+\section{Existing System}\label{sec:existing}
+\subsection{Scene representation and structural comparison}
+An indoor scene can be described by its room layout, objects and their spatial arrangement. In the proposed study, object-level information will provide a practical basis for producing numerical descriptors. A descriptor, or embedding, is a fixed-length vector that summarizes selected properties so that different scenes can be compared consistently.
+
+Two scene-description approaches will be examined: a distance-based approach that summarizes spatial relationships, and a Fourier-based approach that represents selected scene information in a transformed domain. The comparison will consider their sensitivity to controlled scene changes and the clarity of the resulting similarities. Neither approach will be treated as the preferred method before evaluation.
+
+Scene modelling research also includes neural radiance fields and three-dimensional Gaussian splatting. Mildenhall et al (2020) describe NeRF as a continuous scene representation for synthesizing new views from input images. Kerbl et al (2023) introduce a representation using three-dimensional Gaussians and an efficient rendering method. These works provide background for understanding scene representations and their connection to the wireless field methods considered in this project.
+
+\subsection{RF simulation and channel descriptions}
+Wireless simulation offers a separate description of the same environment through propagation paths and associated channel quantities. Sionna RT supports scene-dependent radio propagation modelling and allows the effects of environmental and system parameters to be examined computationally (Hoydis et al 2023). Its technical report distinguishes path calculations from radio-map generation (Aït Aoudia et al 2025).
+
+For the present project, useful RF descriptor families will include multipath information, power-related quantities, delays and angular information. These will be summarized across selected receiver locations to obtain a room-level representation. Keeping these families identifiable will help explain what the representation captures and support subsequent checks on feature scaling and receiver coverage.
+
+\bodypage
+\subsection{Related work on wireless field modelling}
+Zhang et al (2024) present RF-3DGS, which applies a Gaussian-based representation to radio radiance field reconstruction. The method models spatial radio information and supports the estimation of channel properties associated with propagation paths. It provides a research basis for studying how scene-dependent RF information can be represented beyond a single summary value.
+
+Wen et al (2026) describe WRF-GS and its enhanced form, WRF-GS+, for wireless radiation field reconstruction. WRF-GS combines Gaussian primitives with neural modelling, while WRF-GS+ incorporates electromagnetic considerations and deformable Gaussians to better represent signal variations. This work motivates the proposed extension from RF descriptor analysis to an exploratory wireless field reconstruction experiment.
+
+These studies address related but distinct tasks. Optical scene rendering describes appearance, RF field reconstruction models wireless behaviour over a domain, and room-level embeddings summarize selected information for comparison. The project will retain these distinctions when selecting inputs, interpreting outputs and presenting its methodology.
+
+\subsection{Need for the proposed system}
+A structural similarity matrix alone does not directly describe the simulated channel, while a collection of RF path records does not by itself explain how different room variants relate. An analysis workflow is therefore needed to organize both representations around the same scene identities and to compare them using clearly stated criteria.
+
+The proposed system will address this need by linking scene descriptors, RF features and comparative visualizations. It will also provide a documented route for preparing simulation outputs for a wireless field model. A compact room embedding and a spatial RF image serve different purposes; compatibility between them will not be assumed.
+
+The project is an application and evaluation study using existing methods. It will assess the usefulness of the combined workflow for the selected indoor scenes, rather than claim a new rendering algorithm or a predetermined relationship between geometric and RF similarity.
+
+\bodypage
+\section{Proposed System}\label{sec:proposed}
+\subsection{Aim and objectives}
+The aim is to develop a reproducible workflow for indoor scene similarity analysis, RF similarity analysis and an exploratory Gaussian splatting based wireless modelling extension. The objectives are to:
+\begin{enumerate}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\item Prepare indoor scene variants with consistent identifiers and documented spatial changes.
+\item Construct distance-based and Fourier-based scene descriptors and compare their behaviour.
+\item Generate RF propagation data using Sionna RT and summarize it as room-level RF embeddings.
+\item Compare scene and RF similarities using a small set of interpretable measures and robustness checks.
+\item Investigate a suitable simulation-data interface for WRF-GS+ and evaluate a limited reconstruction experiment.
+\end{enumerate}
+
+\subsection{Overview of the workflow}
+The same scene collection will support two coordinated analysis branches. The structural branch will process object and spatial information. The RF branch will simulate propagation and process the resulting receiver-level descriptors. Their outputs will be aligned by scene name before comparison.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{|Y|Y|}
+\hline
+\multicolumn{2}{|c|}{\textbf{Indoor scene collection and shared scene identifiers}}\\\hline
+\textbf{Structural branch} & \textbf{RF branch}\\
+Object and spatial descriptors & Sionna RT propagation data\\
+Distance and Fourier representations & Feature cleaning and aggregation\\
+Scene similarity matrices & RF embeddings and similarity matrix\\\hline
+\multicolumn{2}{|c|}{\textbf{Aligned comparison and robustness review}}\\\hline
+\end{tabularx}
+\end{center}
+An additional route will prepare appropriate spatial RF samples and metadata from the simulation environment for the WRF-GS+ experiment. This route will use the model's required data representation, independently of the compact embeddings used for room comparison.
+
+\bodypage
+\subsection{Scope of the experimental study}
+The initial study will use a small collection of indoor room variants, including changes to furnishings, objects and partitions. Blender scenes and exported scene geometry will form the common starting point. A consistent scene inventory will connect each variant with its structural descriptors and simulated RF outputs.
+
+The scene branch will compare distance-based and Fourier-based representations. The RF branch will derive features from several receiver positions, clean unsuitable values, apply suitable scaling, and aggregate the retained information. Power, delay, multipath and angular features will receive explicit consideration so that one feature family does not dominate solely because of its numerical scale or size.
+
+\subsection{Comparison and validation approach}
+Cosine similarity will be considered for vector comparisons where appropriate. The scene and RF similarity matrices will be assessed through Pearson correlation, Spearman rank correlation, overlap among the most similar pairs, and average score disagreement after any stated scale conversion. These measures will describe agreement between representations, rather than prediction error against a presumed ground truth.
+
+Principal component analysis (PCA) will provide an exploratory view of the embeddings. A leave-one-receiver-out check will assess whether RF similarities depend strongly on a particular receiver sample. Disagreements will be reviewed alongside scene changes and simulation settings; they will not automatically be attributed to a single physical cause.
+
+\subsection{Expected outputs and study boundaries}
+Expected outputs comprise organized scene records, descriptor-generation components, RF feature tables, similarity matrices, comparison plots, and a documented pilot for the wireless field extension. The study will record model input requirements and separate evaluation data from training data where reconstruction is attempted.
+
+The synopsis covers the proposed idea and development plan. The experiments will be limited to the selected simulated environments and available computing resources. Wider deployment, real-world measurement campaigns and generalization to unrelated buildings are outside the initial scope.
+\label{end:intro}
+
+\chapter{REQUIREMENT ANALYSIS}\label{ch:req}
+\section{Requirement Specification}\label{sec:spec}
+\subsection{Users and functional requirements}
+The primary user will be the researcher conducting the internship experiments. The supervisor will review the methodology and analysis outputs. The prototype will provide a script or notebook based workflow in which inputs, configuration choices and generated outputs can be inspected at each stage.
+
+\noindent\begin{tabularx}{\textwidth}{@{}L{1.23in}Y@{}}
+\textbf{Component} & \textbf{Required function}\\[6pt]
+Scene preparation & Maintain scene identifiers, object information and export files; check that the selected variants are readable.\\[6pt]
+Scene descriptors & Generate distance-based and Fourier-based representations using consistent object ordering and preprocessing.\\[6pt]
+RF simulation & Load compatible geometry, define transmitter and receiver settings, and save relevant propagation outputs.\\[6pt]
+RF embeddings & Clean feature tables, scale compatible quantities and pool receiver-level information into room descriptors.\\[6pt]
+Comparison & Align matrices by scene identity and produce numerical summaries, rankings and visual comparisons.\\[6pt]
+Wireless field pilot & Prepare the representation and metadata required by WRF-GS+, then run a limited training and evaluation workflow.\\[6pt]
+Reporting & Export traceable tables, figures, configuration summaries and concise observations for review.
+\end{tabularx}
+
+Each component will produce an identifiable intermediate output. A failed scene export or invalid feature table should be detected before it affects a downstream matrix. This separation will support incremental development and allow the two similarity branches to be reviewed independently before they are combined.
+
+\bodypage
+\subsection{Data requirements and preparation}
+Scene inputs will include the indoor geometry, object identities and spatial information needed by the descriptor methods. The simulation inputs will additionally specify radio materials, transmitter and receiver locations, orientations, operating frequency and the selected propagation settings. The configuration for each run will be stored with its outputs.
+
+The RF records will retain scene and receiver identifiers together with the chosen path, power, delay and angle descriptors. Units, missing values and invalid entries will be checked before aggregation. Circular angular quantities will require suitable treatment around their wrap boundary. Uninformative features, including quantities that remain constant in the selected setup, will be reviewed before inclusion.
+
+For the WRF-GS+ pilot, the required spatial sampling, RF target representation and coordinate metadata will first be established from the implementation. The project will then generate or convert suitable simulation data and verify a small sample. A generic colour heatmap will not be assumed to be an interchangeable model input.
+
+\subsection{Quality and non-functional requirements}
+The workflow should be reproducible, modular and interpretable. Reproducibility will require recorded package versions, configuration files and random seeds where applicable. Modularity will allow scene preprocessing, RF extraction and comparison to be revised without rewriting the full workflow. Intermediate features will retain meaningful labels to support interpretation.
+
+Computing time and memory use will be managed by starting with a small pilot and reusing validated intermediate data. Original inputs will be retained separately from generated outputs. Where learned models are evaluated, training and evaluation samples will be separated before model fitting and any learned preprocessing.
+
+\subsection{Acceptance criteria}
+A usable prototype will process the chosen scene collection, generate traceable representations, align the resulting matrices correctly, and reproduce its comparison outputs from saved settings. Robustness checks and limitations will be documented. The wireless field pilot will be accepted as an evaluated experiment when its inputs, execution and held-out outputs are verified; no accuracy threshold is assumed at the synopsis stage.
+
+\bodypage
+\section{H/w and S/w Requirements}\label{sec:resources}
+\subsection{Hardware requirements}
+The following are planning estimates for a small experimental study. Resource needs will be reassessed after a pilot run; they are not claimed as universal minimum requirements of the referenced methods.
+
+\noindent\begin{tabularx}{\textwidth}{@{}L{1.2in}Y@{}}
+\textbf{Resource} & \textbf{Proposed provision}\\[5pt]
+Processor & A recent multicore processor for scene preparation and data analysis.\\[5pt]
+Memory & Approximately 16 GB RAM for the initial workflow; more for larger scenes or simulation batches.\\[5pt]
+Graphics & Access to an NVIDIA GPU with a compatible CUDA environment for GPU-dependent simulation and Gaussian model experiments.\\[5pt]
+Storage & Approximately 20--50 GB of available space initially, expandable for raw path data and model checkpoints.\\[5pt]
+Connectivity & Internet access for research papers, approved software dependencies and official implementation resources.
+\end{tabularx}
+
+\subsection{Software requirements}
+Blender will support scene preparation, with a compatible export route for the simulation geometry. Sionna RT will generate propagation data. Python, NumPy and Pandas will support data processing; Matplotlib will support plots; and scikit-learn will support preprocessing, similarity analysis and PCA (Pedregosa et al 2011).
+
+The WRF-GS+ extension will use the authors' implementation and its compatible Python, PyTorch and CUDA dependencies. The repository supplies environment instructions, compiled extensions and a small example dataset for checking the code (Wen et al 2026). Its environment will be kept separate from the simulation environment where dependency requirements differ.
+
+Jupyter notebooks or an equivalent editor will be used for experimental development, and Git will support version control. LaTeX will be used for academic documentation. Operating-system and package versions will be selected to match the verified toolchain, then recorded so that the workflow can be repeated.
+\label{end:req}
+
+\chapter{FEASIBILITY STUDY}\label{ch:feas}
+\section{Technical Feasibility}
+The project can be developed in stages using the available indoor scenes and established data-analysis methods. Sionna RT and the published wireless field implementations provide a basis for simulation and modelling. Pilot runs will verify geometry export, material assignment and software compatibility before wider processing.
+
+The main technical risk is the interface between simulated RF data and the wireless field model. This will be addressed by checking the expected input representation and metadata before generating a larger dataset. GPU availability and memory limits will determine the practical scale of that experiment.
+
+\section{Operational Feasibility}
+A notebook or script based prototype is suitable for the intended research workflow. Labelled files and intermediate outputs will support supervisor review of scene definitions, descriptor choices, simulation settings and interpretation. The project does not require a production user interface.
+
+\section{Economic Feasibility}
+The workflow will use openly available scientific software and existing scene assets. Expected costs relate mainly to computing access, storage and development time. Reusing intermediate results and limiting the initial model experiment will control resource use. Additional computing needs will be assessed during the pilot.
+
+\section{Schedule Feasibility and Limitations}
+The work is divided across the six-month internship so that the similarity study and the wireless field pilot have separate milestones. This will allow the core analysis to progress while modelling dependencies are resolved. The small scene collection and simulated data limit the breadth of any conclusions. Correlations will be treated as descriptive because room pairs share scenes, and physical explanations will require checks beyond similarity scores alone.
+
+\chapter{WORK PLAN}\label{ch:plan}
+\section{Proposed Six-Month Schedule}
+The schedule below allocates effort across the mandatory internship period. Months are relative to the internship start; review and documentation will continue throughout the work.
+
+\noindent\begin{tabularx}{\textwidth}{@{}L{0.57in}Y L{1.55in}@{}}
+\textbf{Period} & \textbf{Planned activities} & \textbf{Review output}\\[8pt]
+Month 1 & Study scene representations, RF simulation, RF-3DGS and WRF-GS+; finalize scope and organize scene assets. & Literature notes and scene inventory.\\[8pt]
+Month 2 & Prepare scene variants and develop distance-based and Fourier-based descriptors. & Scene embeddings and comparison criteria.\\[8pt]
+Month 3 & Verify simulation exports, configure transmitter and receiver sampling, and generate RF descriptors. & Simulation records and RF feature tables.\\[8pt]
+Month 4 & Construct RF embeddings, compare similarity matrices, and perform PCA and receiver robustness checks. & Comparison plots and validation notes.\\[8pt]
+Month 5 & Verify the WRF-GS+ example workflow, prepare suitable simulated inputs, and conduct a limited model experiment. & Data interface and pilot evaluation.\\[8pt]
+Month 6 & Review findings and limitations, consolidate code and prepare the final report and presentation. & Reproducible project package and final documentation.
+\end{tabularx}
+
+\section{Milestones and Review}
+The main milestones will be a consistent scene dataset, validated structural descriptors, a traceable RF analysis workflow, aligned scene--RF comparisons and a reviewed wireless field pilot. Supervisor feedback at each milestone will guide refinements. The final submission will explain the methodology, experimental observations and limitations, supported by the retained configuration and output records.
+
+\clearpage
+\chapter*{REFERENCES}\label{ch:refs}
+% Alphabetical author-year references following the college's examples.
+% Entries are deliberately self-contained: no external .bib or style file needed.
+\refentry{Aït Aoudia F., Hoydis J., Nimier-David M., Nicolet B., Cammerer S. and Keller A. (2025) ``Sionna RT: Technical Report'', arXiv preprint, arXiv:2504.21719. Available at: \url{https://arxiv.org/abs/2504.21719}.}
+
+\refentry{Bharti Airtel (2025) ``Airtel's digital arm --- Xtelify --- launches pioneering digital capabilities to accelerate digital transformations for businesses'', Press Release, 4 August. \href{https://www.airtel.in/press-release/08-2025/airtels-digital-arm-xtelify-launches-pioneering-digital-capabilities-to-accelerate-digital-transformations-for-businesses/}{Official Airtel press release (online)}. Accessed 11 September 2026.}
+
+\refentry{Hoydis J., Aït Aoudia F., Cammerer S., Nimier-David M., Binder N., Marcus G. and Keller A. (2023) ``Sionna RT: Differentiable Ray Tracing for Radio Propagation Modeling'', arXiv preprint, arXiv:2303.11103. Available at: \url{https://arxiv.org/abs/2303.11103}.}
+
+\refentry{Kerbl B., Kopanas G., Leimkühler T. and Drettakis G. (2023) ``3D Gaussian Splatting for Real-Time Radiance Field Rendering'', ACM Transactions on Graphics, Vol. 42, No. 4. Available at: \url{https://arxiv.org/abs/2308.04079}.}
+
+\refentry{Mildenhall B., Srinivasan P. P., Tancik M., Barron J. T., Ramamoorthi R. and Ng R. (2020) ``NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis'', Proceedings of the European Conference on Computer Vision. Available at: \url{https://arxiv.org/abs/2003.08934}.}
+
+\bodypage
+\refentry{Pedregosa F., Varoquaux G., Gramfort A., Michel V., Thirion B., Grisel O., Blondel M., Prettenhofer P., Weiss R., Dubourg V., Vanderplas J., Passos A., Cournapeau D., Brucher M., Perrot M. and Duchesnay É. (2011) ``Scikit-learn: Machine Learning in Python'', Journal of Machine Learning Research, Vol. 12, pp. 2825--2830. Available at: \url{https://jmlr.org/papers/v12/pedregosa11a.html}.}
+
+\refentry{Wen C., Tong J., Hu Y., Lin Z. and Zhang J. (2026) ``Neural Representation for Wireless Radiation Field Reconstruction: A 3D Gaussian Splatting Approach'', IEEE Transactions on Wireless Communications, Vol. 25, pp. 7490--7504. First published online 19 November 2025. DOI: \url{https://doi.org/10.1109/TWC.2025.3631663}. Available at: \url{https://ieeexplore.ieee.org/document/11258087}. Accompanying implementation: \url{https://github.com/wenchaozheng/WRF-GSplus}.}
+
+\refentry{Xtelify Limited (2025) ``Xtelify Limited (formerly known as Airtel Digital Limited): Ind AS Financial Statements -- March 31, 2025''. Available at: \href{https://assets.airtel.in/static-assets/cms/investor/docs/annual_results_2024_25/Xtelify_Limited.pdf}{Official financial statements published by Airtel (online)}. Accessed 11 September 2026.}
+
+\refentry{Zhang L., Sun H., Berweger S., Gentile C. and Hu R. Q. (2024) ``RF-3DGS: Wireless Channel Modeling with Radio Radiance Field and 3D Gaussian Splatting'', arXiv preprint, arXiv:2411.19420. Version 3 revised 6 July 2025. Available at: \url{https://arxiv.org/abs/2411.19420}.}
+\label{end:refs}
+\end{document}

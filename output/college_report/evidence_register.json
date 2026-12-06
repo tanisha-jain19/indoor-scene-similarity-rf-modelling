@@ -1,0 +1,67 @@
+[
+  {
+    "original": "output\\wrfgs_one_room\\COMPLETED_RUN.md",
+    "packaged": "evidence\\01_COMPLETED_RUN.md",
+    "sha256": "0236b770b0952e6353eaa08c309993bae7d57d81298d6862c992520812691eb0"
+  },
+  {
+    "original": "rf_surrogate\\RESULTS_SUMMARY.md",
+    "packaged": "evidence\\02_RESULTS_SUMMARY.md",
+    "sha256": "61af586d5f7598ceaff850e9b779fa90623889c78c0f7d3b46ab26a65f27d077"
+  },
+  {
+    "original": "rf_surrogate\\HOW_IT_WORKS.md",
+    "packaged": "evidence\\03_HOW_IT_WORKS.md",
+    "sha256": "db116fb8075da17904c97c1f37c5fc8d1c06a252fa3da57853106be6fb7302ed"
+  },
+  {
+    "original": "rf_surrogate_followup_20261004\\saved_results\\FINAL_REPORT.md",
+    "packaged": "evidence\\04_FINAL_REPORT.md",
+    "sha256": "9a8fdc265ea163f8610229cc5c36caa76d884449dae936ea7d0081aa0e7c3efd"
+  },
+  {
+    "original": "rf_surrogate_followup_20261004\\saved_results\\test_metrics_all16.csv",
+    "packaged": "evidence\\05_test_metrics_all16.csv",
+    "sha256": "043879b5b40af90ea9303798dc32da722b0f396ff11ab1262229c087d4809dce"
+  },
+  {
+    "original": "rf_surrogate_followup_20261004\\saved_results\\same_runtime_sionna_benchmark.csv",
+    "packaged": "evidence\\06_same_runtime_sionna_benchmark.csv",
+    "sha256": "d0325ab3576333d6c647d6c4f684e9e5c19211645573a2043ef5352988f46966"
+  },
+  {
+    "original": "rf_surrogate_followup_20261004\\saved_results\\embedding_comparison.csv",
+    "packaged": "evidence\\07_embedding_comparison.csv",
+    "sha256": "fa88e8446cd3ed33a8e698f0b4a16ba21284682f5c81aa8502cc76e604db64b3"
+  },
+  {
+    "original": "rf_surrogate_followup_20261004\\saved_results\\training_configuration_cv.csv",
+    "packaged": "evidence\\08_training_configuration_cv.csv",
+    "sha256": "d30bd707b2b2879915ff46f4f4ac3ad421825854aa008b062056432117b34592"
+  },
+  {
+    "original": "rf3dgs_dichasus\\PILOT_REPORT.md",
+    "packaged": "evidence\\09_PILOT_REPORT.md",
+    "sha256": "bcf1645df833ea28fbbea9e340081f8f497369d7de631add04c79e043151e324"
+  },
+  {
+    "original": "room_dataset_framework\\BASIC_DEMO_REPORT.md",
+    "packaged": "evidence\\10_BASIC_DEMO_REPORT.md",
+    "sha256": "1dd25cce4ff07bb5f48a36386a2458aac4870b4871d19f8f0daa81fbdf5e3110"
+  },
+  {
+    "original": "output\\internship_report\\evidence\\five_condition_completion.txt",
+    "packaged": "evidence\\11_five_condition_completion.txt",
+    "sha256": "1219533453499b8267501307887baa464420961a81389273d1cfa555f60b34aa"
+  },
+  {
+    "original": "output\\internship_report\\evidence\\rf3dgs_dichasus\\full_dcxx\\demo_results.json",
+    "packaged": "evidence\\12_demo_results.json",
+    "sha256": "b45ae0ffebddddc7922ace2e81d62f20df6243dcdd751acd09605ff5bde33884"
+  },
+  {
+    "original": "Sionna Room-20260911T075059Z-1-001\\Sionna Room\\Embeddings & Similarity Results\\rf_similarity_0_1.csv",
+    "packaged": "evidence\\13_rf_similarity_0_1.csv",
+    "sha256": "17fea4c597bf746f699dab5ad2ffa2b980bf0bb861c2376457dcd15b9ea2131b"
+  }
+]

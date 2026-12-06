@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="370" viewBox="0 0 1160 370" role="img" aria-labelledby="title desc">
+  <title id="title">Indoor geometry and radio propagation research</title>
+  <desc id="desc">Geometry and measured CSI form distinct inputs to similarity analysis, surrogate prediction and RF Gaussian splatting. Capture geometry remains unscaled.</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8" fill="none" stroke="#91a5c1" stroke-width="1.4"/></marker></defs>
+  <rect width="1160" height="370" rx="18" fill="#101b2e"/>
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <text x="36" y="42" fill="#f2f6fc" font-size="20" font-weight="700">FROM SCENE REPRESENTATIONS TO RF PREDICTION</text>
+    <text x="36" y="69" fill="#b9c8dd" font-size="14">Separate experiments. Explicit provenance. Comparisons against simple baselines.</text>
+    <g stroke="#91a5c1" stroke-width="2" fill="none" marker-end="url(#arrow)">
+      <path d="M268 143H328"/><path d="M568 143H628"/><path d="M868 143H918"/>
+      <path d="M568 271H628"/><path d="M868 271H918"/>
+    </g>
+    <g fill="#1a2a43" stroke="#334d70">
+      <rect x="36" y="99" width="232" height="90" rx="10"/>
+      <rect x="328" y="99" width="240" height="90" rx="10"/>
+      <rect x="628" y="99" width="240" height="90" rx="10"/>
+      <rect x="918" y="99" width="206" height="90" rx="10"/>
+      <rect x="328" y="227" width="240" height="90" rx="10"/>
+      <rect x="628" y="227" width="240" height="90" rx="10"/>
+      <rect x="918" y="227" width="206" height="90" rx="10"/>
+    </g>
+    <g fill="#f2f6fc" font-size="17" font-weight="600">
+      <text x="55" y="131">Indoor geometry</text><text x="347" y="131">Sionna simulation</text><text x="647" y="131">Learned prediction</text><text x="937" y="131">Held-out evaluation</text>
+      <text x="347" y="259">Measured CSI</text><text x="647" y="259">Conditional RF-3DGS</text><text x="937" y="259">Baseline comparison</text>
+    </g>
+    <g fill="#b9c8dd" font-size="13">
+      <text x="55" y="157">Blender / coordinates / Fourier</text><text x="55" y="177">11 furnished scene variants</text>
+      <text x="347" y="157">Paths / descriptors / RF images</text><text x="347" y="177">Synthetic labels</text>
+      <text x="647" y="157">Surrogate models / WRF-GS+</text><text x="647" y="177">Distinct targets and splits</text>
+      <text x="937" y="157">Errors / timings / limitations</text><text x="937" y="177">Same-room scope</text>
+      <text x="347" y="285">Public DICHASUS recordings</text><text x="347" y="305">Calibration / spatial holdouts</text>
+      <text x="647" y="285">Directional log-power targets</text><text x="647" y="305">Two fixed receiver arrays</text>
+      <text x="937" y="285">Position-only MLP is stronger</text><text x="937" y="305">Pilot + one-condition demo</text>
+      <text x="36" y="249" fill="#f8c886">CAPTURE PROTOTYPE</text><text x="36" y="274">Video → reconstruction → review</text><text x="36" y="298">Metric scale remains unverified</text>
+      <text x="36" y="348">Personal-room RF demo uses an explicit dimension-based proxy, independent of the captured mesh.</text>
+    </g>
+  </g>
+</svg>

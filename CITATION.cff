@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If referring to this internship project, cite the author and the specific experiment; cite upstream software and datasets separately."
+type: software
+title: "Indoor Scene Similarity and Radio Propagation Modelling"
+authors:
+  - family-names: Jain
+    given-names: Tanisha
+abstract: "Airtel Digital internship research collection covering indoor scene similarity, Sionna radio propagation, RF surrogate models, Gaussian splatting adaptations and room reconstruction."

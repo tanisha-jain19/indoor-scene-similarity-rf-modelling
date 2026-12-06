@@ -1,0 +1,14 @@
+{
+  "audit_date": "2026-12-06",
+  "original_file_count": 24990,
+  "original_dispositions": {
+    "local_only": 9928,
+    "included": 15044,
+    "copied_source": 18
+  },
+  "upload_file_count": 15089,
+  "upload_non_inventory_bytes": 479586020,
+  "zip_member_count": 2034,
+  "hashed_files": 15084,
+  "hash_convention": "UTF-8 text uses LF-normalized SHA-256; binary assets use exact-byte SHA-256; inventory files excluded from their own hashes"
+}

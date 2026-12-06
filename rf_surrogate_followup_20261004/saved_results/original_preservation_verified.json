@@ -1,0 +1,13 @@
+{
+  "key_files_unchanged": true,
+  "hashes": {
+    "results/dataset_arrays.npz": "16fe1b311f50db281e97846a288dd9a8697bfb160eb3e8e229460d1bf0ccfb83",
+    "results/queries.json": "430fab964af30c91342d96e582f8ab5104e55f1ceebf52da4eb8cd74da2f2188",
+    "results/fast_predictor.joblib": "681e496a8a033642640eb64fe3b81a65291a9668f946976300aca03c052433c0",
+    "results/predictor.joblib": "eba22c7c784ae2fda4056418df7f0cb1474d9e27e1757473ca7dda008b9e2300",
+    "results/fast_model/embedding_preprocessing.joblib": "5637892c0657b4d04a8f19ac9a07274ea788ad6cfea80ca575c18977823c472d",
+    "FINAL_REPORT.md": "a3cda0dbd1d5e65f2ca43ae5ecf9621c5ef7641decd9e6562f0ae3c6fcf412ce",
+    "source/experiment.py": "6ff06ab75999862806f63406c3d89791fe3c408fb57808044dbab4e0b1310436",
+    "source/geometry_io.py": "586285e9763df1765cdc1457c60cf8c883308c2751fab06a30ad2a0a5ca16390"
+  }
+}

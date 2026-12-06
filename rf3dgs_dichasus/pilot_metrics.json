@@ -1,0 +1,82 @@
+{
+  "config": {
+    "steps": 3000,
+    "gaussians": 6000,
+    "width": 64,
+    "height": 32,
+    "seed": 42,
+    "learned": "TX-conditioned MLP radiance and static Gaussian opacity",
+    "fixed": "mesh-sampled Gaussian centers, scales and rotations; no densification",
+    "scope": "dc41 spatial trajectory pilot, measured CBF images; no full dcxx/complex-CSI/original-paper claim"
+  },
+  "data_sha256": "49c2bc16593258bd9657f449c44db6066453e89efdf46b99d4a80623f009305e",
+  "metrics": {
+    "validation": {
+      "conditional_gaussians": {
+        "mse_normalized_db": 0.011067892424762249,
+        "mae_normalized_db": 0.08421648293733597,
+        "psnr_normalized_db": 19.559350706694293,
+        "median_peak_error_deg": 18.4865902047436
+      },
+      "mean": {
+        "mse_normalized_db": 0.01530833262950182,
+        "mae_normalized_db": 0.10086073726415634,
+        "psnr_normalized_db": 18.15072109709382,
+        "median_peak_error_deg": 17.44551854236591
+      },
+      "nearest_position": {
+        "mse_normalized_db": 0.010100509971380234,
+        "mae_normalized_db": 0.0779350996017456,
+        "psnr_normalized_db": 19.956566982802187,
+        "median_peak_error_deg": 7.326473672593535
+      },
+      "position_mlp": {
+        "mse_normalized_db": 0.009077714756131172,
+        "mae_normalized_db": 0.07623894512653351,
+        "psnr_normalized_db": 20.42023467967317,
+        "median_peak_error_deg": 7.148115243985692
+      }
+    },
+    "test": {
+      "conditional_gaussians": {
+        "mse_normalized_db": 0.008760270662605762,
+        "mae_normalized_db": 0.07356994599103928,
+        "psnr_normalized_db": 20.574824754003878,
+        "median_peak_error_deg": 16.135786603896225
+      },
+      "mean": {
+        "mse_normalized_db": 0.012765233404934406,
+        "mae_normalized_db": 0.0906633734703064,
+        "psnr_normalized_db": 18.939712399628768,
+        "median_peak_error_deg": 15.476878516634157
+      },
+      "nearest_position": {
+        "mse_normalized_db": 0.00942548643797636,
+        "mae_normalized_db": 0.07654205709695816,
+        "psnr_normalized_db": 20.25696227129866,
+        "median_peak_error_deg": 8.402385647350293
+      },
+      "position_mlp": {
+        "mse_normalized_db": 0.005377663299441338,
+        "mae_normalized_db": 0.05849657952785492,
+        "psnr_normalized_db": 22.69406392847618,
+        "median_peak_error_deg": 7.135965017532399
+      }
+    }
+  },
+  "model_selection": "best of 500-step checkpoints on fixed validation subset; full test evaluated once",
+  "baseline_selection": "position MLP selected using validation; mean and nearest-position fit on train only",
+  "limitations": [
+    "Only dc41, one short trajectory and two fixed arrays",
+    "Geometry inferred from simplified mesh; no visual RGB pretraining",
+    "Static Gaussian geometry and opacity are representation parameters, not verified RF scattering physics",
+    "Targets are beamformed and clipped log power, not raw complex CSI",
+    "Peak error compares strongest measured beam to prediction, not true multipath AoA",
+    "Single seed; independent-recording and wider-scene evaluation still needed"
+  ],
+  "environment": {
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "gpu": "Tesla T4"
+  }
+}

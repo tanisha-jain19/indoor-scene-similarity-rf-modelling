@@ -1,0 +1,62 @@
+{
+  "scope": "One-condition basic demonstration, not full five-condition completion",
+  "condition": "empty_58dB",
+  "training": {
+    "state": "complete",
+    "steps": 148088,
+    "total_steps": 148088,
+    "evaluation_complete": true
+  },
+  "test_metrics": {
+    "conditional_gaussians": {
+      "records": 8347,
+      "mse_normalized_db": 0.009146308526396751,
+      "mae_normalized_db": 0.07595709711313248,
+      "psnr_normalized_db": 20.38754152938752,
+      "median_peak_error_deg": 10.986410155053436
+    },
+    "mean": {
+      "records": 8347,
+      "mse_normalized_db": 0.023436717689037323,
+      "mae_normalized_db": 0.12683165073394775,
+      "psnr_normalized_db": 16.30103211312402,
+      "median_peak_error_deg": 7.111921335993004
+    },
+    "nearest_position": {
+      "records": 8347,
+      "mse_normalized_db": 0.012142466381192207,
+      "mae_normalized_db": 0.08543453365564346,
+      "psnr_normalized_db": 19.15693090283003,
+      "median_peak_error_deg": 6.188879672518275
+    },
+    "position_mlp": {
+      "records": 8347,
+      "mse_normalized_db": 0.00824989378452301,
+      "mae_normalized_db": 0.07183218747377396,
+      "psnr_normalized_db": 20.83551642855226,
+      "median_peak_error_deg": 7.088204613302696
+    }
+  },
+  "inference": {
+    "condition": "empty_58dB",
+    "tx": [
+      -0.8200953006744385,
+      7.265083312988281,
+      0.933899998664856
+    ],
+    "output": "/content/drive/MyDrive/RF3DGS_DICHASUS_DCXX/predictions/empty_58dB_prediction.npz",
+    "scope": "Two original fixed receiver arrays; known condition; normalized CBF log-power",
+    "status": "pass",
+    "stored_prediction_max_abs": 0.00024390220642089844,
+    "tolerance": 0.001,
+    "global_id": 52
+  },
+  "illustrated_global_ids": [
+    52,
+    42739,
+    71727,
+    111863
+  ],
+  "selection": "Four evenly spaced test entries; not selected by prediction quality",
+  "all_dataset_preprocessed": 426864
+}

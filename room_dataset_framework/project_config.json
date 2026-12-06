@@ -1,0 +1,23 @@
+{
+  "project": "myroom",
+  "room_dimensions_m": [3.9116, 3.9116, 3.048],
+  "coordinate_convention": "Final RF scene: metres, Z up; floor z=0. Reconstruction alignment pending.",
+  "source_video": "myroom.mp4",
+  "frame_interval_seconds": 0.7,
+  "max_image_dimension": 1280,
+  "visual_model": "nerfacto",
+  "initial_training_iterations": 3000,
+  "rf": {
+    "frequency_hz": 3500000000,
+    "antenna": "single isotropic, vertical polarization",
+    "receiver_height_m": 1.2,
+    "grid_spacing_m": 0.35,
+    "max_depth": 3,
+    "samples_per_src": 100000,
+    "effects": ["line of sight", "specular reflection"],
+    "labels": "synthetic",
+    "tx_position": null,
+    "material_assignment": "pending geometry review; approximate material classes must be documented",
+    "gain_definition": "10 log10(sum of squared magnitudes of path coefficients), dB; not received dBm"
+  }
+}

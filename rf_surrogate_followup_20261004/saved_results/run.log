@@ -1,0 +1,32 @@
+VALIDATION {'model': 'original_fast', 'score': 0.5163008453815071, 'gain_mae': np.float64(1.05193683912754), 'delay_mae': np.float64(1.0772725593488819), 'fraction_mae': np.float64(0.0812260076738273), 'fit_seconds': 0}
+VALIDATION {'model': 'original_hgb', 'score': 0.4897059857447841, 'gain_mae': np.float64(0.6511328352633632), 'delay_mae': np.float64(0.9790717244992144), 'fraction_mae': np.float64(0.08664725436997203), 'fit_seconds': 0}
+VALIDATION {'model': 'joint_leaf1', 'score': 0.5107208134002588, 'gain_mae': np.float64(0.9900743422031407), 'delay_mae': np.float64(1.0729318185148653), 'fraction_mae': np.float64(0.08032935280799865), 'fit_seconds': 2.8300047130001076}
+VALIDATION {'model': 'joint_leaf4_mf07', 'score': 0.5260519615120515, 'gain_mae': np.float64(1.089602933111096), 'delay_mae': np.float64(1.1029585028393476), 'fraction_mae': np.float64(0.08193689655382999), 'fit_seconds': 1.13755156000002}
+VALIDATION {'model': 'joint_leaf2_engineered', 'score': 0.5124844777084229, 'gain_mae': np.float64(1.0279482150634127), 'delay_mae': np.float64(1.0672120335181863), 'fraction_mae': np.float64(0.08108535575823236), 'fit_seconds': 2.2171215259999144}
+HEAD path_gain_db {'name': 'et_leaf1_mf07', 'family': 'et', 'leaf': 1, 'fraction': 0.7, 'features': 'original', 'log': False} 0.5123980822086336
+HEAD rms_delay_ns {'name': 'hgb_engineered_absolute', 'family': 'hgb', 'features': 'engineered', 'loss': 'absolute_error', 'log': False} 0.9490599310509069
+HEAD dominant_fraction {'name': 'et_leaf2', 'family': 'et', 'leaf': 2, 'fraction': 1.0, 'features': 'original', 'log': False} 0.07842187889615695
+VALIDATION {'model': 'hybrid', 'score': 0.4566606506479705, 'gain_mae': np.float64(0.5123980822086336), 'delay_mae': np.float64(0.9490599310509069), 'fraction_mae': np.float64(0.07842187889615695), 'fit_seconds': 0}
+CV fullroom saved
+CV nobedroom saved
+CV nopartitionroom saved
+CV room1 saved
+CV room2 saved
+CV room3 saved
+CV room5 saved
+FINAL EXPLORATORY TEST
+        model room            target      mae        r2
+original_fast  ALL      path_gain_db 2.664111  0.796934
+original_fast  ALL dominant_fraction 0.101891  0.180508
+original_fast  ALL      rms_delay_ns 1.067580  0.010818
+     followup  ALL      path_gain_db 2.187291  0.762026
+     followup  ALL dominant_fraction 0.090214  0.323271
+     followup  ALL      rms_delay_ns 1.280075 -0.290489
+ original_hgb  ALL      path_gain_db 2.120932  0.806904
+ original_hgb  ALL dominant_fraction 0.095901  0.257774
+ original_hgb  ALL      rms_delay_ns 1.286280 -0.257046
+training_mean  ALL      path_gain_db 8.195988 -0.034289
+training_mean  ALL dominant_fraction 0.122761 -0.001854
+training_mean  ALL      rms_delay_ns 1.203836 -0.097784
+RUNTIME {'queries': 30, 'repeats': 5, 'original_median_ms': 15.872483999999076, 'followup_median_ms': 51.332611000020734, 'old_over_new_speed_ratio': 0.3092085847726052, 'scope': 'Warm CPU geometry feature extraction plus full16 inference, same runtime; excludes loading, training, disk and simulation', 'new_sionna_speedup_measured': False, 'platform': 'Linux-6.6.122+-x86_64-with-glibc2.39', 'processor': 'x86_64'}
+COMPLETE /content/drive/MyDrive/RF_Surrogate_Followup_20261004

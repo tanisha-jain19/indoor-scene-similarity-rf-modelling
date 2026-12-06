@@ -1,0 +1,2059 @@
+\documentclass[12pt,a4paper,oneside]{report}
+\usepackage[left=1.5in,right=1.25in,top=1in,bottom=1in]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Times New Roman}
+\usepackage{setspace,graphicx,booktabs,tabularx,array,amsmath,amssymb,float,placeins,titlesec,longtable}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Indoor Scene Similarity and Radio Propagation Modelling},pdfauthor={Tanisha Jain}}
+\onehalfspacing
+\titleformat{\chapter}[hang]{\normalfont\bfseries\fontsize{12}{18}\selectfont}{Chapter \thechapter}{0.6em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\titleformat{\section}{\normalfont\bfseries\fontsize{12}{18}\selectfont}{\thesection}{0.5em}{}
+\titleformat{\subsection}{\normalfont\bfseries\fontsize{12}{18}\selectfont}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\subsection}{0pt}{9pt}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\arraystretch}{1.12}
+\raggedbottom
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{18pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+\pagestyle{plain}
+\begin{document}
+\pagenumbering{roman}
+\begin{titlepage}\thispagestyle{empty}\centering
+{\bfseries Indoor Scene Similarity and Radio Propagation Modelling\par}
+\vspace{1cm}
+Project Report\par
+\vspace{.6cm}
+Submitted by\par
+\textbf{Tanisha Jain}\par
+BTBTC23123\par
+\vspace{.6cm}
+For the award of the degree of\par
+\textbf{B.Tech (Computer Science)}\par
+\vspace{.8cm}
+Under the supervision of\par
+\textbf{Mr. Alok Mathur}\par
+General Manager\par
+Airtel Digital, Bangalore\par
+\vspace{.7cm}
+Internship at Airtel Digital\par
+Data Science Team, Gurugram\par
+25 May 2026 -- 20 November 2026\par
+\vspace{.6cm}
+\includegraphics[width=3cm,height=3cm,keepaspectratio]{figures/banasthali_monogram.jpg}\par
+\vfill
+Faculty of Mathematics and Computing\par
+Banasthali Vidyapith\par
+Banasthali -- 304022, Rajasthan\par
+Session 2026--2027\par
+\end{titlepage}
+\chapter*{Project Certificate}
+\addcontentsline{toc}{chapter}{Project Certificate}
+\vspace*{3cm}
+\begin{center}Reserved for the signed project certificate on company letterhead.\end{center}
+\vfill
+\clearpage
+\chapter*{Internship Completion Certificate}
+\addcontentsline{toc}{chapter}{Internship Completion Certificate}
+\vspace*{3cm}
+\begin{center}Reserved for the internship completion certificate issued by the company.\end{center}
+\vfill\clearpage
+\chapter*{Abstract}\addcontentsline{toc}{chapter}{Abstract}
+
+
+This project was carried out during a six-month internship in the Data Science Team at Airtel Digital. It examined how indoor environments can be represented for radio propagation analysis and developed software workflows for comparing rooms, predicting radio descriptors, evaluating directional radio maps, and preparing data from a new room.
+
+
+The work began with visual and coordinate descriptions of controlled room variants. These descriptions were compared with radio-frequency summaries generated using Sionna. Across eleven configurations, the agreement between structural and RF similarity was weak, which limited the use of layout similarity as a direct substitute for radio information. The prediction stage therefore used endpoint positions and more task-specific inputs. A WRF-GS+ adaptation predicted normalized directional maps at withheld transmitter positions, while a geometry-based surrogate estimated sixteen simulated link descriptors. The original fast surrogate achieved a path-gain mean absolute error of 2.664 dB on 320 test links; delay prediction remained substantially less reliable.
+
+
+The evaluation was extended to calibrated DICHASUS hallway measurements using a transmitter-conditioned Gaussian renderer and simple reference models. A position-only neural network was stronger than the Gaussian adaptation in the pilot, showing the importance of baseline comparisons. The final workstream processed a room video, reviewed reconstructed geometry, and generated an 81-link RF demonstration using a room with supplied dimensions. The captured mesh still required metric scale verification. The deliverables comprise experiment pipelines, saved outputs, prediction interfaces, validation records, and a reusable data-preparation workflow. Their usefulness is tied to the documented simulation, geometry, and measurement conditions.
+
+
+\chapter*{Acknowledgement}\addcontentsline{toc}{chapter}{Acknowledgement}
+
+I am grateful to Mr. Alok Mathur, General Manager, Airtel Digital, for supervising my internship and guiding the direction of the project. His feedback helped me connect the early room-similarity experiments with the later work on RF prediction, measured data, and a reusable room-data framework.
+
+
+I sincerely thank Mr. Aditya Jain, Lead Data Scientist and Head of the Data Science Team, for his support as my reporting manager. I appreciate the opportunity to work with the Data Science Team at Airtel Digital, Gurugram, and to develop practical experience in implementing algorithms, inspecting results, and documenting experimental limitations.
+
+
+I thank the Faculty of Mathematics and Computing, Banasthali Vidyapith, for including the internship in the seventh-semester curriculum and providing the opportunity to present this work. I also acknowledge the researchers, dataset contributors, and open-source developers whose methods, software, and public measurements supported the implementation.
+
+
+\clearpage{\setlength{\parskip}{0pt}\tableofcontents}\clearpage\listoffigures\clearpage\listoftables\clearpage
+
+\chapter*{Abbreviations}\addcontentsline{toc}{chapter}{Abbreviations}
+
+\begin{table}[!htbp]\centering\caption{Abbreviations used in the report}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Term} & \textbf{Meaning}\\\midrule
+
+RF & Radio frequency\\
+
+TX / RX & Transmitter / receiver\\
+
+CSI & Channel state information\\
+
+LOS & Line of sight\\
+
+MLP & Multilayer perceptron\\
+
+MAE / MSE & Mean absolute / squared error\\
+
+SSIM & Structural similarity index\\
+
+PSNR & Peak signal-to-noise ratio\\
+
+SfM & Structure from motion\\
+
+SRS / SDS & Software requirements / design specification\\
+
+CBF & Conventional beamforming\\
+
+TSDF & Truncated signed distance function\\
+
+\bottomrule\end{tabularx}\end{table}
+
+\clearpage\pagenumbering{arabic}
+
+\chapter{Introduction and Objectives}
+
+\section{Internship context}
+
+I worked as a Project Intern in the Data Science Team at Airtel Digital, Gurugram, from 25 May to 20 November 2026. The internship formed part of the seventh-semester curriculum of B.Tech (Computer Science) at Banasthali Vidyapith. Mr. Alok Mathur, General Manager, Airtel Digital, Bangalore, supervised the internship. Mr. Aditya Jain, Lead Data Scientist and Head of the Data Science Team, was my reporting manager.
+
+
+The project combined software implementation with experimental evaluation. Its subject was the relationship between indoor scene descriptions and radio propagation. The practical work included scene preparation, numerical feature construction, simulation, model adaptation, prediction, measured-data processing, and visual reconstruction. Each stage produced reusable inputs or raised a question that informed a later stage. This report presents those stages through their requirements, design, implementation, tests, and observed results.
+
+
+\section{Problem statement}
+
+An indoor radio channel depends on more than the visible appearance of a room. The transmitter and receiver positions determine which surfaces can contribute direct or reflected paths. Object placement, material properties, and the radio configuration also affect the result. A room image may look almost unchanged after furniture moves, although a particular link encounters a different obstruction or reflection. Conversely, two visually different rooms can share some radio characteristics at selected positions.
+
+
+The initial problem was to investigate whether a compact description of room layout could indicate similarity in radio behaviour. If such a relationship were reliable, existing radio information might help guide analysis of a related configuration. The work therefore needed separate descriptions of geometry and RF behaviour, a consistent way to compare room identities, and numerical evidence about agreement between the descriptions. It also needed a way to inspect exceptions rather than depend only on a coloured similarity matrix.
+
+
+As the limits of room-level comparison became clearer, the software problem expanded to prediction at specified endpoints. Two output types were investigated: a small collection of link descriptors and an image describing relative power by direction. A final practical question concerned data preparation: how could a future user produce suitable geometry and RF inputs for a new room?
+
+
+\section{Project objectives}
+
+\begin{table}[!htbp]\centering\caption{Objectives and the evidence used to assess them}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Objective} & \textbf{Expected evidence}\\\midrule
+
+Represent indoor configurations & Rendered views, ordered coordinates and descriptor matrices\\
+
+Compare layout and RF similarity & Matched room pairs, correlations and receiver sensitivity\\
+
+Predict directional RF maps & Withheld-position outputs and baseline comparisons\\
+
+Estimate link descriptors efficiently & Errors in physical units and matched query timings\\
+
+Evaluate measured observations & Calibrated targets, spatial splits and independent inference\\
+
+Prepare reusable room inputs & Capture review, dimensioned RF scene and validated link export\\
+
+\bottomrule\end{tabularx}\end{table}
+
+These objectives do not assume that every proposed method will outperform a simpler alternative. An objective is addressed by implementing the workflow, defining a fair comparison, and interpreting its outcome. For example, finding weak agreement between layout and RF similarity is useful because it identifies a limitation of the proposed shortcut. Similarly, a failed model improvement should remain in the account when it changes the recommended handover model.
+
+
+\section{Scope and boundaries}
+
+The controlled scene collection consists of variants of a shared indoor enclosure. The original RF-similarity analysis and the surrogate experiments use this room family. Holding out a furniture configuration tests a narrower setting than holding out a completely different building. The one-room WRF-GS+ experiment uses one fixed receiver and a fixed transmitter height. Its target is a normalized directional image, so its scores do not establish calibrated received power.
+
+
+The measured-data work uses tracked transmitter positions and the original two fixed receiver arrays in a known hallway. The room-capture stage evaluates visual reconstruction separately from RF data generation. The RF demonstration uses explicit room dimensions because the captured mesh has no verified metric scale. There is no claim of a deployed network-planning service, a calibrated digital twin, or successful transfer to arbitrary buildings.
+
+
+\section{Progression across the internship}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=.55\textheight,keepaspectratio]{figures/project_flow.png}\caption{Logical progression of the internship. Later stages address limitations or input needs identified during earlier work.}\end{figure}
+
+The starting point was a description of the environment: images capture appearance, and object coordinates capture a simplified layout. The second stage introduced an independent description based on simulated radio paths. Comparing those descriptions showed why a general room-similarity score could not answer every link-specific question. The prediction experiments consequently supplied position and task-specific information rather than relying on a layout score alone.
+
+
+Simulated labels offered controlled experiments, but they left an important gap: performance against synthetic references did not establish performance on measured channels. The hallway work addressed that gap through calibrated observations and new evaluation rules. Finally, the new-room workflow returned to the input side. Predictions depend on trustworthy geometry and units, so capture quality and metric alignment became explicit acceptance conditions.
+
+
+\begin{table}[!htbp]\centering\caption{Milestones associated with the saved internship outputs}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Period} & \textbf{Milestone or surviving evidence}\\\midrule
+
+May to July & Early room preparation, multi-view and geometry experiments\\
+
+July & Archived visual embeddings and rendered comparisons\\
+
+August & RF embedding and cross-room similarity analysis\\
+
+September & One-room WRF-GS+ run and RF surrogate\\
+
+October & Surrogate follow-up, dataset audit and measured pilot\\
+
+November & Five-condition evaluation and room capture framework\\
+
+\bottomrule\end{tabularx}\end{table}
+
+The periods in the milestone table identify stages supported by saved outputs. Workstreams overlapped, and the table is not a daily attendance record. The sequence is used to explain the development of the project without assigning an unsupported number of weeks to every experiment.
+
+
+\section{Personal contribution and report organization}
+
+My contribution was the preparation and integration of experiment pipelines, adaptations of existing models to the available data, comparison with simpler methods, inspection of results, and documentation for reuse. The image encoders, ray tracer, Gaussian rendering methods, reconstruction tools, and public measurements were supplied by their respective authors. Their use is acknowledged in the relevant chapters through linked source credits.
+
+
+The report first introduces the technical background needed to understand the design. It then specifies the software requirements and architecture, explains the implemented workstreams, records validation procedures, and discusses results. Interfaces and handover instructions describe how another developer can start from the saved artifacts. The conclusion separates completed deliverables from the remaining work on transfer and captured-room geometry.
+
+
+\chapter{Technical Background and Related Methods}
+
+\section{Appearance descriptors and room comparison}
+
+An image encoder transforms an image into a numerical vector. Similarity between two vectors can support retrieval even when the original images contain many pixels. CLIP learns visual representations through image-text supervision; DINOv2 learns visual features using self-supervised training. In this project I used pretrained encoders as feature extractors rather than training either foundation model from scratch. Their role was to provide compact descriptions of rendered room views (\href{https://arxiv.org/abs/2103.00020}{Radford et al., 2021}; \href{https://arxiv.org/abs/2304.07193}{Oquab et al., 2023}).
+
+
+A room can be viewed from several sides, and different views reveal different objects. Combining vectors from several views can reduce dependence on one camera direction. However, this does not guarantee sensitivity to a small furniture change. A model can assign high similarity because room shape, materials, and common objects dominate its representation. The project therefore paired visual inspection with a coordinate description whose entries could be traced to named objects.
+
+
+\section{Coordinate and distance representations}
+
+A coordinate representation assigns each known object an XYZ position in a common frame. This is inexpensive to store and straightforward to inspect. A pairwise distance representation instead records the separation between pairs of objects. For observed points, a common rigid translation or rotation preserves their distances. Neither representation captures every property of a physical object: shape, orientation, surface thickness, and material require additional information.
+
+
+For positions $\mathbf{x}_i$ and $\mathbf{x}_j$, the Euclidean separation is \begin{equation}d_{ij}=\sqrt{\sum_{k=1}^{3}(x_{ik}-x_{jk})^2}.\end{equation}
+
+The shared object order is as important as the distance formula. Comparing entries with different identities produces an apparently valid calculation with no consistent interpretation. Missing objects also need an explicit convention. A zero-filled slot is numerically convenient but creates distances to the origin. This limitation is retained when interpreting the historical exported vectors.
+
+
+\section{Cosine similarity and Fourier encoding}
+
+For nonzero descriptors $\mathbf{u}$ and $\mathbf{v}$, cosine similarity is \begin{equation}s(\mathbf{u},\mathbf{v})=\frac{\mathbf{u}^{T}\mathbf{v}}{\|\mathbf{u}\|_2\|\mathbf{v}\|_2}.\end{equation}
+
+Cosine compares vector directions. Its interpretation depends on feature scaling and preprocessing. A score near one means close directions in the chosen representation; it does not by itself mean that two rooms have nearly identical RF performance. Centred RF features can produce negative cosine values. Mapping a score using (s + 1)/2 changes the displayed range but supplies no new validation.
+
+
+Fourier encoding maps a coordinate into sine and cosine values at several frequencies. In the saved implementation, six frequencies produce twelve values for each original coordinate. Higher frequencies respond to finer coordinate changes. The encoding is frame-dependent, so consistent axes and scaling remain necessary. Its role here was a scene descriptor; it was not evidence that the physical room contains sinusoidal geometry.
+
+
+\section{Radio paths and simulated descriptors}
+
+Ray tracing models propagation through a scene with specified surfaces, materials, antennas, and endpoint positions. Sionna RT provides the path-solving software used in the simulation stages (\href{https://nvlabs.github.io/sionna/rt/}{NVIDIA, 2026}). Each retained path contributes a complex coefficient and delay. Depending on the experiment, angular information also supports a directional representation. The resulting reference is conditional on the simulation assumptions rather than a direct measurement of the room.
+
+
+With path powers $p_\ell=|a_\ell|^2$, the noncoherent summed path gain is \begin{equation}G_{\mathrm{dB}}=10\log_{10}\left(\sum_\ell p_\ell\right).\end{equation}
+
+This sum adds path powers before conversion to decibels. It is a link gain in dB, not received power in dBm. It also differs from coherent addition of complex path coefficients, where phase affects constructive and destructive interference. The distinction matters because the surrogate learns the specific descriptor used to generate its labels.
+
+
+The power-weighted mean delay and RMS delay spread are \begin{equation}\bar\tau=\frac{\sum_\ell p_\ell\tau_\ell}{\sum_\ell p_\ell},\qquad \tau_{\mathrm{rms}}=\sqrt{\frac{\sum_\ell p_\ell(\tau_\ell-\bar\tau)^2}{\sum_\ell p_\ell}}.\end{equation}
+
+Delay spread describes the dispersion of arrivals rather than the travel time of the strongest path alone. Weak components at larger delays can affect it. A geometry summary that predicts total gain reasonably well can therefore remain inadequate for delay spread. This helps explain why separate output-level evaluation was necessary.
+
+
+\section{Gaussian representations for directional prediction}
+
+Three-dimensional Gaussian splatting represents a field using spatial Gaussian primitives and a differentiable rendering process. The visual method introduced by Kerbl and colleagues provides the broader representation and rendering context (\href{https://arxiv.org/abs/2308.04079}{Kerbl et al., 2023}). RF-3DGS and WRF-GS+ apply Gaussian-based ideas to wireless field representations (\href{https://arxiv.org/abs/2411.19420}{Zhang et al., 2024}; \href{https://doi.org/10.1109/TWC.2025.3631663}{Wen et al., 2025}). This project used and adapted those implementations for available simulated and measured targets.
+
+
+The local experiments should be distinguished from the original publications. The WRF-GS+ adaptation used the existing one-room Sionna data and its own reserved positions. The measured adaptation conditioned outputs on transmitter position while retaining fixed hallway geometry and receiver views. The software could execute and reproduce saved predictions without reproducing every training assumption or performance claim in the papers.
+
+
+\section{Tree models and reference baselines}
+
+The surrogate maps inexpensive geometry features to simulated RF descriptors. Extra Trees averages randomized decision trees, while gradient boosting combines stages that progressively fit residual structure. These models can represent nonlinear relationships without invoking the ray tracer at prediction time. The implementation uses scikit-learn estimators and saved preprocessing (\href{https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.ExtraTreesRegressor.html}{Scikit-learn Developers, n.d.}). It does not learn arbitrary electromagnetics from a small dataset.
+
+
+Simple baselines are essential to interpreting a learned model. A mean output measures how much benefit comes from predicting variation at all. Nearest-position lookup tests whether a local reference already answers much of the query. A position-only MLP tests the value of learned interpolation without a Gaussian geometry representation. All compared methods need the same targets, split, and evaluation units for the comparison to be meaningful.
+
+
+\section{Measured channels and conventional beamforming}
+
+A measured channel observation contains complex responses across antenna elements and frequencies. With the array configuration and matching calibration, conventional beamforming evaluates the response associated with candidate arrival directions. The project computes a separate image for each of the two fixed arrays. A bright beam indicates a strong relative array response under the selected processing convention; it is not automatically an isolated physical ray.
+
+
+The DICHASUS release and matching hallway resources supply measured data and geometry for this stage (\href{https://doi.org/10.18419/DARUS-3831}{University of Stuttgart, n.d.}; \href{https://github.com/NVlabs/diff-rt-calibration}{NVlabs, n.d.}). Array orientation, antenna ordering, coordinate transforms, and training-only normalization are part of the target definition. A dense pixel grid samples the displayed directions finely, but it does not create additional physical angular resolution beyond the array and signal configuration.
+
+
+\section{Visual reconstruction as an input workflow}
+
+COLMAP estimates camera poses and sparse structure from corresponding image features (\href{https://colmap.github.io/}{Schoenberger and Frahm, 2016}). Nerfstudio provides tools for fitting and evaluating a visual field from registered observations (\href{https://docs.nerf.studio/}{Nerfstudio Contributors, n.d.}). Their use in this internship investigated whether a short room capture could become a reusable input to the RF workflow. The appearance model and exported mesh were inspected as separate artifacts.
+
+
+A plausible rendered image does not establish metric geometry. Feature reprojection error describes agreement between reconstructed features and observed image locations. It does not certify the completeness of walls or the physical distance between two surfaces. An RF scene additionally needs scale, clean boundaries, endpoint placement, and material assumptions. That requirement connects visual reconstruction to the design acceptance gate used later in the report.
+
+
+\section{Methods selected for this implementation}
+
+\begin{table}[H]\centering\caption{Role of existing methods and the local implementation}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Resource} & \textbf{Use in this project} & \textbf{Local work}\\\midrule
+
+CLIP and DINOv2 & Pretrained image features & View pooling and room comparisons\\
+
+Sionna RT & Simulated path references & Scene inputs, descriptors and checks\\
+
+WRF-GS+ & Directional RF predictor & One-room adapter and evaluation\\
+
+RF-3DGS rasterizer & Differentiable rendering & TX conditioning for measured targets\\
+
+Scikit-learn & Regression estimators & Features, selection and timing\\
+
+COLMAP and Nerfstudio & Visual reconstruction & Capture processing and geometry review\\
+
+\bottomrule\end{tabularx}\end{table}
+
+The related methods are presented to explain implemented dependencies and choices. The report does not claim an exhaustive survey or a new theoretical propagation model. The original work lies in the preparation, integration, controlled comparisons, and practical conclusions drawn from the internship data.
+
+
+\chapter{Requirement Analysis and Specification}
+
+\section{Users and operational context}
+
+The intended users are the project engineer preparing scenes, the operator running experiments, the evaluator checking outputs, and the mentor or next developer reusing saved artifacts. One person may perform several of these roles. The implemented product is a collection of coordinated scripts, notebooks, scene assets, and result files. Interaction takes place through notebooks, command-line arguments, plots, and Blender inspection rather than a dedicated customer-facing website.
+
+
+The requirements in this chapter describe the behaviour needed by those workflows. They organize the implemented project for academic review; they should not be read as a historical signed customer specification. Where a requirement remains incomplete, its status is stated. This is particularly important for captured-room geometry, where visual processing succeeded but physical scale was not accepted.
+
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=.46\textheight,keepaspectratio]{figures/use_cases.png}\caption{Primary use cases and the users of the experiment software.}\end{figure}
+
+\section{Functional requirements}
+
+\begin{table}[!htbp]\centering\caption{Functional requirement specification}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{ID} & \textbf{Required behaviour} & \textbf{Evidence or status}\\\midrule
+
+FR01 & Read named objects in a consistent order & Coordinate exports and master list\\
+
+FR02 & Produce room descriptors and pairwise scores & Saved visual and geometry matrices\\
+
+FR03 & Prepare RF link and room summaries & Sionna descriptors and embeddings\\
+
+FR04 & Align scene identities before comparison & Matched eleven-room comparison\\
+
+FR05 & Train and evaluate directional predictions & One-room model and held-out maps\\
+
+FR06 & Predict descriptors from geometry and endpoints & Standalone surrogate interface\\
+
+FR07 & Process calibrated measured records & Pilot and condition processing\\
+
+FR08 & Compare with simple baseline methods & Saved metrics and predictions\\
+
+FR09 & Reload trained artifacts for inference & Independent reload checks\\
+
+FR10 & Export reusable room RF records & 81-link dimension-based dataset\\
+
+FR11 & Verify captured mesh in metres before RF use & Pending metric alignment\\
+
+\bottomrule\end{tabularx}\end{table}
+
+A functional requirement describes an observable action. Producing a descriptor file is different from establishing that its values predict physical behaviour well. Similarly, successful training means that the software completed a defined optimization, whereas useful prediction requires comparison on held-out data. The testing and results chapters therefore assess execution and predictive performance separately.
+
+
+\section{Input and output requirements}
+
+\begin{table}[!htbp]\centering\caption{Input and output contracts by workflow}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Workflow} & \textbf{Required input} & \textbf{Produced output}\\\midrule
+
+Room comparison & Views, object identities and coordinates & Vectors, matrices and ranked pairs\\
+
+RF simulation & Metric scene, materials, TX/RX and radio settings & Paths, descriptors and RF maps\\
+
+Surrogate inference & Known-family scene, saved model and endpoints & Sixteen estimated descriptors\\
+
+Measured prediction & Calibrated records, positions and array metadata & Normalized maps and evaluation metrics\\
+
+Capture processing & Video and frame timestamps & Registered views, visual model and mesh\\
+
+RF dataset export & Accepted geometry and query grid & Per-link arrays and summary records\\
+
+\bottomrule\end{tabularx}\end{table}
+
+Coordinates must use the frame expected by the chosen experiment. The source scene axes cannot be inferred from a screenshot. RF outputs need units in their field names or accompanying metadata. The software should preserve query identity so that a prediction can be joined back to the corresponding reference. A joined table is safer than relying on the row order of two independently sorted files.
+
+
+Invalid numerical values require explicit handling. The measured pilot checked channel arrays, positions, SNR, timestamps, and interpolation ages for finite values. The prediction interface rejects endpoint placements that fail its conservative clearance checks and requires a minimum separation. These checks protect the interface contract, although they do not establish measurement accuracy or prove that every accepted query is well represented by training data.
+
+
+\section{Nonfunctional requirements}
+
+\begin{table}[!htbp]\centering\caption{Quality requirements and their practical interpretation}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Requirement} & \textbf{Implementation interpretation}\\\midrule
+
+Reproducibility & Save configuration, split IDs, model and reference outputs\\
+
+Traceability & Retain recording/query identity and source metadata\\
+
+Numerical consistency & Check shapes, finite values, units and simple physics\\
+
+Fair evaluation & Separate fitting, selection and final testing\\
+
+Usability & Provide concrete input/output examples and scope\\
+
+Runtime efficiency & Measure full query work and separate startup\\
+
+Recoverability & Checkpoint long runs and preserve processed stages\\
+
+Maintainability & Keep data preparation separate from inference\\
+
+\bottomrule\end{tabularx}\end{table}
+
+Reproducibility has several levels. Recompiling a document from saved tables is easier than rerunning a GPU experiment from raw recordings. The handover therefore records which outputs are locally packaged and which require large checkpoints or original storage. A report should not imply that all raw data and environments are contained in the PDF package.
+
+
+\section{Hardware and software requirements}
+
+GPU experiments were executed on Colab Tesla T4 runtimes. A GPU with compatible CUDA extensions was required for the Gaussian rasterizers and visual training stages. CPU-only work included coordinate processing, result analysis, and the surrogate prediction route. Local Blender inspection supported scene review. Large measured recordings required enough temporary storage for sequential processing rather than retention of the whole release in one runtime.
+
+
+\begin{table}[!htbp]\centering\caption{Software dependencies used across the project}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Component} & \textbf{Purpose} & \textbf{Environment consideration}\\\midrule
+
+Python and NumPy & Data processing and numerical descriptors & Array shapes and floating-point units\\
+
+Blender & Scene preparation and geometry review & Coordinate transforms and material export\\
+
+Sionna RT & Simulation and RF dataset generation & Saved solver settings; basic demo uses 2.2.0\\
+
+PyTorch and CUDA & Gaussian model training and rendering & Compiler/runtime compatibility\\
+
+Scikit-learn and joblib & Surrogate training and saved inference & Estimator and preprocessing compatibility\\
+
+COLMAP & Camera registration and sparse geometry & Consistent image identities\\
+
+Nerfstudio & Appearance model and mesh export & Saved training configuration\\
+
+\bottomrule\end{tabularx}\end{table}
+
+Versions are experiment-specific. The pilot run record reports Python 3.13.16, PyTorch 2.11.0 with CUDA 13.0, and a T4 GPU, while the one-room implementation required its own compiler adjustments. These should not be merged into one supposedly universal environment. Reproduction should begin from the requirements and run records of the selected workstream.
+
+
+\section{Technical feasibility}
+
+The available room assets, simulation tools, and public measured data made a prototype feasible. The principal engineering risks were compatibility of compiled extensions, the cost of simulation or target generation, and incomplete geometry metadata. Small numerical and GPU smoke tests were used before larger runs. A working pilot reduced uncertainty about data loading, gradients, and checkpoint restoration before the measured collection was expanded.
+
+
+The main scientific risk was insufficient diversity. Eleven furniture configurations of a shared enclosure cannot establish transfer across buildings. A feasible implementation can therefore produce useful code while leaving broad generalization unresolved. The design addresses that risk through restricted claims, baselines, and documented future tests rather than an unsupported promise of universal accuracy.
+
+
+\section{Operational and storage feasibility}
+
+The measured collection is large enough that storage management affects execution. The archived accounting records approximately 224 GB of raw acquisition data. Processing recordings sequentially allowed each download to be verified, calibrated, and converted before temporary storage was released. Saved processed stages and manifests also made interrupted work easier to resume.
+
+
+For the surrogate, operational feasibility depends on query volume. A persistent session loads geometry and model once and can then answer repeated queries. A fresh process incurs loading overhead each time. Warm speedup measurements are useful for repeated operation but should not be presented as end-to-end savings for a single cold query. Neither training cost nor storage cost was converted into a financial return estimate.
+
+
+Resource feasibility was assessed qualitatively. Reusing the existing scene assets, pretrained encoders, public measurements, and open-source software reduced the amount of preparation needed for a new experiment. GPU time, temporary storage, downloads, and engineering effort still remained costs. Without a financial usage record, the measured query speedup supports a computational comparison rather than a claim about monetary savings.
+
+
+The fixed internship period also required experiments to progress in manageable stages. Small numerical checks and pilot runs preceded larger training or data-processing stages. Saved checkpoints and per-recording outputs allowed completed work to survive runtime interruptions. The unscaled captured mesh shows the boundary of that schedule: the dimension-based RF demonstration was completed, while metric acceptance of the capture remained a documented next step.
+
+
+\section{Acceptance conditions and scope of completion}
+
+The software acceptance conditions are successful data preparation, explicit split construction, completion of selected model training, saved predictions, baseline comparison, and reloaded inference within a stated tolerance. Predictive acceptance remains output-specific. Path-gain performance does not automatically accept delay predictions or room embeddings. A Gaussian renderer that executes correctly is not accepted as superior when a simpler neural network performs better.
+
+
+For the captured-room branch, acceptance requires a reviewed mesh in a verified metric frame before simulated labels can be attributed to the capture. That condition remains unmet. The separate dimensioned room satisfies the input requirements for a controlled RF export and demonstrates the downstream software, while preserving the outstanding geometry work as an explicit handover item.
+
+
+\chapter{System Design}
+
+\section{Overall architecture}
+
+The software is organized around data preparation, representation, prediction, evaluation, and artifact storage. Scene and measurement inputs enter through different preparation routes. They meet at explicit representations: ordered room vectors, per-link descriptor rows, directional target arrays, or geometry with known coordinates. Each predictor consumes one defined representation and returns outputs with a matching reference definition.
+
+
+This modular structure avoids treating every output as the same kind of RF prediction. The room-similarity module compares complete configurations, the surrogate predicts descriptor values for a link, and the Gaussian models predict directional images. Their shared purpose is indoor RF analysis, but their input/output contracts remain distinct. Evaluation is therefore attached to the module that defines the target.
+
+
+\begin{table}[!htbp]\centering\caption{Module responsibilities in the system}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Module} & \textbf{Main responsibility} & \textbf{Boundary}\\\midrule
+
+Scene adapter & Read geometry, transforms and named objects & No claim of RF accuracy\\
+
+Descriptor builder & Construct numerical features and targets & Fixed units and feature order\\
+
+Model trainer & Fit models on assigned training data & No final-test selection\\
+
+Prediction adapter & Load artifact and accept valid query & Documented geometry and radio scope\\
+
+Evaluator & Compare references and baseline outputs & Same split and target convention\\
+
+Artifact store & Retain models, configs, results and manifests & Raw and derived data identified\\
+
+\bottomrule\end{tabularx}\end{table}
+
+\section{High level data flow}
+
+At the highest level, preparation produces an analysis-ready dataset and a manifest. Training reads that dataset with a fixed split. The evaluator reads selected checkpoints and reserved references. Reporting reads the resulting metrics and prediction files rather than running a hidden new model. A developer can inspect each boundary and verify that the identifiers and shapes agree.
+
+
+For geometry comparison, the flow is scene assets to coordinate rows to ordered descriptors to similarities. For simulation, it is scene and endpoints to paths to per-link descriptors or directional maps. For measured data, it is calibrated channel observations to beam maps and split records. For capture, it is video to registered views to a visual field and a mesh; accepted metric geometry is then required before entering the RF branch.
+
+
+\section{Data entities and storage design}
+
+The project does not require a relational database service. Its data model is implemented through files and explicit identifiers. A scene configuration has geometry and material metadata; a query belongs to a configuration and contains transmitter and receiver positions; a reference record belongs to a query; a prediction belongs to both a query and a model run. A measured recording similarly owns many measurement records and one matching calibration context.
+
+
+\begin{table}[!htbp]\centering\caption{Logical data entities and identifying fields}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Entity} & \textbf{Identity and important fields} & \textbf{Relationship}\\\midrule
+
+Scene configuration & Scene name, coordinate frame, mesh/material references & Parent of simulated queries\\
+
+Query & Query ID, scene, TX XYZ, RX XYZ, split & Links inputs to reference and prediction\\
+
+Run & Run name, settings, model, selected step & Owns predictions and metrics\\
+
+Measurement record & Recording ID, record index, position, condition & Links raw CSI to target arrays\\
+
+Artifact & Path, type, hash or size, source stage & Supports restoration and audit\\
+
+\bottomrule\end{tabularx}\end{table}
+
+CSV files support tabular inspection and joins. NPZ files preserve numerical arrays, such as complex coefficients and delays. JSON captures configuration and metrics. Model bundles preserve learned parameters and preprocessing. Blender, XML, and mesh files preserve geometry. The storage design uses these formats for their existing roles rather than introducing a database solely to satisfy a generic report heading.
+
+
+\section{Logical relationships and component interfaces}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=.45\textheight,keepaspectratio]{figures/data_model.png}\caption{Logical entity relationships implemented through files. A query can be evaluated by multiple model runs.}\end{figure}
+
+A scene can contain many queries, and one query can have predictions from several models. The comparison key must therefore include query identity and model identity. The scene name alone is insufficient. For measured targets, record identifiers need recording context because local indices repeat between files. Split assignments should also be stored independently of filesystem enumeration.
+
+
+The effective component interfaces are the geometry reader, feature builder, model bundle, evaluator, and artifact writer. The geometry reader resolves surfaces and transforms; the feature builder returns an ordered numeric row; the model bundle applies the saved transformations and inverse transformations; the evaluator compares outputs using their original units. Keeping these responsibilities separate makes it possible to run surrogate inference without importing the simulator.
+
+
+\section{Surrogate prediction sequence}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=.49\textheight,keepaspectratio]{figures/surrogate_sequence.png}\caption{Sequence of a repeated surrogate query after loading the scene and model.}\end{figure}
+
+The caller supplies transmitter and receiver coordinates in the scene frame. The session validates placement, extracts geometry-only features, predicts transformed targets, restores original units, and returns named descriptors. The result includes query timing. Geometry and model loading are measured separately so a repeated session can be compared with a fresh command-line invocation.
+
+
+The interface prevents a label shortcut by keeping simulated path values out of the features. It also omits a room-name feature. The predictor must use the available positions, boundaries, and approximate material geometry rather than retrieve the answer through the identity of a test scene. This does not eliminate all modelling limitations, but it makes the intended inference dependency clear.
+
+
+\section{Training and evaluation activity design}
+
+A model run begins with dataset checks and a fixed split. Training fits parameters and any data-dependent preprocessing using the allowed training records. Validation selects settings or checkpoints. Final evaluation loads the selected artifact and compares predictions with reserved references and baselines. An independent reload tests that the saved artifact is sufficient to reproduce the prediction.
+
+
+The design separates exploration after evaluation from untouched final testing. The surrogate follow-up reused configurations whose original results were already observed, so its comparison is marked exploratory. This remains true even though its immediate model selection used validation labels. Documenting that history is necessary to interpret what the later numbers establish.
+
+
+\section{Measured target preparation design}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=.53\textheight,keepaspectratio]{figures/measured_flow.png}\caption{Measured-data processing and evaluation flow. Array-specific calibration and spatial grouping belong to the input contract.}\end{figure}
+
+The measured route keeps raw observations distinct from calibrated channels and normalized targets. Recording identity selects the matching calibration and condition. Each array is processed separately, and normalization references are derived from training data. Spatial grouping assigns nearby positions together before model evaluation so that repeated observations do not silently leak across splits.
+
+
+A prediction maps one transmitter position to the two original receiver views for a known condition. That interface cannot accept an arbitrary new receiver without additional modelling. The metadata and target convention are therefore stored with the condition model. A picture of the hallway is helpful for inspection, but it cannot replace the numeric array transforms or antenna ordering.
+
+
+\section{Capture workflow and geometry acceptance gate}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=.55\textheight,keepaspectratio]{figures/capture_flow.png}\caption{Capture-to-RF workflow with a metric geometry acceptance gate. The completed RF example uses a dimension-based room.}\end{figure}
+
+The capture stage preserves timestamps when selecting frames, allowing a problematic region to be traced back to the video. Registered camera poses and a visual checkpoint support view synthesis. Mesh export then produces a separate surface artifact for inspection in Blender. The geometry acceptance gate checks whether the surface is complete enough, positioned sensibly, scaled in metres, and ready for material assignment.
+
+
+The gate matters because visual plausibility can hide RF-relevant errors. A fragmented wall may still support recognizable rendered views but allow incorrect simulated paths. An arbitrary scale factor changes link lengths and delays. The implemented demonstration therefore substitutes a room with supplied dimensions while retaining the captured mesh as an unfinished input branch.
+
+
+\section{Failure handling and restart design}
+
+Long-running stages save checkpoints and reports so that a runtime interruption does not force all preparation to restart. The measured pipeline separates per-recording processing from model training. A completed recording can be reused after verifying its outputs. The visual workflow similarly preserves registered views and training configuration. Where large derived targets are regenerable, the handover identifies the required source and transformation.
+
+
+Build failures are handled before committing to long training. The Gaussian work used forward/backward smoke tests and explicit process logs. A compiler adjustment or compatibility patch is recorded with the corresponding experiment. A recovery that makes the software run is still followed by inference and numerical checks; a successful installation alone does not validate a model result.
+
+
+\section{Design decisions and tradeoffs}
+
+\begin{table}[H]\centering\caption{Design decisions and their consequences}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Decision} & \textbf{Reason} & \textbf{Consequence}\\\midrule
+
+Use shared room variants & Control selected changes & Limited building diversity\\
+
+Use compact object origins & Inspect inexpensive descriptors & Shape and materials omitted\\
+
+Keep fast inference independent of Sionna & Support repeated queries & Geometry features remain approximate\\
+
+Compare simple baselines & Test value of added complexity & Complex model may lose\\
+
+Group measured splits spatially & Reduce near-duplicate leakage & Smaller, still correlated holdout\\
+
+Use dimensioned RF proxy & Preserve known geometry units & Captured-mesh RF chain remains pending\\
+
+\bottomrule\end{tabularx}\end{table}
+
+These choices made the internship implementable within available data and runtime constraints. Their consequences are part of the result rather than details to omit. The next chapter describes how the modules were implemented and where the saved outputs confirm their operation.
+
+
+\chapter{Implementation and Experimental Work}
+
+\section{From a room description to an RF question}
+
+The implementation began with controlled room configurations. The common enclosure made it possible to inspect changes associated with object removal or placement while retaining a shared setting. I first used rendered views and object coordinates to describe those configurations. RF simulation then supplied a separate description of their radio behaviour. The comparison between the two led to more specific predictors and, later, to measured-data evaluation.
+
+
+This chapter follows that progression. It explains the inputs, processing, and implementation choices. The testing chapter records checks, while the results chapter brings together the main comparisons. Numerical tables are placed near the relevant explanation when they define a dataset or illustrate a processing step. This avoids separating the meaning of an output from the method that produced it.
+
+
+\section{Preparing visual room descriptors}
+
+\subsection{Rendered views and visual coverage}
+
+The early scene collection contains renders from several camera angles. I used those views to inspect the same room from different directions before constructing image descriptors. A single view can hide a furniture change behind another object. Multiple views reduce this blind spot, although they also introduce differences in perspective and visibility that an encoder must accommodate.
+
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=.37\textheight,keepaspectratio]{figures/fig01.jpg}\caption{Four archived views of an early room scene. Multiple views expose surfaces that are hidden from a single camera.}\end{figure}
+
+For comparisons, like camera directions are easier to interpret than unrelated viewpoints. I retained the source view identities so that an apparent difference could be checked against the original images. Pooling views into one room vector was treated as a convenience for comparison, not as proof that every object change had been preserved in the final descriptor.
+
+
+\subsection{Pretrained encoders and pooling}
+
+I explored pretrained CLIP features and a combined CLIP/DINOv2 implementation. In the combined route, each encoder output is normalized before concatenation, and the combined vector is normalized again. View vectors are then pooled to describe a scene. This uses the published models as existing components; the internship did not include foundation-model pretraining (\href{https://arxiv.org/abs/2103.00020}{Radford et al., 2021}; \href{https://arxiv.org/abs/2304.07193}{Oquab et al., 2023}).
+
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=.44\textheight,keepaspectratio]{figures/fig02.png}\caption{Archived multiview similarity heatmap from the combined-embedding experiment. The scores describe the selected feature representation.}\end{figure}
+
+The output is a pairwise cosine matrix. The diagonal compares each scene with itself and should not be included when summarizing distinct scene pairs. I kept the two early archives separate because they contain different numbers of scenes. A broader numerical range in one archive cannot establish a better layout representation without a shared evaluation target.
+
+
+\subsection{Inspecting matching views}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=.41\textheight,keepaspectratio]{figures/matched_views.jpg}\caption{Archived scene series compared at matching nominal camera angles. Source series labels identify the corresponding image sets.}\end{figure}
+
+Matching views support a qualitative audit: a reviewer can identify the visible change and then ask whether the pooled score responds to it. This is especially useful when many scores are close to one. A highly similar vector can still conceal a meaningful local difference. The coordinate route was introduced as a complementary representation with entries tied to named objects.
+
+
+\section{Implementing structural descriptors}
+
+\subsection{Object identities and coordinate export}
+
+The Blender exports record object names and their XYZ origins. A master object list fixes the order across room variants. For eight object slots, this gives twenty-four coordinate values per configuration. The explicit order prevents an absent object from shifting the identities of the remaining entries. It also lets a reviewer trace a matrix entry back to the original export.
+
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=.36\textheight,keepaspectratio]{figures/fig03.png}\caption{Archived Blender view of the controlled room assets used during the scene-comparison work.}\end{figure}
+
+\begin{table}[!htbp]\centering\caption{Object-origin coordinates exported for the full-room configuration}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Object} & \textbf{X} & \textbf{Y} & \textbf{Z}\\\midrule
+
+pillar\_\allowbreak zone1 & -2.1448 & 2.1894 & 0.1084\\
+
+partition\_\allowbreak a & 0.4357 & 0 & 0.0522\\
+
+led\_\allowbreak tv & 4.1688 & -4.93 & 0.3907\\
+
+Sofa & -3.6592 & 0.6827 & 0.0295\\
+
+TableChair & 4.3726 & -0.017 & 0.0666\\
+
+Bed & 6.4608 & 2.9733 & 0.482\\
+
+BedHead & 6.45 & 4.943 & 1.1279\\
+
+Pillow & 6.4656 & 4.5373 & 0.8879\\
+
+\bottomrule\end{tabularx}\end{table}
+
+These values describe object origins in the exported scene frame. They are not complete surface descriptions. A sofa can occupy a large volume even though its origin contributes only three numbers. A future representation could add orientation, dimensions, material, and an explicit presence mask. The report retains the limitations of the saved implementation rather than silently upgrading its meaning.
+
+
+\subsection{Configuration differences and absent objects}
+
+\begin{table}[!htbp]\centering\caption{Object inventory differences across the eleven exported configurations}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Configuration} & \textbf{Exported objects} & \textbf{Missing master entries}\\\midrule
+
+full room & 8 & None\\
+
+furnished room & 7 & partition\_\allowbreak a\\
+
+no-bed room & 4 & Bed, BedHead, Pillow, led\_\allowbreak tv\\
+
+no-chair room & 7 & TableChair\\
+
+no-partition room & 6 & partition\_\allowbreak a, pillar\_\allowbreak zone1\\
+
+no-sofa room & 7 & Sofa\\
+
+room1 & 5 & Bed, BedHead, Pillow\\
+
+room2 & 4 & Bed, BedHead, Pillow, pillar\_\allowbreak zone1\\
+
+room3 & 6 & TableChair, pillar\_\allowbreak zone1\\
+
+room4 & 6 & TableChair, pillar\_\allowbreak zone1\\
+
+room5 & 5 & Sofa, led\_\allowbreak tv, partition\_\allowbreak a\\
+
+\bottomrule\end{tabularx}\end{table}
+
+The inventory table shows why a fixed representation needs more than a list of present objects. The saved vectors use zero-filled slots for absent entries. This convention is retained when reproducing the historical calculations. It means some distances in removal cases are distances to the origin, so the descriptor combines physical separation with the missing-entry convention. That fact limits how strongly the similarity values can be interpreted.
+
+
+\subsection{Distance matrices}
+
+I reshaped each ordered coordinate vector into eight XYZ points and computed all pairwise Euclidean distances. Flattening the symmetric matrix produces a descriptor with the same entry order for every configuration. I then used cosine similarity to compare those descriptors. Redundant symmetric entries remain in the saved construction, but their positions are consistent across configurations.
+
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=.43\textheight,keepaspectratio]{figures/fig04.png}\caption{Saved structural similarity heatmap derived from object-distance descriptors.}\end{figure}
+
+\begin{table}[!htbp]\centering\caption{Worked coordinate differences for the bed and sofa in the full-room export}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Coordinate} & \textbf{Bed} & \textbf{Sofa} & \textbf{Difference}\\\midrule
+
+X & 6.461 & -3.659 & 10.120\\
+
+Y & 2.973 & 0.683 & 2.291\\
+
+Z & 0.482 & 0.029 & 0.453\\
+
+\bottomrule\end{tabularx}\end{table}
+
+Using the recorded coordinates, the bed-to-sofa separation is approximately 10.386 scene units. The reverse entry is identical, and each self-distance is zero. The worked example checks the meaning of the transformation before inspecting the full heatmap. In the no-sofa variant, the zero-filled slot changes that meaning for every pair involving the absent sofa.
+
+
+\subsection{Fourier coordinate encoding}
+
+The Fourier implementation applies sine and cosine at six frequencies to each coordinate. With twenty-four coordinates and twelve encoded values per coordinate, the resulting vector has 288 entries. The higher frequencies respond more strongly to small coordinate changes, while the complete encoding retains dependence on the original coordinate frame.
+
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=.43\textheight,keepaspectratio]{figures/fig05.png}\caption{Saved similarities between Fourier-encoded room-coordinate vectors.}\end{figure}
+
+This provided another view of the configurations. For the later layout-versus-RF analysis, I used distance descriptors because their entries could be explained directly through object pairs. The Fourier heatmap remains part of the implementation record, without a claim that it is a validated predictor of RF behaviour.
+
+
+\section{Constructing and comparing RF room descriptions}
+
+\subsection{From simulated paths to room summaries}
+
+The RF route uses Sionna to generate link observations under a specified scene, material, antenna, and endpoint setup. Individual path information is summarized into quantities such as gain, delay dispersion, path count, and directional statistics. Pooling across receiver positions produces a room-level description for the chosen sampling pattern. The meaning of that description therefore includes the receiver setup.
+
+
+\begin{table}[!htbp]\centering\caption{RF quantities used to explain link and room summaries}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Quantity} & \textbf{Plain-language interpretation}\\\midrule
+
+Path count & How many simulated paths were retained\\
+
+Summed path gain & Total of individual path powers, expressed in dB\\
+
+Delay spread & Spread of arrival times weighted by path power\\
+
+Dominant fraction & Share of path power in the strongest component\\
+
+Arrival and departure angles & Directions seen at the receiver and transmitter\\
+
+\bottomrule\end{tabularx}\end{table}
+
+The stored RF vectors were cleaned, scaled, balanced by feature families, and normalized for cosine comparison. The saved outputs include raw cosine values and a mapped version on a zero-to-one range. Room labels are aligned explicitly before comparison with geometry outputs. Matching by row number would be unsafe if the two exports used different ordering.
+
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=.45\textheight,keepaspectratio]{figures/fig06.png}\caption{Saved RF similarity matrix for eleven room configurations. The values depend on simulated descriptors and the selected receivers.}\end{figure}
+
+\subsection{Projection and receiver sensitivity}
+
+A principal-component projection was used to inspect the arrangement of RF vectors in two dimensions. It is a visual summary of variation, while the main comparisons use the complete descriptors. A pair that appears close in the projection may differ in components that the plot omits.
+
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=.41\textheight,keepaspectratio]{figures/fig07.png}\caption{Two-dimensional projection of the saved RF room embeddings. The projection is an inspection aid rather than the evaluation space.}\end{figure}
+
+To inspect dependence on sampling, I reconstructed the room description after omitting each receiver in turn and compared it with the complete description. The result identifies receivers whose observations strongly influence the pooled vector. It also explains why a room-level embedding cannot be interpreted independently of its measurement or simulation coverage.
+
+
+\begin{table}[!htbp]\centering\caption{Leave-one-receiver-out agreement summarized across configurations}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Receiver omitted} & \textbf{Minimum} & \textbf{Mean} & \textbf{Maximum}\\\midrule
+
+rx1 & 0.805 & 0.878 & 0.938\\
+
+rx2 & 0.815 & 0.893 & 0.958\\
+
+rx3 & 0.355 & 0.628 & 0.928\\
+
+rx4 & 0.757 & 0.842 & 0.950\\
+
+rx5 & 0.467 & 0.800 & 0.886\\
+
+\bottomrule\end{tabularx}\end{table}
+
+\subsection{Connecting layout scores with radio scores}
+
+The eleven matched configurations produce fifty-five unique room pairs. I compared the upper triangles of the geometry and RF matrices, excluding self-comparisons and duplicate symmetric entries. Pearson correlation describes linear agreement, rank correlation compares ordering, and overlap among top-ranked pairs checks whether both representations retrieve the same strongest matches.
+
+
+The analysis found weak agreement within this room family. This was the transition to the next stage: a single room-level layout score was insufficient for the intended RF interpretation. I therefore investigated predictors that receive explicit endpoint positions and richer information appropriate to a particular output. The weak correlation is not evidence that geometry is irrelevant; it shows that this compact descriptor and sampling setup did not provide a reliable shortcut.
+
+
+\section{Implementing Gaussian directional prediction}
+
+\subsection{Early RF-3DGS exploration}
+
+An early rendering experiment supplied experience with Gaussian RF outputs and their visual inspection. The archived reference/render pairs were retained as implementation evidence. Their role is exploratory because they do not share the later WRF-GS+ dataset definition and reserved-position protocol. I therefore do not combine their images or scores into a single claimed benchmark.
+
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=.36\textheight,keepaspectratio]{figures/fig22.jpg}\caption{Archived reference and render pair from the early RF-3DGS exploration. This example is separate from the later one-room benchmark.}\end{figure}
+
+A visual comparison can show whether strong structures are reproduced, but it cannot replace a held-out numerical summary. The subsequent one-room experiment defined the source images, split, selected checkpoint, and simple baselines more explicitly. That made it possible to distinguish successful software adaptation from a measured improvement on reserved data.
+
+
+\subsection{Directional target construction}
+
+The one-room WRF-GS+ adaptation used six hundred saved Sionna RF images. A transmitter moves at one height while the receiver remains fixed. Each target describes relative power by direction on a 90-by-360 angular grid. Path contributions are mapped into the directional representation, and each image is normalized by its own peak. The targets therefore describe pattern shape rather than calibrated absolute power.
+
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=.4\textheight,keepaspectratio]{figures/fig08.png}\caption{Transmitter sampling positions and the fixed receiver in the one-room experiment. The plotted split distinguishes training, validation, and test positions.}\end{figure}
+
+The simulator configuration uses a 3.5 GHz carrier and a fixed 4-by-4 receiver array. The learned task is to predict a map at a new transmitter position within that one scene. The representation has a longitude/latitude interpretation, so the horizontal boundary is angularly periodic. Reference, prediction, and residual images must use the same orientation and normalization when inspected.
+
+
+\subsection{Adapting and training WRF-GS+}
+
+I adapted the published WRF-GS+ implementation to the saved full-room data (\href{https://doi.org/10.1109/TWC.2025.3631663}{Wen et al., 2025}). Four hundred and twenty positions supplied training examples; ninety validation positions supported checkpoint selection; ninety test positions remained reserved for evaluation. The two model components were restored together for independent inference. Data hashes, shapes, finite values, and split separation were checked before interpreting the results.
+
+
+\begin{table}[!htbp]\centering\caption{Training and evaluation arrangement for the one-room adaptation}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Stage} & \textbf{Positions or updates} & \textbf{Purpose}\\\midrule
+
+Training & 420 positions & Fit the model\\
+
+Validation & 90 positions & Select a checkpoint\\
+
+Test & 90 positions & Evaluate reserved examples\\
+
+Training budget & 10,000 updates & Optimize model and deformation\\
+
+Selected checkpoint & 5,000 updates & Use validation performance\\
+
+\bottomrule\end{tabularx}\end{table}
+
+The run completed ten thousand updates in approximately 272 seconds, excluding setup. Validation selected the checkpoint at update five thousand. Continuing training does not automatically improve the selected model. The saved validation curve is therefore used to explain the selected step, rather than choosing a later checkpoint because it has seen more updates.
+
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=.4\textheight,keepaspectratio]{figures/fig09.png}\caption{Saved one-room training and validation curve used for checkpoint selection.}\end{figure}
+
+\subsection{Engineering issues resolved}
+
+The Gaussian software includes compiled CUDA extensions, so the environment was part of the implementation. I made subprocess output visible and stopped dependent stages after failures. GCC 12 was selected after GCC 13 triggered a CUDA compiler error, pip was pinned for the extension build, an unsupported point-cloud argument was removed, and transmitter coordinates were converted to the floating-point type expected by the model.
+
+
+These changes addressed execution compatibility. They were followed by CPU numerical checks, a GPU gradient smoke test, and complete training. The smoke test checked that the renderer could participate in optimization; it did not establish the final prediction quality. The final comparison used the ninety reserved positions and separately reloaded model parts.
+
+
+\subsection{Reading the prediction panels}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=.46\textheight,keepaspectratio]{figures/fig10.png}\caption{Saved WRF-GS+ reference, prediction, and error panels at reserved transmitter positions.}\end{figure}
+
+The reference panel shows the simulator target, the prediction shows the selected model output, and the error panel shows their difference under the same target definition. Broad agreement in the main lobe can coexist with errors in weaker lobes. A single visually attractive case should therefore be interpreted alongside average test metrics and the simple reference methods.
+
+
+The nearest-position baseline copies the target from the closest training transmitter, and the mean baseline returns the average training image. The learned model needs to improve on these alternatives to show that its additional machinery is useful for this dataset. Its timing is reported for warmed model/render work and is not a measured speedup over a complete Sionna workflow.
+
+
+\section{Building the RF descriptor surrogate}
+
+\subsection{Core module algorithm}
+
+The main inference logic is short because preparation and fitting are separate modules. The following pseudocode summarizes the implemented RFSession prediction path. The complete source retains the geometry reader, clearance function, feature definitions, and saved model bundle. The sequence shows where each dependency enters without reproducing a long listing of implementation code.
+
+
+\begin{quote}\ttfamily\raggedright
+Input: loaded geometry, trained bundle, TX, RX\par
+1. Convert endpoint coordinates to numeric arrays.\par
+2. Reject endpoints outside conservative clearance.\par
+3. Reject TX--RX separation below 0.8 metres.\par
+4. Build the ordered geometry feature vector.\par
+5. Predict with the saved model and preprocessing.\par
+6. Restore output units and assign descriptor names.\par
+7. Return descriptor values and query duration.
+\end{quote}
+
+This algorithm is an abstraction of the existing prediction module rather than a replacement implementation. It also explains why the timing boundary includes feature calculation: the model cannot answer a new geometric query from the estimator call alone. Scene/model loading belongs to session initialization and is recorded separately.
+
+
+\subsection{Reference dataset and split}
+
+The surrogate asks for sixteen link descriptors from a room description and transmitter/receiver coordinates. Sionna acts as the offline source of training references. Each of eleven configurations contributes 160 random links and five anchor queries, producing 1,815 references. Seven configurations supply training links, two supply validation links, and two supply 320 final test links. The fifty-five anchors are excluded from fitting and model selection.
+
+
+\begin{table}[!htbp]\centering\caption{Dataset construction and split for the RF surrogate}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Subset} & \textbf{Configurations} & \textbf{Random links}\\\midrule
+
+Training & 7 & 1,120\\
+
+Validation & 2 & 320\\
+
+Test & 2 & 320\\
+
+Additional anchor queries & 11 & 55\\
+
+\bottomrule\end{tabularx}\end{table}
+
+The held-out configurations are the no-chair and no-sofa variants of the same wall geometry. This is a configuration transfer test within a shared enclosure. The split is more demanding than randomly separating links from every configuration, but it does not establish performance in an independent building. All reported error conclusions preserve that distinction.
+
+
+\subsection{Geometry features available at prediction time}
+
+The original feature builder returns fifty values using endpoint coordinates, separation, direction, boundary distances, and geometry/material summaries. Cheap line-versus-bounding-box intersections approximate obstruction. Material families include wood, metal, and concrete. The features are available without solving radio paths. They are deliberately cheaper and less detailed than the simulator.
+
+
+\begin{table}[!htbp]\centering\caption{Input feature families supplied to the descriptor predictor}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Feature group} & \textbf{Reason for inclusion}\\\midrule
+
+Endpoint coordinates & Locate the query in the room\\
+
+Distance and direction & Describe the direct connection\\
+
+Boundary distances & Represent where reflections may occur\\
+
+Material groups & Describe wood, metal and concrete geometry\\
+
+Box intersections & Approximate objects along the direct line\\
+
+\bottomrule\end{tabularx}\end{table}
+
+The approximation is a central tradeoff. A bounding box can mark a possible obstruction without describing its exact surface interactions. Reflection geometry and material uncertainty can affect outputs that the summary misses. The model also has no scene-name feature or measured RF input. Its result depends on the relationship learned from the available geometric features and simulated labels.
+
+
+\subsection{Targets, preprocessing, and estimator choice}
+
+The primary descriptors are noncoherent summed path gain, RMS delay spread, and dominant-path power fraction. The complete target vector also contains count and angular summaries. Four positive-valued targets use a log1p transform during fitting, and target scaling is fitted on training examples only. The prediction route restores the original descriptor units before returning named outputs.
+
+
+\begin{table}[!htbp]\centering\caption{Primary target units and meanings for the RF descriptor surrogate}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Primary target} & \textbf{Unit} & \textbf{Meaning}\\\midrule
+
+Summed path gain & dB & Power summed over simulated paths\\
+
+RMS delay spread & ns & Variation in path arrival time\\
+
+Dominant-path fraction & 0 to 1 & Fraction of power in strongest path\\
+
+\bottomrule\end{tabularx}\end{table}
+
+The original gradient-boosting model was preserved, while the fast candidate used 250 Extra Trees with a minimum leaf size of two and one CPU thread. Candidate decisions used validation error and latency. The proposed three-times validation speed threshold was not reached, so the recorded fallback selected the fastest candidate. This history matters when explaining why the handover favours the original fast model despite mixed accuracy across targets.
+
+
+\subsection{Independent prediction interface}
+
+The standalone interface loads a saved bundle and scene directory, checks endpoint placement, builds features, and returns sixteen estimated values. It can run without importing Sionna. The repeated-query session retains loaded geometry and model state so that callers avoid startup work on every prediction. The command-line route reports startup-related timings separately from the repeated-query benchmark.
+
+
+\begin{table}[!htbp]\centering\caption{Example processing stages for one surrogate query}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Step} & \textbf{Information carried forward}\\\midrule
+
+Load scene & Mesh bounds and material groups\\
+
+Check endpoints & Valid transmitter and receiver coordinates\\
+
+Calculate features & Positions, directions, distances and intersections\\
+
+Apply stored model & Sixteen estimates in transformed target space\\
+
+Recover physical units & Inverse scaling and inverse target transforms\\
+
+\bottomrule\end{tabularx}\end{table}
+
+The interface requires at least 0.8 m transmitter/receiver separation and rejects positions that fail conservative clearance checks. Passing these checks is necessary for supported use, but it does not certify the model at all accepted locations. The documentation identifies the fixed frequency, antenna assumptions, room family, and descriptor units so a future user can recognize an out-of-scope request.
+
+
+\subsection{Controlled follow-up}
+
+The follow-up preserved the original model and data while testing specialist heads for selected outputs. The hybrid kept the original predictor for thirteen descriptors, added Extra Trees heads for gain and dominant fraction, and used an absolute-error histogram gradient boosting head for delay. The delay head received sixty-two geometry features, including ideal wall-reflection excess-delay summaries and material obstruction-length fractions.
+
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=.4\textheight,keepaspectratio]{figures/fig11.png}\caption{Saved comparison from the controlled surrogate follow-up. Improvements must be interpreted separately for each output.}\end{figure}
+
+The same 1,120 training links, 320 validation links, 320 test links, and fifty-five anchors were retained. No new room geometry or simulation-label setting was introduced. Although selection used validation data, the original final-test results had already been inspected. The follow-up is therefore an exploratory comparison rather than a fresh independent test of a new method.
+
+
+\subsection{From link predictions back to room embeddings}
+
+Five anchor links per room provide sixteen descriptors each. For every descriptor, the implementation pools mean, standard deviation, minimum, maximum, and median, producing an eighty-dimensional room vector. Scaling is fitted using training reference anchors, feature families are balanced, and the final vector is normalized. The same transformation is then applied to predicted anchors.
+
+
+This construction is explicitly defined for the surrogate and is tracked separately from the historical RF embeddings. Good gain prediction alone is insufficient: small errors across other descriptors can alter the pooled vector direction. The embedding comparison consequently receives its own evaluation instead of inheriting a success claim from the link-level results.
+
+
+\section{Moving to measured hallway data}
+
+\subsection{Dataset search and selection}
+
+The measured-data stage required observations with known positions and enough scene/array information to construct directional targets. I audited candidate sources for these requirements. The indoor-office Wi-Fi material had useful spatial information but a different signal target, while the campus cellular collection represented an outdoor setting. The DICHASUS hallway data offered a closer match to the directional prediction question.
+
+
+\begin{table}[!htbp]\centering\caption{Candidate dataset families considered during the measured-data audit}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Candidate} & \textbf{Radio observations} & \textbf{Geometry}\\\midrule
+
+DICHASUS dcxx & Measured CSI at tracked positions & Simplified hallway scene\\
+
+Indoor office Wi-Fi & RSSI at access-point setups & LiDAR point clouds\\
+
+Campus 5G & Drive-test cellular measurements & Terrain and buildings\\
+
+\bottomrule\end{tabularx}\end{table}
+
+Dataset search and dataset execution are distinct. Inspecting metadata does not mean that a model was trained on every candidate. The hallway was selected for the measured experiments; the other candidates remain part of the audit and explain why the final choice matched the intended target more closely.
+
+
+\subsection{Coordinate alignment and calibration}
+
+The dc41 pilot used the matching simplified hallway and the original measurement coordinates. Each record contains sixty-four antenna channels and 1,024 complex frequency coefficients. Matching calibration corrects phase and timing offsets, and a compact cache retains sixty-four uniformly subsampled tones while preserving the raw source separately. The two thirty-two-element arrays are processed independently.
+
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=.43\textheight,keepaspectratio]{figures/fig12.png}\caption{Archived hallway alignment inspection used during measured-data preparation.}\end{figure}
+
+Antenna element ordering and camera orientation received explicit attention. The outward-facing RF camera reverses the horizontal column mapping relative to the front-view antenna assignment. A mirrored target can look plausible while reversing arrival directions, so scene alignment and beam orientation need separate checks. The carrier is 3.438 GHz and bandwidth is 50 MHz; the targets are directional beam-power maps rather than claims of finely resolved individual delay paths.
+
+
+\subsection{Measured target definition}
+
+Conventional beamforming produces one 32-by-64 image for each fixed array over a forward-facing angular field. The pilot uses a training-only 99.9th percentile power reference per array, clips a forty-decibel relative window, and maps it to zero through one. Linear beam power is retained separately. The normalized targets are not calibrated dBm, and there is no coherent fusion between arrays.
+
+
+\begin{table}[!htbp]\centering\caption{Preparation stages for the measured pilot targets}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Stage} & \textbf{Output}\\\midrule
+
+Read and validate & 3,282 finite records in the pilot\\
+
+Calibrate & Corrected complex frequency samples\\
+
+Beamform & One directional power image per array\\
+
+Normalize & Training reference with 40 dB clipping window\\
+
+Store & 32 by 64 target pixels per receiver array\\
+
+\bottomrule\end{tabularx}\end{table}
+
+The image dimensions specify the directional grid. They do not imply that the array resolves distinct physical paths at every adjacent pixel. The training-derived reference preserves some overall level variation across records, unlike the one-room per-image peak normalization. Those different conventions prevent direct comparison of pixel errors across the two experiments.
+
+
+\subsection{TX-conditioned Gaussian adaptation}
+
+The pilot initialized six thousand Gaussians from the matching hallway mesh. Gaussian centres, rotations, and scales remained fixed. A transmitter-conditioned MLP supplied colours through the official RF-3DGS renderer, while its weights and static opacities were trained for three thousand updates. There was no visual RGB pretraining, densification, or claim of an unmodified paper reproduction.
+
+
+\begin{table}[!htbp]\centering\caption{Pilot split and the role of each record group}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Pilot split} & \textbf{Records} & \textbf{Role}\\\midrule
+
+Training & 2,441 & Fit the radiance network and opacity\\
+
+Validation & 303 & Monitor held-out spatial cells\\
+
+Test & 126 & Evaluate the selected model\\
+
+Guard exclusions & 412 & Reduce proximity between split groups\\
+
+\bottomrule\end{tabularx}\end{table}
+
+The data were grouped by 0.75 m spatial cells with a 0.20 m guard between splits. The resulting 2,441 training, 303 validation, and 126 test records leave 412 guard-excluded records. This reduces nearly identical cross-split locations but does not turn a robot trajectory in one hallway into many independent environments. Previously inspected calibration records were assigned to training groups.
+
+
+\subsection{Independent inference and pilot interpretation}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=.43\textheight,keepaspectratio]{figures/fig13.png}\caption{Measured pilot reference and prediction examples at withheld positions. Broad pattern and peak direction are evaluated separately.}\end{figure}
+
+After a fresh-runtime restart, target regeneration exactly matched the saved held-out arrays, and independent model loading reproduced the stored prediction. The restoration checks confirmed that the saved artifacts supported inference without retraining. The model was then compared with a mean spectrum, nearest-position lookup, and a position-only MLP on the same split.
+
+
+The position MLP was the strongest pilot comparison. This changed the interpretation of the Gaussian implementation: it established an executable conditional pipeline, but not a demonstrated benefit from geometry. The strongest predicted beam direction was also evaluated separately from pixel error, because a reasonable broad spectrum can still have an incorrectly located maximum.
+
+
+\subsection{Expanded five-condition processing}
+
+The expanded pipeline staged twenty-one recordings across five known hallway and receiver-gain conditions. The acquisition manifest accounts for 426,864 raw records and approximately 224 GB. Sequential processing controlled temporary storage use. It retained record identities, matching calibration, and processing outputs before releasing downloaded temporary material.
+
+
+\begin{table}[!htbp]\centering\caption{Recording families grouped by condition for the expanded hallway work}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Condition} & \textbf{Recording family}\\\midrule
+
+Empty hallway, 58 dB & dc01, dc02, dc04\\
+
+South-west blocker, 58 dB & dc10 through dc15\\
+
+North-west blocker, 58 dB & dc20 and dc21\\
+
+North-west blocker, 66 dB & dc30 through dc34\\
+
+Empty hallway, 66 dB & dc40 through dc44\\
+
+\bottomrule\end{tabularx}\end{table}
+
+\begin{table}[!htbp]\centering\caption{Raw acquisition accounting before split and guard exclusions}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Condition} & \textbf{Files} & \textbf{Raw records} & \textbf{Raw GB}\\\midrule
+
+empty\_\allowbreak 58dB & 3 & 111,965 & 58.78\\
+
+empty\_\allowbreak 66dB & 5 & 54,972 & 28.86\\
+
+NW blocker 58 dB & 2 & 58,030 & 30.47\\
+
+NW blocker 66 dB & 5 & 63,953 & 33.58\\
+
+SW blocker 58 dB & 6 & 137,944 & 72.42\\
+
+\bottomrule\end{tabularx}\end{table}
+
+One-metre spatial cells received fixed assignments across recordings, with a 0.25 m guard. Cells inspected during the pilot were placed in training. Each condition used its own training normalization and separate model; the completion record reports two training epochs per condition. This is evaluation within known conditions, rather than an experiment that withholds a whole condition from training.
+
+
+\subsection{Completion evidence and detailed demonstration}
+
+The archived 5 November completion record reports five trained/evaluated models, independent inference checks, reports, and demonstrations. Its aggregate test count is 29,035, with Gaussian MSE 0.00864148 and reported PSNR 20.6341 dB. The detailed numerical export packaged locally covers the empty-hallway 58 dB condition, containing 8,347 test records. These two evidence levels are kept distinct.
+
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=.43\textheight,keepaspectratio]{figures/fig14.png}\caption{Four evenly spaced test entries from the expanded empty-hallway 58 dB demonstration. Examples were not selected by prediction quality.}\end{figure}
+
+The condition demo also checks a loaded model against a stored prediction, with maximum absolute difference approximately 0.000244 against tolerance 0.001. This is a reproducibility check, not a new accuracy score. The full cross-condition baseline ranking would require the complete per-condition metric exports; the locally available detailed table is used only for its stated condition.
+
+
+\section{Developing the room-data framework}
+
+\subsection{Video processing and registered views}
+
+The final workstream investigated how the team could prepare inputs from a new room. I processed a 195.89-second portrait video at 1080-by-1920 resolution, selected 280 relatively sharp frames, and retained timestamps. COLMAP matching produced a largest connected component of 131 views and 17,801 sparse points. I converted that component for Nerfstudio instead of repeating matching.
+
+
+\begin{table}[!htbp]\centering\caption{Recorded outputs from the visual reconstruction demonstration}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Artifact} & \textbf{Recorded result}\\\midrule
+
+Selected photos & 280\\
+
+Connected views & 131\\
+
+Sparse points & 17,801\\
+
+Median reprojection error & 0.530 pixels\\
+
+Nerfacto training & 3,000 iterations\\
+
+Held-out visual evaluation & 13 views\\
+
+\bottomrule\end{tabularx}\end{table}
+
+The registered component covers about forty-seven percent of the selected images. Images outside it cannot be counted as training views for the same reconstruction. The median reprojection error of 0.530 pixels describes surviving feature matches. It does not demonstrate complete coverage of textureless walls, blurred areas, or corners that were not consistently observed.
+
+
+\subsection{Appearance training and mesh export}
+
+A short Nerfacto training run completed three thousand iterations and preserved its checkpoint. Thirteen held-out views from the same video were evaluated. The rendered views were recognizable but blurry, and a TSDF surface was exported for Blender review. The initial mesh contained 467,974 vertices and 919,565 triangles. These counts describe the exported artifact, not its physical fidelity.
+
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=.4\textheight,keepaspectratio]{figures/fig15.png}\caption{Blender review of the initial captured-room mesh. Visual reconstruction artifacts limit its immediate use as RF geometry.}\end{figure}
+
+The appearance metrics describe reconstruction of observed views under the capture setup. They are not an independent capture test. Since RF paths depend on boundaries, openings, and physical distances, I reviewed the mesh separately instead of interpreting acceptable image similarity as acceptance of the geometry.
+
+
+\subsection{Cleanup and metric scale}
+
+The later cleanup retained 12,414 vertices and 17,191 triangles across forty-seven components. Review images make the reduction visible, but a lower face count does not certify complete or accurate walls. The retained coordinate bounds remain in the normalized reconstruction frame. Geometry cleanup and conversion to metres are separate operations.
+
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=.43\textheight,keepaspectratio]{figures/mesh_stages.jpg}\caption{Saved mesh review stages before and after cleanup. View framing differs between review captures.}\end{figure}
+
+A measured door opening of 38.25 inches converts to 0.97155 m and provides a candidate scale reference. Both fixed jambs must be identified as the same measured endpoints in three dimensions. The available evidence did not verify both endpoints, so the cleaned mesh remains unscaled. A new view with overlapping registered features and a second measured length would support a defensible alignment check.
+
+
+If the verified jamb separation were $d$ reconstruction units, the candidate conversion would be \begin{equation}\alpha=\frac{0.97155}{d}\quad\text{metres per reconstruction unit}.\end{equation}
+
+The formula is straightforward; identifying the correct physical endpoints is the unresolved part. Door-leaf width, trim width, and clear opening are different lengths. Applying the formula to the wrong pair would assign apparently precise but incorrect units to every subsequent transmitter distance and path delay.
+
+
+\subsection{Dimension-based RF demonstration}
+
+To validate the downstream RF export with known geometry, I built a separate empty room from supplied dimensions: 3.9116 by 3.9116 by 3.048 m. It contains six planar boundaries, approximate ITU concrete properties, a transmitter at (0.6, 0.6, 1.5) m, and a nine-by-nine receiver grid at height 1.2 m. It is explicitly a simplified proxy and is not the captured mesh.
+
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=.4\textheight,keepaspectratio]{figures/fig17.png}\caption{Cutaway of the dimension-based room used for the RF demonstration. All six boundaries remain in the simulation scene.}\end{figure}
+
+The Sionna RT 2.2.0 setup uses 3.5 GHz, single isotropic vertically polarized antennas, line of sight and specular reflections to depth three, and 100,000 samples per source. It excludes diffraction, diffuse scattering, and refraction. Furniture and openings are outside this controlled demonstration. Its limited assumptions are stored with the result so that a future user can identify what the labels represent.
+
+
+\subsection{Link records and reusable outputs}
+
+For each receiver I saved endpoint coordinates, complex path coefficients, and delays. The export contains eighty-one NPZ link files and eighty-one summary rows. All positions had valid paths, with fifty-five to sixty-three paths per link. Noncoherent gain ranged from -53.244 to -34.498 dB. These values belong to the dimension-based room and selected material assumptions.
+
+
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=.43\textheight,keepaspectratio]{figures/fig18.png}\caption{Simulated noncoherent path gain across the 81 receiver positions in the dimension-based room.}\end{figure}
+
+The final framework therefore has two completed parts: a visual capture/review route and a known-dimension RF data route. Connecting them requires accepted captured geometry in metres. Keeping the boundary explicit makes the handover usable: the next developer can run the RF example immediately while understanding what remains before using the captured room for physical labels.
+
+
+\chapter{Testing and Validation}
+
+\section{Validation strategy}
+
+Testing was organized around the data boundary of each workstream. Input checks establish that arrays and metadata are structurally valid. Numerical checks compare simple cases with expected calculations. Integration checks exercise preparation, prediction, and export together. Evaluation checks then compare held-out outputs with references and baselines. Each layer answers a different question, and passing one layer does not imply that the others are satisfied.
+
+
+The test records in this chapter describe checks performed during the internship. The report build does not retrain GPU models or regenerate the full measured dataset. Saved run summaries, exported metrics, and prediction tables support the reported outcomes. The handover identifies the large artifacts required for a scientific rerun.
+
+
+\section{Geometry and descriptor tests}
+
+\begin{table}[!htbp]\centering\caption{Geometry and scene-comparison checks}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Check} & \textbf{Expected behaviour} & \textbf{Observed interpretation}\\\midrule
+
+Object identity/order & Same slot means same object & Master list and coordinate exports retained\\
+
+Descriptor shape & 24 coordinates for eight slots & Saved vector construction inspected\\
+
+Distance symmetry & d(i,j) equals d(j,i) & Follows common Euclidean computation\\
+
+Self-comparison & Unit cosine for nonzero vector & Diagonal excluded from pair statistics\\
+
+Room-label alignment & Identical configuration names & Eleven rooms joined before comparison\\
+
+Unique pair count & 11 x 10 / 2 & 55 comparisons used\\
+
+\bottomrule\end{tabularx}\end{table}
+
+A worked bed/sofa calculation checks the coordinate-to-distance interpretation. Presence handling is a known limitation rather than a passed physical-equivalence test. A zero-filled absent slot produces valid numbers but does not represent a physical object at the origin. The interpretation of removal variants therefore includes the source inventory.
+
+
+The pairwise analysis also has a statistical limitation: many pairs share the same room. Fifty-five pairs are not fifty-five independent physical experiments. The correlations are descriptive evidence for this room family, and the report does not attach a broad population claim to them.
+
+
+\section{RF numerical checks}
+
+The simulation workflows checked endpoint placement, finite coefficients and delays, consistent array shapes, and nonempty path outputs. A free-space case compared analytical gain and travel time with simulated output. Selected pilot links were rerun with a larger ray count to inspect convergence of primary descriptors. These tests reduce the risk of unit errors or a broken extraction stage before training a predictor.
+
+
+\begin{table}[!htbp]\centering\caption{Selected RF consistency checks}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Test} & \textbf{Reference or expectation} & \textbf{Result}\\\midrule
+
+Two-metre free-space gain & -49.349744 dB & Simulated -49.349747 dB\\
+
+Direct-path delay & Distance divided by speed of light & Matched in basic-room checks\\
+
+Basic-room link validity & Finite matching arrays and at least one path & 81 of 81 links passed\\
+
+Grid placement & TX/RX inside specified room & Recorded placement checks passed\\
+
+Solver boundary export & All six room boundaries & Complete simulation scene retained\\
+
+\bottomrule\end{tabularx}\end{table}
+
+The free-space comparison checks a simple physical reference under the chosen antenna convention. It does not validate concrete material properties or multipath strength in a real room. A small numerical difference in a simple case should therefore be described as software consistency, not measured propagation accuracy.
+
+
+\begin{table}[!htbp]\centering\caption{Example endpoint distances and direct-path travel times in the dimension-based room}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{RX position (m)} & \textbf{Distance (m)} & \textbf{Direct delay (ns)}\\\midrule
+
+0.35, 0.35, 1.20 & 0.464 & 1.547\\
+
+0.35, 3.55, 1.20 & 2.976 & 9.926\\
+
+1.95, 1.95, 1.20 & 1.933 & 6.447\\
+
+3.55, 0.35, 1.20 & 2.976 & 9.926\\
+
+3.55, 3.55, 1.20 & 4.183 & 13.952\\
+
+\bottomrule\end{tabularx}\end{table}
+
+\section{Split separation and preprocessing checks}
+
+The one-room model reserved ninety positions for validation and ninety for test. The surrogate separated complete configurations into training, validation, and testing and excluded anchor queries from fitting. Its transformations were fitted using training data only. The measured model used spatial groups and guard exclusions. These checks protect different sources of leakage and should not be reduced to a generic statement that data were randomly split.
+
+
+\begin{table}[!htbp]\centering\caption{Evaluation separation by experiment}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Experiment} & \textbf{Held-out unit} & \textbf{Important limitation}\\\midrule
+
+WRF-GS+ & Transmitter position & One room and one fixed receiver\\
+
+Original surrogate & Furniture configuration & Shared wall mesh\\
+
+Surrogate follow-up & Previously observed test configurations & Exploratory comparison\\
+
+Measured pilot & Spatial cells with guard & One correlated hallway trajectory\\
+
+Expanded measured run & Shared spatial assignments across recordings & Known conditions and fixed arrays\\
+
+Visual reconstruction & Views from one video & No independent capture test\\
+
+\bottomrule\end{tabularx}\end{table}
+
+Preprocessing is part of the model. Using all records to set a power reference or target scale would expose held-out distribution information. The measured targets use training-derived references, and the surrogate preserves its training transformations. The room-embedding follow-up also keeps its scaling fixed so a change in vector comparison is not silently caused by refitting the reference space.
+
+
+\section{Model execution and restoration tests}
+
+The one-room implementation passed three CPU numerical tests and a GPU smoke test with finite gradients and both optimizers active. The smoke losses decreased from 0.404858 to 0.382021 and 0.357577 before the full run. After training, both model components were loaded in a fresh process and used for all ninety test positions. This separates a usable saved model from an output that exists only in a live training session.
+
+
+The measured pilot included a renderer forward/backward check with visible Gaussians and nonzero colour gradients. A small eight-position training check reduced MSE from 0.05190 to 0.01776. A next-update restoration test differed by at most 1.49e-8. After a fresh runtime restart, regenerated held-out targets and independently loaded predictions matched exactly in the pilot. Those restoration checks address saved-state consistency, not superiority over another model.
+
+
+\begin{table}[!htbp]\centering\caption{Saved-model and target reproduction checks}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Artifact} & \textbf{Check} & \textbf{Recorded result}\\\midrule
+
+One-room WRF-GS+ & Reload both model parts and evaluate & 90 reserved predictions produced\\
+
+Surrogate & Separate-process prediction & Matched saved estimates\\
+
+Measured pilot targets & Fresh-runtime regeneration & Maximum difference 0.0\\
+
+Measured pilot prediction & Independent checkpoint reload & Maximum difference 0.0\\
+
+Expanded condition demo & Reload versus stored prediction & 0.000244 maximum; tolerance 0.001\\
+
+\bottomrule\end{tabularx}\end{table}
+
+\section{Representative functional test cases}
+
+\begin{table}[!htbp]\centering\caption{Functional test cases and acceptance outcomes}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{ID} & \textbf{Case} & \textbf{Expected outcome} & \textbf{Status}\\\midrule
+
+TC01 & Read full-room coordinate export & Eight named XYZ slots & Confirmed\\
+
+TC02 & Compare matched room sets & 55 unique aligned pairs & Confirmed\\
+
+TC03 & Predict valid surrogate query & 16 named finite outputs & Recorded pass\\
+
+TC04 & Use blocked/outside endpoint & Reject placement & Implemented guard\\
+
+TC05 & Use separation below 0.8 m & Reject unsupported query & Implemented guard\\
+
+TC06 & Reload selected Gaussian model & Reproduce saved prediction & Recorded pass\\
+
+TC07 & Export dimensioned grid & 81 valid link records & Recorded pass\\
+
+TC08 & Use captured mesh as metric scene & Require verified alignment & Acceptance pending\\
+
+\bottomrule\end{tabularx}\end{table}
+
+An implemented guard and an executed negative test are different kinds of evidence. The endpoint checks are visible in the prediction interface; the table does not claim that every possible invalid geometry case was exhaustively tested. Similarly, successful fresh-process inference validates the saved artifact for the tested configuration, not every possible software environment.
+
+
+The following mapping connects the functional requirements to the implemented modules and the checks listed above. It makes an important distinction visible: the software can produce and restore an output even when that output has limited predictive accuracy. The captured-mesh requirement is retained with an open acceptance status rather than treated as complete because the separate RF proxy worked.
+
+
+\begin{table}[!htbp]\centering\caption{Traceability from functional requirements to implementation and verification}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Requirements} & \textbf{Implementation and check} & \textbf{Acceptance boundary}\\\midrule
+
+FR01, FR02, FR04 & Ordered scene descriptors and aligned pair comparison; TC01, TC02 & Eight object slots and 55 unique pairs; missing-object limitations remain\\
+
+FR03 & Path and descriptor extraction; free-space and link-array checks & Numerical consistency under the specified solver assumptions\\
+
+FR05, FR08 & Directional predictor and baseline evaluation; held-out map metrics & One-room interpolation; measured Gaussian model not consistently strongest\\
+
+FR06 & Standalone descriptor predictor; TC03, TC04, TC05 & Valid-query outputs recorded; placement guards implemented\\
+
+FR07, FR09 & Calibrated measured targets and model restoration; TC06 & Reload checks passed for the original fixed-array setup\\
+
+FR10 & Dimension-based dataset export; TC07 & 81 valid simulated links\\
+
+FR11 & Captured geometry review; TC08 & Metric alignment pending; captured-mesh RF use not accepted\\
+
+\bottomrule\end{tabularx}\end{table}
+
+\section{Metrics and their interpretation}
+
+For reference values $y_i$ and predictions $\hat y_i$, \begin{equation}\mathrm{MAE}=\frac{1}{N}\sum_{i=1}^{N}|y_i-\hat y_i|,\qquad \mathrm{MSE}=\frac{1}{N}\sum_{i=1}^{N}(y_i-\hat y_i)^2.\end{equation}
+
+MAE reports average absolute error in the target unit, such as dB or nanoseconds. MSE gives more weight to large errors. R-squared compares squared residual error with variation about the reference mean, so it can fall even when MAE improves. A near-zero R-squared indicates little improvement over that mean-based reference under the specified evaluation.
+
+
+For a unit-range image, a common per-image PSNR definition is \begin{equation}\mathrm{PSNR}=10\log_{10}\left(\frac{1}{\mathrm{MSE}}\right).\end{equation}
+
+The aggregation rule matters. Averaging per-image PSNR is different from applying the formula once to an aggregate MSE. Reported values are retained according to their source evaluation rather than recomputed through an assumed aggregation. SSIM describes structural image agreement; an SSIM of 0.862 is not an 86.2 percent classification accuracy. Peak-direction error compares the strongest predicted and reference beam directions and addresses a different aspect of the output.
+
+
+\section{Runtime benchmark design}
+
+The matched surrogate benchmark compares the same thirty queries through synchronized Sionna solving plus descriptor extraction and through CPU feature extraction plus full sixteen-output prediction. The follow-up run repeats predictor timing five times per query. Imports, compilation, training, model/scene loading, and disk writes are outside the warm boundary. Startup is reported separately where available.
+
+
+The original one-room GPU prediction time has a different boundary: it measures warmed model/render work for a directional image. It must not be combined with the surrogate timing or used to claim a simulator speedup that was not measured. Hardware, target, and included operations are necessary parts of a runtime claim.
+
+
+\begin{table}[!htbp]\centering\caption{Timing boundaries used in the report}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Comparison} & \textbf{Included} & \textbf{Excluded or separate}\\\midrule
+
+Matched surrogate query & Features plus all 16 outputs & Loading, training, compilation, disk I/O\\
+
+Sionna matched query & Synchronized solve and descriptors & Scene startup and disk I/O\\
+
+WRF-GS+ prediction & Warmed model/render & Setup and training\\
+
+Cold surrogate process & Loads plus query where reported & Separate from warm speed ratio\\
+
+\bottomrule\end{tabularx}\end{table}
+
+\section{Failures, recovery, and unresolved acceptance}
+
+The implementation encountered compiler compatibility issues, a measured-pilot extension build failure, storage pressure, notebook autosave conflicts, and incomplete capture geometry. Recovery steps included explicit compiler selection, a clean runtime with one compilation worker, independent artifact saving, and regeneration of large derived targets from retained sources. A recovered stage was checked before its outputs were reused.
+
+
+The captured-room acceptance remains open because both physical reference endpoints have not been verified in the reconstructed frame. The five-condition aggregate is supported by a completion record, while detailed local metrics cover one condition. These limits are carried into the results and handover so that a reader can separate confirmed outputs from work requiring additional artifacts or new input.
+
+
+\chapter{Results and Discussion}
+
+\section{How the results answer the project objectives}
+
+The results cover several units of analysis: pairs of room configurations, individual simulated links, directional images, measured transmitter positions, and reconstructed views. A single overall accuracy would combine incompatible targets. This chapter instead asks what each implementation established and how that finding affected the next task. The main theme is that useful prediction depends on the chosen representation, sampling, and evaluation scope.
+
+
+\section{Visual and structural room comparison}
+
+\begin{table}[!htbp]\centering\caption{Distinct-pair visual similarity summaries from the two early archives}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Archive} & \textbf{Scenes} & \textbf{Pairs} & \textbf{Min.} & \textbf{Median} & \textbf{Max.}\\\midrule
+
+CLIP archive, 9 July & 13 & 78 & 0.977 & 0.991 & 0.997\\
+
+Combined archive, 10 July & 16 & 120 & 0.722 & 0.918 & 0.968\\
+
+\bottomrule\end{tabularx}\end{table}
+
+The CLIP archive contains very high scores across distinct scenes. The combined archive has a wider spread, but it uses a different set of scenes. The numerical range therefore documents each run without deciding which encoder is better. The practical lesson is to inspect what a representation emphasizes. Similar textures, object categories, and enclosure appearance may dominate a descriptor even when furniture placement changes.
+
+
+Object-coordinate descriptors provide a more traceable explanation of layout differences. They also discard surface shape and retain a missing-object convention. The distance and Fourier outputs are therefore useful exploratory tools with different sensitivities. Neither should be interpreted as a complete physical representation of the environment.
+
+
+\section{Agreement between layout and RF similarity}
+
+\begin{table}[!htbp]\centering\caption{Agreement between structural and RF pairwise scores across eleven rooms}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Measure} & \textbf{Result}\\\midrule
+
+Pearson correlation & 0.225\\
+
+Rank correlation & 0.175\\
+
+Overlap among ten highest pairs & 3 of 10\\
+
+Mean absolute score difference & 0.324\\
+
+\bottomrule\end{tabularx}\end{table}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=.43\textheight,keepaspectratio]{figures/fig19.png}\caption{Fifty-five matched room-pair scores from the exported structural vectors and saved RF matrix. Each pair shares a configuration with several other points.}\end{figure}
+
+Pearson correlation of approximately 0.225 and rank correlation of approximately 0.175 indicate weak association in this collection. Only three of the ten highest-ranked pairs overlap between the two descriptions. Rooms with similar structural scores can therefore have substantially different RF summary scores under the saved receiver setup.
+
+
+The mean absolute difference between the two score scales is included as a descriptive comparison, not an error against truth. The two constructions are not calibrated measurements of the same quantity. Their disagreement motivates inspection of geometry, materials, and receiver coverage. It does not prove that all possible geometry-based representations would fail.
+
+
+\begin{table}[!htbp]\centering\caption{Examples with large differences between structural and mapped RF similarity}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{First room} & \textbf{Second room} & \textbf{Layout} & \textbf{RF} & \textbf{Gap}\\\midrule
+
+full room & no-partition room & 0.896 & 0.182 & 0.714\\
+
+no-sofa room & room3 & 0.875 & 0.197 & 0.678\\
+
+full room & room3 & 0.907 & 0.252 & 0.655\\
+
+no-sofa room & room1 & 0.833 & 0.197 & 0.637\\
+
+no-bed room & room1 & 0.756 & 0.153 & 0.602\\
+
+full room & furnished room & 0.882 & 0.290 & 0.592\\
+
+no-sofa room & room2 & 0.748 & 0.163 & 0.585\\
+
+no-bed room & room2 & 0.732 & 0.174 & 0.558\\
+
+\bottomrule\end{tabularx}\end{table}
+
+The fullroom/nopartitionroom example illustrates the limitation of treating a compact layout score as an RF proxy: the layout score is about 0.896 while the mapped RF score is about 0.182. This numerical contrast alone does not establish a specific physical cause. Explaining the cause would require matched path inspection and controlled changes to the relevant surfaces or endpoint placements.
+
+
+\section{Sensitivity of the RF room description}
+
+\begin{table}[!htbp]\centering\caption{Room-specific agreement after omitting one receiver from the RF summary}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Room} & \textbf{RX1} & \textbf{RX2} & \textbf{RX3} & \textbf{RX4} & \textbf{RX5}\\\midrule
+
+full room & 0.913 & 0.957 & 0.438 & 0.776 & 0.854\\
+
+furnished room & 0.936 & 0.953 & 0.670 & 0.914 & 0.820\\
+
+no-bed room & 0.938 & 0.958 & 0.355 & 0.838 & 0.812\\
+
+no-chair room & 0.849 & 0.815 & 0.644 & 0.874 & 0.821\\
+
+no-partition room & 0.869 & 0.890 & 0.396 & 0.815 & 0.859\\
+
+no-sofa room & 0.932 & 0.886 & 0.928 & 0.950 & 0.467\\
+
+room1 & 0.805 & 0.837 & 0.690 & 0.805 & 0.764\\
+
+room2 & 0.852 & 0.868 & 0.808 & 0.839 & 0.886\\
+
+room3 & 0.898 & 0.907 & 0.568 & 0.890 & 0.833\\
+
+room4 & 0.830 & 0.887 & 0.662 & 0.804 & 0.868\\
+
+room5 & 0.831 & 0.862 & 0.745 & 0.757 & 0.818\\
+
+\bottomrule\end{tabularx}\end{table}
+
+Receiver influence varies across rooms. In fullroom, omitting RX3 changes the descriptor much more than omitting RX2. Across the configuration set, the mean agreement after removing RX3 is about 0.628, compared with about 0.893 for RX2. This shows that the room summary is partly a description of the sampled radio links, rather than an intrinsic property independent of observation locations.
+
+
+A reusable room comparison should therefore preserve a consistent sampling protocol. If one room is sampled near a strong obstruction and another is sampled in a different region, descriptor differences mix layout changes with coverage changes. A next experiment could deliberately move one receiver at a time and inspect the paths contributing the largest descriptor changes.
+
+
+\section{Directional prediction within one simulated room}
+
+\begin{table}[!htbp]\centering\caption{One-room WRF-GS+ results on ninety reserved test positions}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Method} & \textbf{MAE} & \textbf{SSIM}\\\midrule
+
+WRF-GS+ adaptation & 0.018261 & 0.862078\\
+
+Nearest position & 0.020114 & 0.845950\\
+
+Mean image & 0.049067 & 0.647438\\
+
+\bottomrule\end{tabularx}\end{table}
+
+The WRF-GS+ adaptation achieved test MAE 0.018261 and SSIM 0.862078. It improved on nearest-position copying and the mean training image in this experiment. Compared with nearest copying, the reduction in average MAE is approximately 9.2 percent. This is a relative reduction in the stated image error, not a percentage of correctly predicted radio links.
+
+
+The warmed model/render median was 7.491 ms on the recorded T4 runtime. That supports quick prediction under the tested model and data setup. It does not establish a measured end-to-end speedup over Sionna, because the one-room result did not use the same timing boundary for that comparison. Per-image normalization also prevents an absolute-power claim.
+
+
+The result supports interpolation to withheld transmitter positions in one simulated room with the original fixed receiver. It leaves new-room transfer, receiver changes, antenna changes, and agreement with physical measurements open. The measured-data stage addresses a different part of that gap and is evaluated separately.
+
+
+\section{RF surrogate accuracy}
+
+\begin{table}[!htbp]\centering\caption{Original fast surrogate accuracy across both held-out configurations}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Target} & \textbf{Fast MAE} & \textbf{Lookup MAE} & \textbf{Fast R squared}\\\midrule
+
+Path gain (dB) & 2.664 & 3.619 & 0.797\\
+
+Delay spread (ns) & 1.068 & 1.144 & 0.011\\
+
+Dominant fraction & 0.102 & 0.107 & 0.181\\
+
+\bottomrule\end{tabularx}\end{table}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=.4\textheight,keepaspectratio]{figures/fig20.png}\caption{Original fast-model path-gain predictions for the 320 withheld links. Both axes are in dB.}\end{figure}
+
+The original fast model achieved path-gain MAE 2.664111 dB and R-squared 0.796934 across the two held-out configurations. Its gain error was approximately 0.997 dB in no-chair and 4.331 dB in no-sofa. The combined score therefore hides substantial configuration dependence. A change to one furnishing category can place queries in a harder part of the learned relationship.
+
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=.4\textheight,keepaspectratio]{figures/fig21.png}\caption{Original fast-model RMS delay-spread predictions for the 320 withheld links. Both axes are in nanoseconds.}\end{figure}
+
+RMS delay-spread MAE was 1.067580 ns with R-squared 0.010818. The estimates have limited variation compared with the references. A numerical MAE that looks small in nanoseconds does not alone establish useful prediction when the output variation is also small. Delay remained a key limitation rather than a successful by-product of gain prediction.
+
+
+\section{What improved in the controlled follow-up}
+
+\begin{table}[!htbp]\centering\caption{Overall surrogate follow-up comparison on the observed test configurations}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Metric} & \textbf{Original fast} & \textbf{Follow-up}\\\midrule
+
+Path-gain MAE, dB & 2.664111 & 2.187291\\
+
+Path-gain R-squared & 0.796934 & 0.762026\\
+
+RMS delay MAE, ns & 1.067580 & 1.280075\\
+
+RMS delay R-squared & 0.010818 & -0.290489\\
+
+Dominant-fraction MAE & 0.101891 & 0.090214\\
+
+Dominant-fraction R-squared & 0.180508 & 0.323271\\
+
+\bottomrule\end{tabularx}\end{table}
+
+The follow-up reduced path-gain MAE by about 17.9 percent and dominant-fraction MAE by about 11.5 percent. RMS delay MAE worsened by about 19.9 percent, and gain R-squared also fell. This combination is possible because average absolute error and squared error respond differently to the residual distribution. It is evidence for a tradeoff, not an overall upgrade.
+
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=.4\textheight,keepaspectratio]{figures/path_gain_db_tails.png}\caption{Saved distribution of path-gain errors for the original and follow-up predictors. The tail view complements average MAE.}\end{figure}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=.4\textheight,keepaspectratio]{figures/rms_delay_ns_tails.png}\caption{Saved RMS delay-spread error distribution. Delay errors worsened in the final follow-up comparison.}\end{figure}
+
+The error-tail plots show why an average should be accompanied by distributional inspection. A model can improve many common links yet retain large errors in a smaller subset. Conversely, a specialist head can improve validation and still fail on a particular withheld configuration. These plots use saved predictions rather than newly generated illustrative data.
+
+
+\section{Validation diagnostics and room embeddings}
+
+\begin{table}[!htbp]\centering\caption{Delay-spread diagnostic errors across held-out training configurations}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Withheld training room} & \textbf{Original} & \textbf{Selected}\\\midrule
+
+full room & 1.545 & 1.798\\
+
+no-bed room & 1.390 & 1.195\\
+
+no-partition room & 0.715 & 0.465\\
+
+room1 & 1.070 & 0.438\\
+
+room2 & 0.532 & 0.389\\
+
+room3 & 0.574 & 0.477\\
+
+room5 & 0.799 & 0.872\\
+
+\bottomrule\end{tabularx}\end{table}
+
+The mean diagnostic-fold delay MAE improved from approximately 0.946 to 0.805 ns, yet delay performance worsened on both final test configurations. These fixed-setting folds reveal sensitivity to which configuration is withheld. They are not an independent nested-validation estimate, and they do not justify tuning repeatedly on the already observed final test.
+
+
+\begin{table}[!htbp]\centering\caption{Cosine agreement between predicted and reference surrogate room embeddings}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Test room} & \textbf{Original cosine} & \textbf{Follow-up cosine}\\\midrule
+
+no-chair room & 0.620 & 0.548\\
+
+no-sofa room & -0.060 & -0.093\\
+
+\bottomrule\end{tabularx}\end{table}
+
+The original no-sofa embedding cosine is approximately -0.060, and the follow-up falls to approximately -0.093. The no-chair value also falls from about 0.620 to 0.548. Improving a few link descriptors did not make the full eighty-dimensional summary reliable. The result limits use of the surrogate as a replacement for the room-embedding pipeline.
+
+
+\section{Matched query runtime}
+
+\begin{table}[!htbp]\centering\caption{Warm timing results from the controlled same-runtime benchmark}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Same-runtime comparison} & \textbf{Warm median}\\\midrule
+
+Sionna reference & 52.20 ms\\
+
+Original fast model & 19.15 ms\\
+
+Follow-up model & 60.96 ms\\
+
+\bottomrule\end{tabularx}\end{table}
+
+On thirty matched queries, Sionna had a median of 52.20 ms, the original fast predictor 19.15 ms, and the follow-up 60.96 ms. The original predictor was approximately 2.73 times faster within this boundary. The follow-up was about 16.8 percent slower than Sionna and about 3.18 times slower than the original predictor. Extra specialist heads and features increased the per-query work.
+
+
+An earlier benchmark measured approximately 2.535 times warm speedup for the original predictor, with different recorded medians. The two measurements remain separate. Cold model loading took about 2.108 seconds in the historical test, so repeated predictions in a persistent session are the use case supported by the warm timing. Neither benchmark establishes a general simulator replacement.
+
+
+\section{Measured pilot comparison}
+
+\begin{table}[!htbp]\centering\caption{Measured dc41 pilot results on the spatially held-out test records}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Method} & \textbf{MSE} & \textbf{PSNR (dB)} & \textbf{Peak error}\\\midrule
+
+Gaussian adaptation & 0.008760 & 20.57 & 16.14 deg\\
+
+Mean spectrum & 0.012765 & 18.94 & 15.48 deg\\
+
+Nearest position & 0.009425 & 20.26 & 8.40 deg\\
+
+Position-only MLP & 0.005378 & 22.69 & 7.14 deg\\
+
+\bottomrule\end{tabularx}\end{table}
+
+The conditional Gaussian adaptation improved normalized map MSE over the mean-spectrum and nearest-position baselines. The position-only MLP achieved lower MSE, higher PSNR, and lower median peak-direction error. The Gaussian model also had worse peak error than the simpler baselines despite improving map MSE over some of them. Different metrics therefore changed the apparent ranking.
+
+
+The pilot demonstrates that a position-conditioned pipeline can be implemented, restored, and evaluated on calibrated measured targets. It does not demonstrate an advantage from Gaussian geometry. A geometry-free Gaussian ablation, multiple seeds, and a fresh spatial or site-level test would be needed to isolate the value of the representation. Those experiments remain future work.
+
+
+\section{Expanded measured-data evidence}
+
+\begin{table}[!htbp]\centering\caption{Detailed empty-hallway 58 dB condition results}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Method} & \textbf{MSE} & \textbf{PSNR, dB} & \textbf{Median peak error}\\\midrule
+
+Conditional Gaussians & 0.009146 & 20.388 & 10.986 deg\\
+
+Mean training map & 0.023437 & 16.301 & 7.112 deg\\
+
+Nearest position & 0.012142 & 19.157 & 6.189 deg\\
+
+Position-only MLP & 0.008250 & 20.836 & 7.088 deg\\
+
+\bottomrule\end{tabularx}\end{table}
+
+The detailed local export contains 8,347 test records for empty\_58dB. The position MLP again has lower map error than the Gaussian model, while nearest position has the smallest listed median peak error. The best method therefore depends on which property the application needs. A directional-peak decision cannot be justified from pixel MSE alone.
+
+
+The completion record separately reports five completed condition models and 29,035 test records in aggregate. Its Gaussian MSE is 0.00864148 and its reported PSNR is 20.6341 dB. These values summarize completion evidence and do not supply the full baseline ranking for all five conditions. The report avoids extending the one-condition table into an unsupported global claim.
+
+
+\section{Room-capture and RF dataset outcomes}
+
+\begin{table}[!htbp]\centering\caption{Room-framework outcomes and their meaning}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Artifact} & \textbf{Recorded outcome} & \textbf{Interpretation}\\\midrule
+
+Registered visual component & 131 of 280 selected frames & Partial connected coverage\\
+
+Visual evaluation & PSNR 18.279; SSIM 0.7000 & Same-video appearance comparison\\
+
+Perceptual image distance & LPIPS 0.3286 & Appearance metric, not metric geometry\\
+
+Cleaned mesh & 12,414 vertices; 17,191 triangles & Reviewed but still unscaled\\
+
+Dimension-based RF export & 81 valid simulated links & Known-dimension proxy, not captured mesh\\
+
+Free-space check & About 0.000003 dB gain difference & Simple-case numerical consistency\\
+
+\bottomrule\end{tabularx}\end{table}
+
+The visual work produced reusable camera, model, and mesh artifacts, but incomplete surfaces and unverified scale prevented acceptance as an RF scene. The dimension-based example validated the downstream export independently. Together they show both practical progress and the boundary that the next developer must address. Treating them as a fully connected capture-derived RF system would overstate the evidence.
+
+
+\section{Combined interpretation}
+
+The internship did not produce one universally strongest model. It produced a set of implementations and comparisons that narrow the conditions under which each artifact is useful. Compact layout similarity was insufficient as a direct RF proxy. The original surrogate offered a limited speed/accuracy tradeoff for simulated descriptors. The Gaussian models supported directional prediction, with the measured baselines showing that added representation complexity did not guarantee better results.
+
+
+The common requirement across all stages is trustworthy inputs and explicit evaluation scope. The final capture workflow makes that requirement concrete: an unscaled scene cannot support reliable physical delays merely because it looks recognizable. The next stage should prioritize independent metric geometry and fresh evaluation data before further increasing model complexity.
+
+
+\chapter{Interfaces and Handover}
+
+\section{Implemented interfaces}
+
+The project interfaces are notebooks, command-line entry points, saved plots, and Blender scene views. They support an engineer running experiments rather than a public application user. A notebook shows stage outputs and failure logs; a command line supports reproducible queries; Blender supports geometry inspection; CSV/JSON outputs support numerical review. These are the actual interaction surfaces used by the software.
+
+
+\begin{table}[!htbp]\centering\caption{Interfaces and the task supported by each}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Interface} & \textbf{User action} & \textbf{Result}\\\midrule
+
+WRF-GS+ notebook & Prepare data, train, select and evaluate & Directional maps and saved model\\
+
+Surrogate command line & Supply model, scene, TX and RX & Named descriptor estimates\\
+
+Measured inference script & Supply checkpoint context and TX & Two original receiver-array maps\\
+
+Condition demo notebook & Load known condition and test entry & Metrics and reload comparison\\
+
+Blender review & Inspect scene, transforms and boundaries & Geometry acceptance decision\\
+
+RF export scripts & Supply scene and query grid & Link files and gain summary\\
+
+\bottomrule\end{tabularx}\end{table}
+
+\section{Surrogate input and output example}
+
+The standalone surrogate accepts a model bundle, a scene directory, and three coordinates for each endpoint. The scene directory contains material XML and mesh files. The saved model must be restored from the corresponding result archive before running a scientific query. A path shown below is an argument pattern; it does not imply that a large trained checkpoint is embedded in this report package.
+
+
+\begin{quote}\ttfamily\raggedright
+python predict\_rf.py --model MODEL.joblib\par
+--scene SCENE\_DIRECTORY\par
+--tx X Y Z --rx X Y Z
+\end{quote}
+
+The response contains named RF descriptors and timing information. The process-level route also identifies power units and scope. For repeated operation, RFSession loads the geometry and bundle once, then answers valid endpoint queries. The output remains an approximation under the original room-family and radio assumptions, even when the interface returns without error.
+
+
+\begin{table}[!htbp]\centering\caption{Saved no-chair query 1485 as an example of prediction units}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Quantity} & \textbf{Sionna} & \textbf{Estimated} & \textbf{Absolute error}\\\midrule
+
+Path gain (dB) & -54.908 & -54.345 & 0.564\\
+
+RMS delay (ns) & 6.937 & 4.981 & 1.956\\
+
+Dominant fraction & 0.817 & 0.693 & 0.124\\
+
+Path count & 33.000 & 28.402 & 4.598\\
+
+\bottomrule\end{tabularx}\end{table}
+
+The example illustrates that one output can be close while another has a larger residual. The tree model also returns a continuous path-count estimate rather than an integer simulation count. The aggregate scores use all test links; this row is included to explain the interface, not as a hand-picked accuracy demonstration.
+
+
+\section{Measured prediction and known receiver views}
+
+The measured inference entry point uses a transmitter position in the original dataset coordinate frame. It predicts the two original fixed receiver-array views for the selected condition model. The caller must retain the matching compact metadata and normalization convention. Replacing the receiver array or changing the hallway is outside the verified interface.
+
+
+\begin{quote}\ttfamily\raggedright
+python predict.py --tx X Y Z
+\end{quote}
+
+Running the pilot script without a new transmitter argument supports its independent checkpoint comparison against a saved test example. The expanded condition demonstration similarly reloads its model and compares a prediction within tolerance. These routes are useful handover checks because they can establish that the restored artifact works before a user begins new experiments.
+
+
+\section{Room dataset interface}
+
+The room-data framework accepts either a capture for visual processing or an accepted metric scene for RF export. A capture alone does not bypass the geometry review. The completed RF example is distributed as a dimension-based Blender room, scene XML, meshes, query coordinates, link records, and summary plots. Its inputs make the receiver grid and simulation assumptions inspectable.
+
+
+Each link file stores transmitter/receiver coordinates, complex coefficients, and delays. The summary provides a compact path-count and gain view. A future developer can replace the geometry only after checking physical scale, boundaries, material assignments, and endpoint clearance. The same output schema can then be reused, allowing the new dataset to be inspected through the existing numerical checks.
+
+
+\section{Artifact handover and reproduction order}
+
+\begin{table}[!htbp]\centering\caption{Reusable outputs and the question each one supports}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Need} & \textbf{Starting point}\\\midrule
+
+Compare two layouts & Distance and RF similarity tables\\
+
+Estimate a simulated link & Original fast surrogate and feature extractor\\
+
+Predict a normalized RF image & One-room WRF-GS+ checkpoint\\
+
+Inspect measured spectra & DICHASUS condition demo and baselines\\
+
+Generate simulated room data & Dimension-based Blender and Sionna workflow\\
+
+\bottomrule\end{tabularx}\end{table}
+
+The handover should start with a saved demonstration and its evidence, then move to regeneration. First identify the intended output: room similarity, a link descriptor vector, a directional image, or an RF dataset. Next restore the corresponding model/data package and environment. Run the documented reload example before changing any input. Only then attempt a new query or an expensive training rerun.
+
+
+The editable college report and figures support document reproduction. The numerical evidence package supports result inspection. Large raw measurements, the room video, and trained checkpoints are retained separately in the original project storage. A complete experimental rerun depends on restoring those artifacts; the PDF alone is not a self-contained executable project.
+
+
+\section{Known limitations for the next developer}
+
+Retain the original fast surrogate as the practical baseline because the specialist follow-up regressed in delay, embeddings, and runtime. Keep the position-only MLP in measured comparisons because it was stronger than the Gaussian adaptation in the pilot and had lower map error in the detailed expanded condition. Preserve the observed test sets as historical evaluation rather than silently reusing them for tuning.
+
+
+For the captured room, the immediate dependency is verified metric alignment. Identify both measured jambs in registered geometry, check the candidate scale with another physical length, inspect wall coverage, and assign materials before simulation. Until those steps are complete, the dimension-based example remains the accepted RF demonstration. These limitations guide the next action without invalidating the working software already delivered.
+
+
+\chapter{Conclusion and Future Work}
+
+\section{Completed work}
+
+The internship produced an implemented workflow for describing indoor scenes and evaluating their relationship with RF behaviour. I prepared visual and coordinate representations, compared them with simulated RF summaries, adapted Gaussian directional predictors, implemented a geometry-based descriptor surrogate, processed calibrated measured data, and developed a room capture/review and RF export framework. The connected output is a set of reproducible experiment modules with explicit input assumptions and evaluation boundaries.
+
+
+The main finding from the initial comparison was that compact structural similarity had weak agreement with the selected RF similarity construction. This led to link- and position-specific prediction tasks. The one-room WRF-GS+ adaptation improved on two simple baselines for its normalized directional targets. The original surrogate offered useful gain prediction and a limited warm timing advantage, while delay and pooled embeddings remained unreliable.
+
+
+Measured-data evaluation showed that successful integration of a Gaussian renderer does not guarantee a benefit over simpler models. A position-only MLP was stronger in the pilot. The final room-data work demonstrated visual processing and dimension-based RF export while exposing scale verification as a necessary condition for capture-derived labels. These findings provide a realistic basis for continuation and handover.
+
+
+\section{Learning from implementation}
+
+The most important implementation lesson was to inspect the target before comparing models. A similarity score, gain value, and normalized map describe different quantities. Their units, normalization, and sampling rules determine what a result means. I also learned that data preparation and saved-state validation are substantial parts of model work: calibration, coordinate transforms, split construction, and checkpoint restoration can change the credibility of an otherwise plausible output.
+
+
+The internship strengthened my practical experience with Python-based pipelines, scene assets, simulation, regression, GPU model adaptation, and visual reconstruction. It also developed the discipline of retaining mixed outcomes. A failed follow-up or a strong baseline is useful when it changes which artifact should be recommended to the next user.
+
+
+I also learned to investigate a result across the whole processing chain. A misplaced directional peak can arise from array ordering, coordinates, target preparation, or the predictor itself. A runtime failure can belong to the compiler environment rather than the learning method. Tracing those dependencies before changing the model made debugging more systematic. Documenting input units, split identities, restart steps, and unresolved conditions also made the work easier to explain and hand over.
+
+
+\section{Priorities for continuation}
+
+\begin{table}[!htbp]\centering\caption{Observed limitations and the next experiments they motivate}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Observation} & \textbf{Next test}\\\midrule
+
+Weak geometry/RF agreement & Vary one object and inspect matched paths\\
+
+No-sofa gain errors & Add independent rooms and obstruction cases\\
+
+Unreliable delay spread & Test features on a fresh held-out geometry\\
+
+Strong position-only baseline & Compare geometry ablations on identical splits\\
+
+Unscaled captured mesh & Register measured landmarks, then verify scale\\
+
+\bottomrule\end{tabularx}\end{table}
+
+The first priority is independent geometry and evaluation diversity. New rooms should be reserved before model development so that transfer can be assessed without repeated inspection of the same test configurations. For layout/RF comparison, a controlled one-object change with matched endpoints would support a more causal explanation than a correlation across many simultaneous differences.
+
+
+For the surrogate, future work should improve RF-sensitive geometric features and difficult-link coverage, especially for delay spread, then evaluate on untouched geometries. For measured prediction, geometry ablations and multiple seeds should test whether a representation adds value beyond position interpolation. A new receiver or scene requires a deliberately designed experiment rather than a relabelled claim of generalization.
+
+
+For room capture, the immediate work is better overlapping observations, verified physical landmarks, and mesh acceptance in metres. Once those inputs are trustworthy, the existing RF export and numerical checks can be applied to the accepted scene. This preserves a clear path from the internship prototype to a more defensible new-room dataset.
+
+
+\appendix
+
+\chapter{Descriptor Definitions and Supplementary Evidence}
+
+\section{Complete surrogate descriptor scorecard}
+
+\begin{table}[!htbp]\centering\caption{Original fast-model errors for all sixteen descriptors on the 320 test links}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Target} & \textbf{Mean absolute error} & \textbf{R squared}\\\midrule
+
+path\_\allowbreak count & 3.448 & 0.824\\
+
+path\_\allowbreak gain\_\allowbreak db & 2.664 & 0.797\\
+
+dominant\_\allowbreak fraction & 0.102 & 0.181\\
+
+mean\_\allowbreak delay\_\allowbreak ns & 4.565 & -0.028\\
+
+rms\_\allowbreak delay\_\allowbreak ns & 1.068 & 0.011\\
+
+delay\_\allowbreak span\_\allowbreak ns & 12.322 & 0.530\\
+
+theta\_\allowbreak rx\_\allowbreak mean & 0.204 & -1.027\\
+
+theta\_\allowbreak rx\_\allowbreak std & 0.103 & 0.318\\
+
+theta\_\allowbreak tx\_\allowbreak mean & 0.211 & -0.933\\
+
+theta\_\allowbreak tx\_\allowbreak std & 0.099 & 0.349\\
+
+phi\_\allowbreak rx\_\allowbreak sin & 0.056 & 0.653\\
+
+phi\_\allowbreak rx\_\allowbreak cos & 0.166 & 0.486\\
+
+phi\_\allowbreak rx\_\allowbreak spread & 0.267 & -0.119\\
+
+phi\_\allowbreak tx\_\allowbreak sin & 0.052 & 0.699\\
+
+phi\_\allowbreak tx\_\allowbreak cos & 0.163 & 0.483\\
+
+phi\_\allowbreak tx\_\allowbreak spread & 0.275 & -0.201\\
+
+\bottomrule\end{tabularx}\end{table}
+
+Each descriptor must be read in its own units. Count estimates are continuous regression outputs. Angular summaries use sine/cosine components to avoid discontinuity at the azimuth boundary, while other entries describe polar angle or spread. Error in a sine component is not directly an angular error in degrees. Negative R-squared values indicate that the model has larger squared error than the corresponding mean-based reference for that target.
+
+
+The complete scorecard is included to prevent the report from selectively showing only path gain. It also identifies where further work is needed before predicted link descriptors can be pooled into reliable room representations. The original fast model remains available as a fixed baseline for such work.
+
+
+\section{RF descriptor interpretation}
+
+\begin{table}[!htbp]\centering\caption{Descriptor conventions used when reading the output}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Quantity} & \textbf{Convention} & \textbf{Interpretation caution}\\\midrule
+
+Path gain & 10 log10 of summed individual path powers & dB gain, not dBm\\
+
+RMS delay spread & Power-weighted time dispersion & Nanoseconds; not first-arrival delay\\
+
+Dominant fraction & Largest path power divided by sum & Unitless concentration measure\\
+
+Azimuth sine/cosine & Circular directional components & Component errors are not degrees\\
+
+Path count & Retained solver paths / regressed estimate & Depends on solver settings\\
+
+\bottomrule\end{tabularx}\end{table}
+
+\section{Timing details by configuration}
+
+\begin{table}[!htbp]\centering\caption{Warm benchmark medians grouped by held-out configuration}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Room} & \textbf{Queries} & \textbf{Sionna} & \textbf{Original} & \textbf{Follow-up}\\\midrule
+
+no-chair room & 15 & 52.639 & 19.184 & 61.243\\
+
+no-sofa room & 15 & 52.144 & 18.997 & 60.494\\
+
+\bottomrule\end{tabularx}\end{table}
+
+The paired queries are the same across timing routes. Grouping by room helps check whether the overall result is dominated by only one configuration. This small sample still characterizes the recorded hardware and query boundary rather than a production workload. Startup, sustained throughput, and latency tails on deployment hardware remain separate tests.
+
+
+\section{Normalization conventions}
+
+\begin{table}[!htbp]\centering\caption{Different target conventions in simulated and measured directional images}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Property} & \textbf{One-room simulation} & \textbf{Measured hallway}\\\midrule
+
+Source & Simulated antenna channel & Calibrated measured CSI\\
+
+View & Longitude and latitude grid & Forward-facing grid per array\\
+
+Power mapping & Linear power divided by peak & Clipped log power, rescaled\\
+
+Normalization reference & Each image & Training records\\
+
+Grid size & 90 by 360 & 32 by 64 per array\\
+
+\bottomrule\end{tabularx}\end{table}
+
+A uniformly weaker channel can keep the same peak-normalized image if its directional shape is unchanged. A fixed training-derived log-power reference can retain level changes until clipping. This distinction explains why the two image-error scales cannot be used to rank WRF-GS+ against the measured Gaussian adaptation. Each result is meaningful within its own target definition.
+
+
+\section{Recording and query identity}
+
+A reproducible prediction record needs the source scene or recording, the local query or record ID, split assignment, model/run identity, target convention, and prediction values. Coordinates alone may not identify a measured observation uniquely because the platform can revisit a location. Similarly, a scene name alone does not identify one simulated link. These identifiers should remain intact when plotting subsets or joining result tables.
+
+
+The detailed expanded-condition demonstration identifies four evenly spaced test entries by their global IDs: 52, 42739, 71727, and 111863. The archived inference check uses global ID 52. Preserving the selection rule and identifiers makes those illustrations auditable and avoids implying that they were selected as the best-looking results.
+
+
+\section{Evidence and implementation index}
+
+\begin{table}[H]\centering\caption{Primary local implementation and result locations}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+
+\textbf{Workstream} & \textbf{Implementation / record}\\\midrule
+
+Scene representations & Fourier export collection and early scene scripts\\
+
+RF room similarity & Sionna Room embeddings and similarity results\\
+
+WRF-GS+ & wrfgs\_\allowbreak one\_\allowbreak room and output/wrfgs\_\allowbreak one\_\allowbreak room\\
+
+Original surrogate & rf\_\allowbreak surrogate; RESULTS\_\allowbreak SUMMARY and HOW\_\allowbreak IT\_\allowbreak WORKS\\
+
+Surrogate follow-up & rf\_\allowbreak surrogate\_\allowbreak followup\_\allowbreak 20261004/saved\_\allowbreak results\\
+
+Measured pilot & rf3dgs\_\allowbreak dichasus/PILOT\_\allowbreak REPORT\\
+
+Expanded condition & full\_\allowbreak dcxx demo\_\allowbreak results and completion record\\
+
+Room framework & room\_\allowbreak dataset\_\allowbreak framework/BASIC\_\allowbreak DEMO\_\allowbreak REPORT\\
+
+College report & college\_\allowbreak report.tex and figures directory\\
+
+\bottomrule\end{tabularx}\end{table}
+
+The index identifies the workstream roots rather than copying long machine-specific paths into the academic report. A separate evidence register in the editable package lists the exact source files used for the reported results. Some result summaries describe artifacts retained in original Drive storage; restoring those artifacts is necessary for model inference or full regeneration.
+
+
+\end{document}

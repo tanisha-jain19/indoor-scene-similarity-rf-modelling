@@ -1,0 +1,110 @@
+[
+  {
+    "room": "fullroom",
+    "objects": 10,
+    "materials": [
+      "mat-itu_concrete",
+      "mat-itu_metal",
+      "mat-itu_wood"
+    ],
+    "wall_hash": "9a353192415108578384782afd2cf10ec4e77d0b7208579a2d7e859f19201e59"
+  },
+  {
+    "room": "fullyfurnishedroom",
+    "objects": 9,
+    "materials": [
+      "mat-itu_concrete",
+      "mat-itu_metal",
+      "mat-itu_wood"
+    ],
+    "wall_hash": "9a353192415108578384782afd2cf10ec4e77d0b7208579a2d7e859f19201e59"
+  },
+  {
+    "room": "nobedroom",
+    "objects": 6,
+    "materials": [
+      "mat-itu_concrete",
+      "mat-itu_wood"
+    ],
+    "wall_hash": "9a353192415108578384782afd2cf10ec4e77d0b7208579a2d7e859f19201e59"
+  },
+  {
+    "room": "nochairroom",
+    "objects": 9,
+    "materials": [
+      "mat-itu_concrete",
+      "mat-itu_metal",
+      "mat-itu_wood"
+    ],
+    "wall_hash": "9a353192415108578384782afd2cf10ec4e77d0b7208579a2d7e859f19201e59"
+  },
+  {
+    "room": "nopartitionroom",
+    "objects": 8,
+    "materials": [
+      "mat-itu_concrete",
+      "mat-itu_metal",
+      "mat-itu_wood"
+    ],
+    "wall_hash": "9a353192415108578384782afd2cf10ec4e77d0b7208579a2d7e859f19201e59"
+  },
+  {
+    "room": "nosofaroom",
+    "objects": 9,
+    "materials": [
+      "mat-itu_concrete",
+      "mat-itu_metal",
+      "mat-itu_wood"
+    ],
+    "wall_hash": "9a353192415108578384782afd2cf10ec4e77d0b7208579a2d7e859f19201e59"
+  },
+  {
+    "room": "room1",
+    "objects": 7,
+    "materials": [
+      "mat-itu_concrete",
+      "mat-itu_metal",
+      "mat-itu_wood"
+    ],
+    "wall_hash": "9a353192415108578384782afd2cf10ec4e77d0b7208579a2d7e859f19201e59"
+  },
+  {
+    "room": "room2",
+    "objects": 6,
+    "materials": [
+      "mat-itu_concrete",
+      "mat-itu_metal",
+      "mat-itu_wood"
+    ],
+    "wall_hash": "9a353192415108578384782afd2cf10ec4e77d0b7208579a2d7e859f19201e59"
+  },
+  {
+    "room": "room3",
+    "objects": 8,
+    "materials": [
+      "mat-itu_concrete",
+      "mat-itu_metal",
+      "mat-itu_wood"
+    ],
+    "wall_hash": "9a353192415108578384782afd2cf10ec4e77d0b7208579a2d7e859f19201e59"
+  },
+  {
+    "room": "room4",
+    "objects": 8,
+    "materials": [
+      "mat-itu_concrete",
+      "mat-itu_metal",
+      "mat-itu_wood"
+    ],
+    "wall_hash": "9a353192415108578384782afd2cf10ec4e77d0b7208579a2d7e859f19201e59"
+  },
+  {
+    "room": "room5",
+    "objects": 7,
+    "materials": [
+      "mat-itu_concrete",
+      "mat-itu_wood"
+    ],
+    "wall_hash": "9a353192415108578384782afd2cf10ec4e77d0b7208579a2d7e859f19201e59"
+  }
+]
